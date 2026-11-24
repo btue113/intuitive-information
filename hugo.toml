@@ -35,3 +35,11 @@ enableRobotsTXT = true
 [[module.mounts]]
   source = "static"
   target = "static"
+
+# Math: \( inline \) and $$ display $$, rendered to HTML at build time by KaTeX
+# (layouts/_markup/render-passthrough.html). Pages with math load static/katex/katex.min.css.
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$']]
+    inline = [['\(', '\)']]

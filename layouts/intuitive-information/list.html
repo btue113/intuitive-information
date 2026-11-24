@@ -16,6 +16,7 @@
 {{ range site.Taxonomies.series }}
 <section class="series">
   <h2><span class="kicker">Series</span> {{ .Page.Title }}</h2>
+  {{ with .Page.Content }}<div class="series-intro">{{ . }}</div>{{ end }}
   <div class="cards">
     {{ range .Pages.ByDate }}
     <a class="card" href="{{ .RelPermalink }}">

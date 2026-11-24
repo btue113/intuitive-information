@@ -81,3 +81,6 @@ main:has(.hero) { max-width: 1040px; }
 .recent { margin-top: 2.2em; border-top: 1px solid var(--rule); padding-top: 0.6em; }
 .recent summary { cursor: pointer; font-weight: 600; color: var(--edge); padding: 0.4em 0; }
 .recent .count { color: var(--muted); font-weight: 400; font-size: 0.85em; }
+
+.series-intro { max-width: 640px; margin-bottom: 1.2em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }

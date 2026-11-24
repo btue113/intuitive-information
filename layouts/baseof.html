@@ -14,6 +14,10 @@
   <meta property="og:site_name" content="{{ site.Title }}">
   {{ if .IsPage }}<meta property="og:type" content="article">{{ with .Resources.GetMatch "figures/figure1.png" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}{{ end }}
   <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  {{- $noop := .WordCount }}{{/* renders the content first, so hasMath is known */}}
+  {{- if .Store.Get "hasMath" }}
+  <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}?v=0.19.1">
+  {{- end }}
 </head>
 <body>
   <header class="site">
