@@ -1,6 +1,6 @@
 /* interactive hypercube widgets (static/js/cube.js, shortcode "cube") */
-:root { --bad: #d9363e; --ok: #2b8a3e; }
-@media (prefers-color-scheme: dark) { :root { --bad: #ff6b6b; --ok: #69db7c; } }
+:root { --bad: #d9363e; --ok: #2b8a3e; --pa: #1c7ed6; --pb: #f08c00; }
+@media (prefers-color-scheme: dark) { :root { --bad: #ff6b6b; --ok: #69db7c; --pa: #4dabf7; --pb: #ffa94d; } }
 .cw { margin: 1.8em 0; padding: 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); font-family: system-ui, sans-serif; font-size: 0.85em; }
 .cw figcaption { margin-top: 10px; color: var(--muted); }
 .cw button { font: inherit; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }
@@ -11,6 +11,13 @@
 .cw-note { color: var(--muted); margin: 4px 0 0; }
 .cw .chip { border-radius: 999px; padding: 3px 12px; }
 .cw .chip.fail { border-color: var(--bad); color: var(--bad); }
+.cw-legend { list-style: none; padding: 0; margin: 8px 0; }
+.cw-legend li { margin: 2px 0; padding: 1px 6px; border-radius: 6px; cursor: default; width: fit-content; outline: none; }
+.cw-legend li.on { background: var(--bg); box-shadow: 0 0 0 1px var(--edge); }
+.cw-legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--rule); margin-right: 8px; vertical-align: -1px; }
+.cw-legend .sw.parity { background: var(--p1); }
+.cw-legend .sw.parity2 { background: var(--p2); }
+.cw-legend .sw.data { background: var(--data); }
 .cw .seg.on { border-color: var(--edge); background: var(--edge); color: #fff; }
 .cw-slider { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; }
 .cw table { display: table; width: 100%; margin: 8px 0 0; }
@@ -33,7 +40,8 @@ svg.cube .value { font: 700 20px system-ui, sans-serif; fill: #222; pointer-even
 svg.cube .name { font: 15px system-ui, sans-serif; fill: var(--muted); pointer-events: none; }
 svg.cube .clickable { cursor: pointer; outline: none; }
 svg.cube .clickable:hover circle, svg.cube .clickable:focus-visible circle { stroke-width: 5; }
-svg.cube .flipped circle { stroke: var(--bad); stroke-width: 6; }
+svg.cube .checkfail circle { stroke: var(--bad); stroke-width: 5; stroke-dasharray: 6 4; }
+svg.cube .flipped circle { stroke: var(--bad); stroke-width: 6; stroke-dasharray: none; }
 svg.cube .flipped .value { fill: var(--bad); }
 svg.cube .pointed circle { stroke-dasharray: 4 4; }
 svg.cube .pointed .name { fill: var(--bad); font-weight: 700; }
@@ -50,3 +58,40 @@ svg.cube .dim circle { opacity: 0.35; }
 .cw-bits .ok { border-color: var(--ok); }
 @media (max-width: 560px) { .cw-row { flex-direction: column; align-items: flex-start; gap: 2px; } .cw-label { flex: none; } .cw-slider { margin-left: 0; } }
 svg.cube.m2 { max-width: 300px; }
+svg.cube .parity2 circle { fill: var(--p2); }
+svg.cube .copy { stroke-width: 9; stroke-linecap: round; opacity: 0.75; }
+svg.cube .copy.says1 { stroke: #2b8a3e; }
+svg.cube .copy.says0 { stroke: #e8590c; }
+svg.cube .copy.spoiled { stroke-dasharray: 3 9; }
+svg.cube .says1 circle { stroke: #2b8a3e; stroke-width: 7; }
+svg.cube .says0 circle { stroke: #e8590c; stroke-width: 7; }
+svg.cube .flipped.says1 circle, svg.cube .flipped.says0 circle { stroke-dasharray: 4 4; }
+svg.cube .lit circle { animation: cw-pulse .5s ease-in-out infinite alternate; }
+@keyframes cw-pulse {
+  from { stroke-width: 3; stroke: var(--edge); }
+  to { stroke-width: 14; stroke: var(--fg); }
+}
+@media (prefers-reduced-motion: reduce) { svg.cube .lit circle { animation: none; stroke-width: 8; } }
+svg.cube .edge.parentA { stroke: var(--pa); stroke-opacity: 1; stroke-width: 6; }
+svg.cube .edge.parentB { stroke: var(--pb); stroke-opacity: 1; stroke-width: 6; }
+svg.cube .group.parentA { fill: var(--pa); fill-opacity: 0.18; }
+svg.cube .group.parentB { fill: var(--pb); fill-opacity: 0.18; }
+svg.cube .half circle { opacity: 0.7; }
+.cw .pa { color: var(--pa); font-weight: 600; }
+.cw .pb { color: var(--pb); font-weight: 600; }
+svg.cube.layers { max-width: 760px; }
+svg.cube .rowlabel { font: 15px system-ui, sans-serif; fill: var(--muted); }
+svg.cube .link { stroke: var(--muted); stroke-opacity: 0.35; stroke-width: 1.5; transition: stroke-opacity .15s; }
+svg.cube .link.dim { stroke-opacity: 0.08; }
+svg.cube .link.lit { stroke: var(--edge); stroke-opacity: 0.9; stroke-width: 2.5; stroke-dasharray: 5 4; }
+svg.cube .link.lit.one { stroke-width: 4; stroke-dasharray: none; }
+svg.cube .edge.fpA { stroke: var(--pa); stroke-opacity: 1; stroke-width: 6; }
+svg.cube .edge.fpB { stroke: var(--pb); stroke-opacity: 1; stroke-width: 6; }
+svg.cube .edge.fpC { stroke: var(--ok); stroke-opacity: 1; stroke-width: 6; }
+svg.cube .edge.fpCopy { stroke-opacity: 0.85; stroke-width: 5; stroke-dasharray: 7 5; }
+svg.cube .fpA circle { stroke: var(--pa); stroke-width: 6; }
+svg.cube .fpB circle { stroke: var(--pb); stroke-width: 6; }
+svg.cube .fpC circle { stroke: var(--ok); stroke-width: 6; }
+.cw .seg.fpA { border-color: var(--pa); } .cw .seg.fpA.on { background: var(--pa); color: #fff; }
+.cw .seg.fpB { border-color: var(--pb); } .cw .seg.fpB.on { background: var(--pb); color: #fff; }
+.cw .seg.fpC { border-color: var(--ok); } .cw .seg.fpC.on { background: var(--ok); color: #fff; }
