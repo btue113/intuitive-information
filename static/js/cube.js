@@ -859,11 +859,27 @@
   function pollall(host) {
     const m = 3, p = 1, n = 8;
     const voters = [6, 5, 3, 7];
-    const copiesOf = (v) => {
+    // data-mode="plan": each voter polls only the 2^(p+1) - 1 = 3 copies of its layer's plan.
+    const planMode = host.dataset.mode === "plan";
+    const allCopies = (v) => {
       const free = ~v & (n - 1), out = [];
       for (let f = v; f; f = (f - 1) & v) out.push([f, f | free].filter((c, i, a) => a.indexOf(c) === i));
       return out;
     };
+    // The plan for a layer: which of the voter's 1s to clear (bit j = its j-th lowest 1),
+    // copies that keep more 1s first, ties as in the crate; the first 2^(p+1) - 1 entries.
+    const rev = (c, w) => { let r = 0; for (let i = 0; i < w; i++) if (c >> i & 1) r |= 1 << (w - 1 - i); return r; };
+    const planFor = (w) => [...Array((1 << w) - 1).keys()]
+      .sort((a, b) => weight(a) - weight(b) || rev(a, w) - rev(b, w)).slice(0, (1 << (p + 1)) - 1);
+    const planCopies = (v) => {
+      const pos = []; for (let b = 1; b < n; b <<= 1) if (v & b) pos.push(b);
+      const free = ~v & (n - 1);
+      return planFor(pos.length).map((cmp) => {
+        let base = v; pos.forEach((b, j) => { if (cmp >> j & 1) base ^= b; });
+        return [base, base | free].filter((c, i, a) => a.indexOf(c) === i);
+      });
+    };
+    const copiesOf = planMode ? planCopies : allCopies;
     const bar = html("div", { class: "cw-controls" }, host);
     html("span", {}, bar, "Voters:");
     const chips = voters.map((v, i) => {
@@ -871,7 +887,7 @@
       b.addEventListener("click", () => { j = i + 1; render(); });
       return b;
     });
-    const pic = drawCube(host, m, { drop0: true, label: "Corner reads while decode polls every voter" });
+    const pic = drawCube(host, m, { drop0: true, label: planMode ? "Corner reads with one voting plan per layer" : "Corner reads while decode polls every voter" });
     const gCopies = svg("g", {});
     pic.root.insertBefore(gCopies, pic.root.querySelector(".nodes"));
     const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
@@ -892,8 +908,18 @@
       const cur = j ? voters[j - 1] : 0;
       const curCopies = cur ? copiesOf(cur) : [];
       gCopies.replaceChildren();
-      curCopies.filter((cp) => cp.length === 2).forEach(([a, b]) => {
+      curCopies.filter((cp) => cp.length === 2).forEach(([a, b], i) => {
         svg("line", { x1: pic.pos[a][0], y1: pic.pos[a][1], x2: pic.pos[b][0], y2: pic.pos[b][1], class: "copy polled", stroke: "#999" }, gCopies);
+        if (planMode) {
+          const t = svg("text", { x: (pic.pos[a][0] + pic.pos[b][0]) / 2, y: (pic.pos[a][1] + pic.pos[b][1]) / 2 - 8, class: "sw-head", "text-anchor": "middle" }, gCopies);
+          t.textContent = String(i + 1);
+        }
+      });
+      if (planMode) curCopies.forEach((cp, i) => {
+        if (cp.length !== 1) return;
+        const [x, y] = pic.pos[cp[0]];
+        const t = svg("text", { x: x - 30, y: y - 22, class: "sw-head", "text-anchor": "middle" }, gCopies);
+        t.textContent = String(i + 1);
       });
       const curCorners = new Set(curCopies.flat());
       pic.nodes.forEach((node, c) => {
@@ -904,7 +930,16 @@
       });
       nextBtn.disabled = allBtn.disabled = j >= voters.length;
       const total = count.reduce((a, b) => a + b, 0);
-      if (!j) {
+      if (planMode) {
+        const names = (cps) => cps.map((cp) => cp.map((c) => name(c, m)).join("–")).join(", ");
+        if (!j) {
+          readout.textContent = "Each layer shares one plan of 3 copies. 110, 101 and 011 follow 11, 01, 10 at their two 1s: for 110 that is 11*, 01*, 10*. 111 uses 111, 011, 101, the first 3 of its 7 copies.";
+        } else {
+          const what = curCopies[0].length === 2 ? "edges" : "single corners";
+          readout.textContent = `Voter ${name(cur, m)} follows the plan: ${what} ${names(curCopies)}, in that order. ` +
+            (j < voters.length ? `${total} reads so far.` : `In all, ${total} reads instead of 25: 111 polls 3 corners, not 7. A voter can also stop once 2 copies agree.`);
+        }
+      } else if (!j) {
         readout.textContent = "decode polls the data corners layer by layer: 110, 101 and 011 poll 3 edges each, then 111 polls 7 single corners.";
       } else {
         const cps = curCopies.length, reads = curCopies.flat().length;
