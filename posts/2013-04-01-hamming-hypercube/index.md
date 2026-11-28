@@ -7,6 +7,8 @@ aliases: ["/2013/04/hamming-hypercube/"]
 part: 1
 description: "Seven people, one cheater, and a magician who always points at the right one. The trick is a Hamming code, and the picture behind it is a cube with one corner missing."
 series: "Hamming codes on the hypercube"
+archived: true
+rewrittenAs: "2026-11-22-error-correction-hypercube-part-1"
 tags: [error-correcting-codes, hamming, hypercube]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Error correction on the hypercube (part 1): Hamming codes"
 date: 2026-11-22
-draft: true
+draft: false
 slug: error-correction-hypercube-part-1
 part: 1
 description: "Put the bits of a block on the corners of a cube, with one corner removed, and make every face even. A single flipped bit then makes the faces spell out its own address. That is the Hamming code."
@@ -174,7 +174,8 @@ fn syndrome(word: &[bool]) -> usize {
     (1..word.len()).filter(|&c| word[c]).fold(0, |s, c| s ^ c)
 }
 
-/// Data sits on the corners with two or more 1s; the parity corners 1, 2, 4, ... start at 0.
+/// Data sits on the corners with two or more 1s;
+/// the parity corners 1, 2, 4, ... start at 0.
 fn encode(word: &mut [bool]) {
     let s = syndrome(word);
     let mut p = 1;

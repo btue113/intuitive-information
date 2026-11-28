@@ -1,24 +1,29 @@
 {{ define "main" }}
-{{ $posts := .Pages.ByDate }}
+{{ $current := site.GetPage "/series/error-correction-on-the-hypercube" }}
 <section class="hero">
   <div class="hero-text">
     <h1>{{ .Title }}</h1>
     <p class="lede">{{ .Description }}</p>
-    <p>Error-correcting codes, explained with pictures: a room full of people, a magic trick, and a hypercube.
-    If you can tell even from odd and walk along the edges of a cube, you can follow every step.</p>
-    {{ with index $posts 0 }}<a class="button" href="{{ .RelPermalink }}">Start with part 1 →</a>{{ end }}
+    <p>Error-correcting codes, built on a hypercube: every parity check is a subcube, and decoding is
+    walking along its edges. If you can tell even from odd and walk along the edges of a cube, you can follow every step.</p>
+    {{ with $current }}{{ with index (sort .Pages "Params.part") 0 }}<a class="button" href="{{ .RelPermalink }}">Start with part 1 →</a>{{ end }}{{ end }}
   </div>
   <div class="hero-art">{{ partial "tesseract.html" . }}
     <p class="legend"><span class="dot d3"></span>secret <span class="dot d2"></span>square parity <span class="dot d1"></span>cube parity</p>
   </div>
 </section>
 
-{{ range site.Taxonomies.series }}
+{{/* Current series first, then the original ones (marked `archived` in content/series/). */}}
+{{ $live := slice }}{{ $old := slice }}
+{{ range site.Taxonomies.series }}{{ with .Page }}
+  {{ if .Params.archived }}{{ $old = $old | append . }}{{ else }}{{ $live = $live | append . }}{{ end }}
+{{ end }}{{ end }}
+{{ range $live | append $old }}
 <section class="series">
-  <h2><span class="kicker">Series</span> {{ .Page.Title }}</h2>
-  {{ with .Page.Content }}<div class="series-intro">{{ . }}</div>{{ end }}
+  <h2><span class="kicker">{{ if .Params.archived }}Original series{{ else }}Series{{ end }}</span> {{ .Title }}</h2>
+  {{ with .Content }}<div class="series-intro">{{ . }}</div>{{ end }}
   <div class="cards">
-    {{ range .Pages.ByDate }}
+    {{ range sort .Pages "Params.part" }}
     <a class="card" href="{{ .RelPermalink }}">
       {{ with .Resources.GetMatch "cover.svg" }}<div class="cover"><img src="{{ .RelPermalink }}" alt="" loading="lazy"></div>{{ end }}
       <div class="card-body">
@@ -34,8 +39,9 @@
 
 <section class="about">
   <h2>About</h2>
-  <p>Written by {{ site.Params.author }}, a software engineer. The blog started in 2013 with part 1;
-  part 2 was lost for years and rebuilt in 2026 from the code that followed it. More posts to come.</p>
+  <p>Written by {{ site.Params.author }}, a software engineer. The blog started in 2013 with a post on Hamming codes
+  and a cube. In 2026 it was rewritten as the series <em>Error correction on the hypercube</em>, following the code
+  that grew out of that post; the original series is kept below it. More posts to come.</p>
   <p>The code behind the series: <a href="https://github.com/btue113/ECC-HyperCube">ECC-HyperCube</a> (Rust).</p>
   <p>Questions about the posts or the code: ask in the <a href="{{ site.Params.questions }}">Q&amp;A on GitHub</a>,
   or email {{ partial "email.html" . }}.</p>

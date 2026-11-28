@@ -95,3 +95,33 @@ svg.cube .fpC circle { stroke: var(--ok); stroke-width: 6; }
 .cw .seg.fpA { border-color: var(--pa); } .cw .seg.fpA.on { background: var(--pa); color: #fff; }
 .cw .seg.fpB { border-color: var(--pb); } .cw .seg.fpB.on { background: var(--pb); color: #fff; }
 .cw .seg.fpC { border-color: var(--ok); } .cw .seg.fpC.on { background: var(--ok); color: #fff; }
+svg.cube .group.summed { fill: var(--edge); fill-opacity: 0.08; }
+svg.cube .reread circle { stroke: var(--bad); stroke-width: 6; }
+svg.cube .edge.reread { stroke: var(--bad); stroke-width: 6; }
+.cw-bits .bit.read { border-color: var(--edge); box-shadow: inset 0 0 0 1px var(--edge); }
+.cw-bits .bit.reading { border-color: var(--edge); background: var(--edge); color: #fff; }
+.cw-bits .bit.off { color: var(--muted); border-style: dashed; }
+.cw-idx .bit { border: none; background: none; font: 11px ui-monospace, monospace; color: var(--muted); width: 25.5px; height: 1.2em; }
+.cw-bits.cw-idx { gap: 3px; }
+svg.cube .copy.polled { stroke: var(--pa); }
+svg.cube .polled circle { stroke: var(--pa); stroke-width: 7; }
+.cw .seg.cur { box-shadow: 0 0 0 2px var(--fg); }
+svg.cube .sw-arrow { stroke: var(--pa); stroke-width: 5; }
+svg.cube .sw-head { fill: var(--pa); }
+.cw-steps { margin: 8px 0; padding-left: 1.4em; font: 13px/1.5 ui-monospace, monospace; color: var(--muted); }
+.cw-steps li.cur { color: var(--fg); }
+svg.cube .sw-arrow.faint { stroke-opacity: 0.2; }
+svg.cube .inset circle { stroke: var(--ok); stroke-width: 7; }
+svg.cube .followed circle { stroke: var(--fg); stroke-width: 7; }
+svg.cube .pendingp circle { stroke-dasharray: 5 5; opacity: 0.55; }
+svg.cube .diff circle { stroke: var(--pb); stroke-width: 7; }
+svg.cube .hidden { display: none; }
+svg.cube.wide { max-width: 680px; }
+.cw-bits .bit.mask { border-style: dotted; color: var(--muted); }
+.cw-bits .bit.mask.reading { border-style: solid; }
+svg.cube .edge.foldedge { stroke: var(--pa); stroke-opacity: 1; stroke-width: 6; }
+svg.cube .fixed circle { stroke: var(--ok); stroke-width: 7; }
+.cw-pair { display: flex; flex-wrap: wrap; gap: 12px; }
+.cw-pair > div { flex: 1 1 240px; min-width: 0; }
+.cw-pair .cw-note { text-align: center; margin: 6px 0 0; }
+.cw-pair svg.cube .value { fill: var(--fg); }

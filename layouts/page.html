@@ -1,17 +1,35 @@
 {{ define "main" }}
+{{ $nav := partial "seriesnav.html" . }}
+{{ if $nav }}<div class="with-nav">{{ $nav }}{{ end }}
 <article>
   <h1>{{ .Title }}</h1>
   <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
   {{ with .GetTerms "series" }}· series: {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}</p>
+  {{- if .Params.archived }}{{ partial "rewritten.html" . }}{{ end }}
   {{ .Content }}
   <aside class="ask">
     <strong>Questions or corrections?</strong>
     Ask in the <a href="{{ site.Params.questions }}">Q&amp;A on GitHub</a>, where answers help the next reader too,
     or email {{ partial "email.html" . }}.
   </aside>
+  {{- /* Previous / next part within the post's own series (by part number); posts outside a
+       series fall back to date order in the section. */}}
+  {{- $prev := "" }}{{ $next := "" }}
+  {{- with .GetTerms "series" }}
+    {{- $parts := sort (index . 0).Pages "Params.part" }}
+    {{- range $i, $p := $parts }}
+      {{- if eq $p.RelPermalink $.RelPermalink }}
+        {{- if gt $i 0 }}{{ $prev = index $parts (sub $i 1) }}{{ end }}
+        {{- if lt (add $i 1) (len $parts) }}{{ $next = index $parts (add $i 1) }}{{ end }}
+      {{- end }}
+    {{- end }}
+  {{- else }}
+    {{- $prev = .PrevInSection }}{{ $next = .NextInSection }}
+  {{- end }}
   <nav class="prevnext">
-    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
-    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    {{ with $prev }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{ with $next }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
   </nav>
 </article>
+{{ if $nav }}</div>{{ end }}
 {{ end }}

@@ -13,10 +13,14 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   {{ if .IsPage }}<meta property="og:type" content="article">{{ with .Resources.GetMatch "figures/figure1.png" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}{{ end }}
-  <link rel="stylesheet" href="{{ "style.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "style.css" | relURL }}?v={{ substr (readFile "static/style.css" | md5) 0 8 }}">
   {{- $noop := .WordCount }}{{/* renders the content first, so hasMath is known */}}
   {{- if .Store.Get "hasMath" }}
   <link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}?v=0.19.1">
+  {{- end }}
+  {{- if .Store.Get "hasCube" }}{{/* set by the cube shortcode; ?v= changes whenever the file does */}}
+  <link rel="stylesheet" href="{{ "js/cube.css" | relURL }}?v={{ (os.Stat "static/js/cube.css").ModTime.Unix }}">
+  <script src="{{ "js/cube.js" | relURL }}?v={{ (os.Stat "static/js/cube.js").ModTime.Unix }}" defer></script>
   {{- end }}
 </head>
 <body>

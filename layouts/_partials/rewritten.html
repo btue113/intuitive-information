@@ -1,0 +1,14 @@
+{{/* Banner on a post of the original series: links to its rewrite in the new series.
+     `rewrittenAs` names the new post's folder in posts/. If that post isn't built (still a
+     draft), or the post has no counterpart, link to the new series page instead. */}}
+{{- $series := site.GetPage "/series/error-correction-on-the-hypercube" }}
+{{- $new := "" }}
+{{- with .Params.rewrittenAs }}{{ $new = site.GetPage (printf "/intuitive-information/%s" .) }}{{ end }}
+<aside class="rewritten">
+  <strong>Rewritten in 2026.</strong> This post is part of the original series, kept as it was written.
+  {{- if $new }}
+  The new version is <a href="{{ $new.RelPermalink }}">part {{ $new.Params.part }} of {{ with $series }}{{ .LinkTitle }}{{ else }}the new series{{ end }}</a>.
+  {{- else if $series }}
+  The material is being rewritten in the new series <a href="{{ $series.RelPermalink }}">{{ $series.LinkTitle }}</a>.
+  {{- end }}
+</aside>

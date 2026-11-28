@@ -690,7 +690,456 @@
     render();
   }
 
-  const WIDGETS = { "face-flip": faceFlip, vote, channel, layers, footprint };
+  // ---------- widget: reads (summing each group on its own re-reads shared corners) ----------
+  // 3-cube with p = 1: pick which faces to sum; every corner shows how often it was read.
+  function reads(host) {
+    const m = 3, n = 8, faces = [4, 2, 1];
+    const bar = html("div", { class: "cw-controls" }, host);
+    html("span", {}, bar, "Sum the face of:");
+    const btns = faces.map((v, i) => {
+      const b = html("button", { type: "button", class: "seg" }, bar, name(v, m));
+      b.addEventListener("click", () => { on[i] = !on[i]; render(); });
+      b.addEventListener("mouseenter", () => { hover = i; render(); });
+      b.addEventListener("mouseleave", () => { hover = -1; render(); });
+      b.addEventListener("focus", () => { hover = i; render(); });
+      b.addEventListener("blur", () => { hover = -1; render(); });
+      return b;
+    });
+    const pic = drawCube(host, m, { drop0: true, label: "Corner reads when each face is summed on its own" });
+    const polys = faces.map((v) => {
+      const [a, b] = [1, 2, 4].filter((x) => !(x & v));
+      return svg("polygon", { points: [v, v | a, v | a | b, v | b].map((c) => pic.pos[c].join(",")).join(" "), class: "group", fill: "none" }, pic.gGroups);
+    });
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    pic.nodes.forEach((node, c) => { if (!node.removed) node.g.classList.add(weight(c) > 1 ? "data" : "parity"); });
+    let on = faces.map(() => true), hover = -1;
+
+    function render() {
+      btns.forEach((b, i) => { b.classList.toggle("on", on[i]); b.setAttribute("aria-pressed", on[i]); });
+      const picked = faces.filter((_, i) => on[i]);
+      const total = [];
+      pic.nodes.forEach((node, c) => {
+        if (node.removed) return;
+        const k = picked.filter((v) => (c & v) === v).length;
+        total[c] = k;
+        node.value.textContent = k ? `×${k}` : "";
+        node.g.classList.toggle("reread", k > 1);
+        node.g.classList.toggle("dim", hover >= 0 && (c & faces[hover]) !== faces[hover]);
+        node.g.setAttribute("aria-label", `corner ${name(c, m)}, read ${k} time${k === 1 ? "" : "s"}`);
+      });
+      polys.forEach((p, i) => { p.classList.toggle("focus", hover === i); p.classList.toggle("summed", on[i] && hover !== i); });
+      pic.edges.forEach((e) => {
+        const shared = e.a > 0 && picked.filter((v) => (e.a & v) === v && (e.b & v) === v).length > 1;
+        e.line.classList.toggle("reread", shared);
+      });
+      const sum = total.reduce((a, k) => a + (k || 0), 0);
+      const again = [];
+      for (let c = 1; c < n; c++) if (total[c] > 1) again.push(`${name(c, m)} ×${total[c]}`);
+      readout.textContent = !picked.length
+        ? "Pick a face to sum its 4 corners."
+        : `${sum} reads of 7 corners.` + (again.length ? ` Read more than once: ${again.join(", ")}. Red edges are summed in more than one face.` : "");
+    }
+    render();
+  }
+
+  // ---------- widget: copyreads (copy_parity reads a voter's copies one corner at a time) ----------
+  // 3-cube with p = 1; data-flips: flipped corners of the received word.
+  function copyreads(host) {
+    const m = 3, p = 1;
+    const M = codeModel(m, p, host.dataset.message || DEFAULT_MESSAGE["3,1"]);
+    const { n } = M;
+    const flips = (host.dataset.flips || "").split(",").filter(Boolean).map((x) => parseInt(x, 2));
+    const word = M.sent.slice();
+    flips.forEach((c) => (word[c] ^= 1));
+    const voters = [6, 5, 3];
+    // data-mode="mask": read a whole copy at once (one AND and one popcount)
+    const perCopy = host.dataset.mode === "mask";
+
+    // the reads in the order Part 2's loops make them
+    function readsOf(v) {
+      const free = ~v & (n - 1), out = [];
+      for (let f = v; f; f = (f - 1) & v) {
+        if (perCopy) { out.push({ f, cs: [f, f | free] }); continue; }
+        for (let g = free; ; g = (g - 1) & free) { out.push({ f, cs: [f | g] }); if (!g) break; }
+      }
+      return out;
+    }
+
+    const bar = html("div", { class: "cw-controls" }, host);
+    html("span", {}, bar, "Voter:");
+    const vBtns = voters.map((v) => {
+      const b = html("button", { type: "button", class: "seg" }, bar, name(v, m));
+      b.addEventListener("click", () => { voter = v; k = 0; render(); });
+      return b;
+    });
+    const pic = drawCube(host, m, { drop0: true, label: "copy_parity reading the copies of one voter" });
+    const gCopies = svg("g", {});
+    pic.root.insertBefore(gCopies, pic.root.querySelector(".nodes"));
+    const row = html("div", { class: "cw-row" }, host);
+    html("span", { class: "cw-label" }, row, "word[0..8] in memory");
+    const bits = html("div", { class: "cw-bits" }, row);
+    const cells = [];
+    for (let c = 0; c < n; c++) {
+      const cell = html("span", { class: "bit", title: name(c, m) }, bits, c ? String(word[c]) : "·");
+      cells.push(cell);
+    }
+    const idx = html("div", { class: "cw-row" }, host);
+    html("span", { class: "cw-label" }, idx, "");
+    const names = html("div", { class: "cw-bits cw-idx" }, idx);
+    for (let c = 0; c < n; c++) html("span", { class: "bit" }, names, name(c, m));
+    const maskCells = [];
+    if (perCopy) {
+      const mrow = html("div", { class: "cw-row" }, host);
+      host.insertBefore(mrow, idx);
+      html("span", { class: "cw-label" }, mrow, "mask");
+      const mbits = html("div", { class: "cw-bits" }, mrow);
+      for (let c = 0; c < n; c++) maskCells.push(html("span", { class: "bit mask" }, mbits, ""));
+    }
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    const btns = html("div", { class: "cw-buttons" }, host);
+    const stepBtn = html("button", { type: "button" }, btns, perCopy ? "Read the next copy" : "Read the next corner");
+    const allBtn = html("button", { type: "button" }, btns, "Read all");
+    const resetBtn = html("button", { type: "button" }, btns, "Reset");
+    stepBtn.addEventListener("click", () => { k++; render(); });
+    allBtn.addEventListener("click", () => { k = readsOf(voter).length; render(); });
+    resetBtn.addEventListener("click", () => { k = 0; render(); });
+    pic.nodes.forEach((node, c) => { if (!node.removed) node.g.classList.add(weight(c) > p ? "data" : "parity"); });
+
+    let voter = 6, k = 0;
+    function render() {
+      vBtns.forEach((b, i) => b.classList.toggle("on", voters[i] === voter));
+      const list = readsOf(voter), done = list.slice(0, k), cur = k && (perCopy || k < list.length) ? list[k - 1] : null;
+      const copies = [...new Set(list.map((r) => r.f))];
+      const free = ~voter & (n - 1);
+      const xorOf = (f) => word[f] ^ word[f | free];
+      const finished = (f) => done.filter((r) => r.f === f).reduce((a, r) => a + r.cs.length, 0) === 2;
+      gCopies.replaceChildren();
+      copies.forEach((f) => {
+        const a = pic.pos[f], b = pic.pos[f | free];
+        const cls = "copy" + (finished(f) ? (xorOf(f) ? " says1" : " says0") : "") + (flips.some((c) => c === f || c === (f | free)) ? " spoiled" : "");
+        svg("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], class: cls, stroke: "#999" }, gCopies);
+      });
+      pic.nodes.forEach((node, c) => {
+        if (node.removed) return;
+        node.value.textContent = word[c];
+        node.g.classList.toggle("flipped", flips.includes(c));
+        node.g.classList.toggle("lit", !!cur && cur.cs.includes(c));
+        node.g.classList.toggle("dim", !copies.some((f) => c === f || c === (f | free)));
+      });
+      cells.forEach((cell, c) => {
+        cell.className = "bit" + (c === 0 ? " off" : "") + (flips.includes(c) ? " flip" : "") +
+          (cur && cur.cs.includes(c) ? " reading" : done.some((r) => r.cs.includes(c)) ? " read" : "");
+      });
+      maskCells.forEach((cell, c) => {
+        const on = !!cur && cur.cs.includes(c);
+        cell.textContent = on ? "1" : "";
+        cell.classList.toggle("reading", on);
+      });
+      stepBtn.disabled = allBtn.disabled = k >= list.length;
+      const said = copies.filter(finished).map((f) => xorOf(f));
+      const ones = said.filter(Boolean).length;
+      if (!k) {
+        readout.textContent = `Voter ${name(voter, m)} has ${copies.length} copies of its edge: ${copies.map((f) => `${name(f, m)}–${name(f | free, m)}`).join(", ")}. ${perCopy ? "Each copy is one mask over the word in memory." : "copy_parity reads them one corner at a time."}`;
+      } else if (perCopy && k < list.length) {
+        const kept = cur.cs.map((c) => word[c]), ones1 = kept.filter(Boolean).length;
+        readout.textContent = `Mask = 1s at ${cur.cs.map((c) => name(c, m)).join(", ")}. word & mask keeps ${kept.join(", ")}: ${ones1} one${ones1 === 1 ? "" : "s"}, so copy ${name(cur.f, m)}–${name(cur.f | free, m)} says ${ones1 & 1}. One AND and one popcount. Copy ${k} of ${list.length}.`;
+      } else if (perCopy) {
+        readout.textContent = `${list.length} copies, one AND and one popcount each, instead of ${2 * list.length} single reads. The copies say ${said.join(", ")}: ${name(voter, m)} votes ${ones * 2 > said.length ? 1 : 0}, ${Math.max(ones, said.length - ones)} to ${Math.min(ones, said.length - ones)}.`;
+      } else if (k < list.length) {
+        readout.textContent = `copy_parity(word, ${name(voter, m)}, ${name(cur.f, m)}) reads word[${name(cur.cs[0], m)}] = ${word[cur.cs[0]]}. Read ${k} of ${list.length}.`;
+      } else {
+        readout.textContent = `${list.length} reads, one corner at a time, for one data bit. The copies say ${said.join(", ")}: ${name(voter, m)} votes ${ones * 2 > said.length ? 1 : 0}, ${Math.max(ones, said.length - ones)} to ${Math.min(ones, said.length - ones)}.`;
+      }
+    }
+    render();
+  }
+
+  // ---------- widget: pollall (decode polls every copy of every data corner) ----------
+  // 3-cube with p = 1: voters 110, 101, 011 poll edges, then 111 polls single corners.
+  function pollall(host) {
+    const m = 3, p = 1, n = 8;
+    const voters = [6, 5, 3, 7];
+    const copiesOf = (v) => {
+      const free = ~v & (n - 1), out = [];
+      for (let f = v; f; f = (f - 1) & v) out.push([f, f | free].filter((c, i, a) => a.indexOf(c) === i));
+      return out;
+    };
+    const bar = html("div", { class: "cw-controls" }, host);
+    html("span", {}, bar, "Voters:");
+    const chips = voters.map((v, i) => {
+      const b = html("button", { type: "button", class: "seg" }, bar, name(v, m));
+      b.addEventListener("click", () => { j = i + 1; render(); });
+      return b;
+    });
+    const pic = drawCube(host, m, { drop0: true, label: "Corner reads while decode polls every voter" });
+    const gCopies = svg("g", {});
+    pic.root.insertBefore(gCopies, pic.root.querySelector(".nodes"));
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    const btns = html("div", { class: "cw-buttons" }, host);
+    const nextBtn = html("button", { type: "button" }, btns, "Next voter");
+    const allBtn = html("button", { type: "button" }, btns, "All voters");
+    const resetBtn = html("button", { type: "button" }, btns, "Reset");
+    nextBtn.addEventListener("click", () => { j++; render(); });
+    allBtn.addEventListener("click", () => { j = voters.length; render(); });
+    resetBtn.addEventListener("click", () => { j = 0; render(); });
+    pic.nodes.forEach((node, c) => { if (!node.removed) node.g.classList.add(weight(c) > p ? "data" : "parity"); });
+    let j = 0;
+
+    function render() {
+      chips.forEach((b, i) => { b.classList.toggle("on", i < j); b.classList.toggle("cur", i === j - 1); });
+      const count = new Array(n).fill(0);
+      voters.slice(0, j).forEach((v) => copiesOf(v).forEach((cp) => cp.forEach((c) => count[c]++)));
+      const cur = j ? voters[j - 1] : 0;
+      const curCopies = cur ? copiesOf(cur) : [];
+      gCopies.replaceChildren();
+      curCopies.filter((cp) => cp.length === 2).forEach(([a, b]) => {
+        svg("line", { x1: pic.pos[a][0], y1: pic.pos[a][1], x2: pic.pos[b][0], y2: pic.pos[b][1], class: "copy polled", stroke: "#999" }, gCopies);
+      });
+      const curCorners = new Set(curCopies.flat());
+      pic.nodes.forEach((node, c) => {
+        if (node.removed) return;
+        node.value.textContent = count[c] ? `×${count[c]}` : "";
+        node.g.classList.toggle("polled", curCorners.has(c));
+        node.g.setAttribute("aria-label", `corner ${name(c, m)}, read ${count[c]} times`);
+      });
+      nextBtn.disabled = allBtn.disabled = j >= voters.length;
+      const total = count.reduce((a, b) => a + b, 0);
+      if (!j) {
+        readout.textContent = "decode polls the data corners layer by layer: 110, 101 and 011 poll 3 edges each, then 111 polls 7 single corners.";
+      } else {
+        const cps = curCopies.length, reads = curCopies.flat().length;
+        const what = cps && curCopies[0].length === 2 ? `${cps} edges` : `${cps} single corners`;
+        readout.textContent = `Voter ${name(cur, m)} polls ${what}: ${reads} reads, covering ${curCorners.size} of the 7 corners. ` +
+          (j < voters.length ? `${total} reads so far.` : `In all, ${total} reads of 7 corners for 4 data bits: every voter reads nearly the whole cube.`);
+      }
+    }
+    render();
+  }
+
+  // ---------- widget: sweep (one pass per axis computes every group) ----------
+  // 3-cube with p = 1, starting from the data with every parity corner at 0.
+  function sweep(host) {
+    const m = 3, p = 1, n = 8;
+    const M = codeModel(m, p, host.dataset.message || DEFAULT_MESSAGE["3,1"]);
+    const start = new Array(n).fill(0);
+    M.data.forEach((c) => (start[c] = M.sent[c]));
+    const axisName = ["last", "middle", "first"];
+
+    const pic = drawCube(host, m, { drop0: true, label: "The sweep on the 3-cube, one pass per axis" });
+    const defs = svg("defs", {}, pic.root);
+    const mk = svg("marker", { id: "sw-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
+    svg("path", { d: "M0,0 L10,5 L0,10 z", class: "sw-head" }, mk);
+    const gArrows = svg("g", {});
+    pic.root.insertBefore(gArrows, pic.root.querySelector(".nodes"));
+    // data-follow: show which corners have been added into one corner so far
+    let follow = host.dataset.follow ? parseInt(host.dataset.follow, 2) : 0;
+    const picks = [];
+    if (follow) {
+      const bar = html("div", { class: "cw-controls" }, host);
+      host.insertBefore(bar, pic.root);
+      html("span", {}, bar, "Follow corner:");
+      for (let c = 1; c < n; c++) {
+        const b = html("button", { type: "button", class: "seg" }, bar, name(c, m));
+        b.addEventListener("click", () => { follow = c; render(); });
+        picks[c] = b;
+      }
+    }
+    const list = html("ol", { class: "cw-steps" }, host);
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    const btns = html("div", { class: "cw-buttons" }, host);
+    const nextBtn = html("button", { type: "button" }, btns, "Next pass");
+    const resetBtn = html("button", { type: "button" }, btns, "Reset");
+    nextBtn.addEventListener("click", () => { k++; render(); });
+    resetBtn.addEventListener("click", () => { k = 0; render(); });
+    pic.nodes.forEach((node, c) => { if (!node.removed) node.g.classList.add(weight(c) > p ? "data" : "parity"); });
+    let k = 0;
+
+    function render() {
+      const vals = start.slice(), lines = [];
+      for (let j = 0; j < k; j++) {
+        const bit = 1 << j, adds = [];
+        for (let c = 1; c < n; c++) {
+          if (c & bit) continue;
+          const before = vals[c], add = vals[c | bit];
+          vals[c] ^= add;
+          adds.push({ to: c, from: c | bit, text: `${name(c, m)} adds ${name(c | bit, m)}: ${before} ⊕ ${add} = ${vals[c]}` });
+        }
+        lines.push({ j, adds });
+      }
+      const cur = k ? lines[k - 1] : null;
+      const low = (1 << k) - 1;
+      // after k passes, follow holds the corners that match it above bit k and contain its 1s below
+      const inSet = (c) => (c & ~low) === (follow & ~low) && (c & follow & low) === (follow & low);
+      gArrows.replaceChildren();
+      (cur ? cur.adds : []).forEach(({ to, from }) => {
+        const [x1, y1] = pic.pos[from], [x2, y2] = pic.pos[to];
+        const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, r = pic.r + 6;
+        const mine = follow && to === follow;
+        svg("line", { x1: x1 + ux * r, y1: y1 + uy * r, x2: x2 - ux * r, y2: y2 - uy * r, class: "sw-arrow" + (follow && !mine ? " faint" : ""), "marker-end": follow && !mine ? "none" : "url(#sw-arrow)" }, gArrows);
+      });
+      const targets = new Set((cur ? cur.adds : []).map((a) => a.to));
+      pic.nodes.forEach((node, c) => {
+        if (node.removed) return;
+        node.value.textContent = vals[c];
+        node.g.classList.toggle("polled", !follow && targets.has(c));
+        node.g.classList.toggle("inset", !!follow && inSet(c));
+        node.g.classList.toggle("followed", c === follow);
+      });
+      picks.forEach((b, c) => b && b.classList.toggle("on", c === follow));
+      list.replaceChildren();
+      lines.forEach(({ j, adds }) => {
+        const li = html("li", { class: j === k - 1 ? "cur" : "" }, list);
+        li.textContent = `Pass ${j + 1} (${axisName[j]} bit): ` + adds.map((a) => a.text).join("; ");
+      });
+      nextBtn.disabled = k >= m;
+      if (follow) {
+        const set = []; for (let c = 1; c < n; c++) if (inSet(c)) set.push(name(c, m));
+        const what = { 1: "itself", 2: "an edge", 4: "a face", 8: "the whole cube" }[set.length] || `${set.length} corners`;
+        const done = k >= m;
+        const gained = cur && cur.adds.some((a) => a.to === follow);
+        readout.textContent = `After ${k} pass${k === 1 ? "" : "es"}, ${name(follow, m)} holds the XOR of ${set.join(", ")}: ${what}.` +
+          (cur ? (gained ? ` This pass added everything ${name(follow | (1 << (k - 1)), m)} had gathered.` : ` Its ${axisName[k - 1]} bit is 1, so this pass adds nothing to it.`) : "") +
+          (done ? ` That is the group of ${name(follow, m)}.` : "");
+      } else if (!k) readout.textContent = `Start from the data ${M.data.map((c) => M.sent[c]).join("")} on ${M.data.map((c) => name(c, m)).join(", ")}, with the parity corners at 0.`;
+      else if (k < m) readout.textContent = `Each corner with a 0 in the ${axisName[k - 1]} bit adds its neighbour with a 1 there.`;
+      else readout.textContent = `9 additions. The parity corners 100, 010, 001 now hold ${[4, 2, 1].map((c) => vals[c]).join(", ")}: the parity bits Part 1 computes.`;
+    }
+    render();
+  }
+
+  // ---------- widget: subcube (one parity corner's group, inside the full drawing) ----------
+  // data-m, data-p, data-message, data-corner: draws the whole cube but shows only group(corner),
+  // and compares the parity bit one sweep gives (parity corners above still 0) with the codeword's.
+  function subcube(host) {
+    const m = +(host.dataset.m || 4), p = +(host.dataset.p || 2);
+    const M = codeModel(m, p, host.dataset.message || DEFAULT_MESSAGE[`${m},${p}`]);
+    const n = 1 << m;
+    const v = parseInt(host.dataset.corner || "0010", 2);
+    const inGroup = (c) => c > 0 && (c & v) === v;
+
+    const bar = html("div", { class: "cw-controls" }, host);
+    html("span", {}, bar, "Parity corners above " + name(v, m) + ":");
+    const modes = ["still 0 (one sweep)", "filled in (codeword)"].map((label, i) => {
+      const b = html("button", { type: "button", class: "seg" }, bar, label);
+      b.addEventListener("click", () => { filled = i === 1; render(); });
+      return b;
+    });
+    const pic = drawCube(host, m, { drop0: true, label: `The group of ${name(v, m)} in the ${m}-cube` });
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    pic.nodes.forEach((node, c) => {
+      if (!inGroup(c)) { node.g.classList.add("hidden"); return; }
+      const wt = weight(c);
+      node.g.classList.add(wt > p ? "data" : wt === 1 ? "parity" : "parity2");
+    });
+    pic.edges.forEach((e) => { if (!inGroup(e.a) || !inGroup(e.b)) e.line.classList.add("hidden"); });
+    // crop the view to the visible corners
+    const shown = pic.pos.filter((_, c) => inGroup(c));
+    const xs = shown.map((q) => q[0]), ys = shown.map((q) => q[1]), pad = pic.r + 40;
+    const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
+    pic.root.setAttribute("viewBox", `${x0} ${y0} ${Math.max(...xs) - x0 + pad} ${Math.max(...ys) - y0 + pad}`);
+    pic.root.classList.add("wide");
+    let filled = false;
+
+    function render() {
+      modes.forEach((b, i) => b.classList.toggle("on", (i === 1) === filled));
+      const val = (c) => (c === v ? 0 : weight(c) > p || filled ? M.sent[c] : 0);
+      const rest = []; for (let c = 1; c < n; c++) if (inGroup(c) && c !== v) rest.push(c);
+      const bit = rest.reduce((a, c) => a ^ val(c), 0);
+      pic.nodes.forEach((node, c) => {
+        if (!inGroup(c)) return;
+        const parityAbove = c !== v && weight(c) <= p;
+        node.value.textContent = c === v ? bit : val(c);
+        node.g.classList.toggle("pendingp", !filled && parityAbove);
+        node.g.classList.toggle("diff", filled && parityAbove && M.sent[c] === 1);
+        node.g.classList.toggle("followed", c === v);
+      });
+      readout.textContent = `${name(v, m)} = ${rest.map((c) => name(c, m)).join(" ⊕ ")} = ${rest.map(val).join(" ⊕ ")} = ${bit}. ` +
+        (filled ? "That is the codeword's bit: its group is even."
+          : bit === M.sent[v] ? "This happens to match the codeword."
+          : `The codeword has ${M.sent[v]} here: the parity corners above ${name(v, m)} were still 0.`);
+    }
+    render();
+  }
+
+  // ---------- widget: fold (one level of the folding decoder on the tesseract) ----------
+  // data-message, data-flips: Part 2's tesseract (m = 4, p = 2). Fold the halves 0xyz and 1xyz
+  // into u (a repetition code), combine them into c (first order), then rebuild (c xor u, c).
+  function fold(host) {
+    const m = 4, p = 2, n = 16, h = 8;
+    const M = codeModel(m, p, host.dataset.message || DEFAULT_MESSAGE["4,2"]);
+    const flips = (host.dataset.flips || "").split(",").filter(Boolean).map((x) => parseInt(x, 2));
+    const sent = M.sent.slice();
+    sent[0] = sent.reduce((a, b) => a ^ b, 0); // corner 0 as the full code's parity bit
+    const rx = sent.slice();
+    flips.forEach((c) => (rx[c] ^= 1));
+    const tally = rx.map((b, i) => (i === 0 ? 0 : b ? -1 : 1));
+    const sgn = (x) => (x > 0) - (x < 0);
+    const a = tally.slice(0, h), b = tally.slice(h);
+    const fv = a.map((x, i) => sgn(x) * sgn(b[i]) * Math.min(Math.abs(x), Math.abs(b[i])));
+    const fsum = fv.reduce((s, x) => s + x, 0);
+    const u = new Array(h).fill(fsum < 0 ? 1 : 0);
+    const gv = a.map((x, i) => (u[i] ? b[i] - x : b[i] + x));
+    let best = null; // first order on the 3-cube: score all 16 codewords
+    for (let A = 0; A < 8; A++) for (let B = 0; B < 2; B++) {
+      const cw = []; for (let i = 0; i < h; i++) cw.push((weight(A & i) + B) & 1);
+      const score = cw.reduce((s, ci, i) => s + (ci ? -gv[i] : gv[i]), 0);
+      if (!best || score > best.score) best = { score, cw };
+    }
+    const c = best.cw;
+    const out = c.map((ci, i) => ci ^ u[i]).concat(c);
+    const fmt = (x) => (x > 0 ? `+${x}` : x < 0 ? `−${-x}` : "0");
+
+    const pic = drawCube(host, m, { drop0: true, label: "The received tesseract" });
+    pic.nodes.forEach((node, cc) => { if (!node.removed) node.g.classList.add(weight(cc) > p ? "data" : weight(cc) === 1 ? "parity" : "parity2"); });
+    const pair = html("div", { class: "cw-pair" }, host);
+    const half = (title) => {
+      const box = html("div", {}, pair);
+      const ttl = html("p", { class: "cw-note" }, box, title);
+      const q = drawCube(box, 3, { label: title });
+      return { q, ttl };
+    };
+    const U = half("u: front ⊕ back, folded"), Cc = half("c: front and back, combined");
+    const list = html("ol", { class: "cw-steps" }, host);
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    const btns = html("div", { class: "cw-buttons" }, host);
+    const nextBtn = html("button", { type: "button" }, btns, "Next step");
+    const resetBtn = html("button", { type: "button" }, btns, "Reset");
+    nextBtn.addEventListener("click", () => { k++; render(); });
+    resetBtn.addEventListener("click", () => { k = 0; render(); });
+    let k = 0;
+    const STEPS = [
+      `Fold: each corner xyz of u gets f(a, b) from 0xyz and 1xyz: ${fv.map(fmt).join(", ")}.`,
+      `Decode u. With p = 2 layers the 3-cube is a repetition code, all 8 corners equal: the sum is ${fmt(fsum)}, so every bit of u is ${u[0]}.`,
+      `Combine: each corner of c gets ${u[0] ? "b − a" : "b + a"}: ${gv.map(fmt).join(", ")}.`,
+      `Decode c. With p − 1 = 1 layer the 3-cube is first order: of its 16 codewords, ${c.join("")} agrees best with the tallies (score +${best.score}).`,
+      `Rebuild: back = c, front = c ⊕ u.`,
+    ];
+
+    function render() {
+      pic.edges.forEach((e) => e.line.classList.toggle("foldedge", (k === 1 || k === 3) && (e.a ^ e.b) === 8 && e.a > 0));
+      const final = k >= 5;
+      pic.nodes.forEach((node, cc) => {
+        if (node.removed) return;
+        node.value.textContent = final ? out[cc] : fmt(tally[cc]);
+        node.g.classList.toggle("flipped", !final && flips.includes(cc));
+        node.g.classList.toggle("fixed", final && flips.includes(cc));
+      });
+      U.q.nodes.forEach((node, i) => { node.value.textContent = k >= 2 ? u[i] : k >= 1 ? fmt(fv[i]) : ""; node.g.classList.toggle("dim", k < 1); });
+      Cc.q.nodes.forEach((node, i) => { node.value.textContent = k >= 4 ? c[i] : k >= 3 ? fmt(gv[i]) : ""; node.g.classList.toggle("dim", k < 3); });
+      list.replaceChildren();
+      STEPS.slice(0, k).forEach((s, i) => html("li", { class: i === k - 1 ? "cur" : "" }, list, s));
+      nextBtn.disabled = k >= STEPS.length;
+      const right = out.every((bit, i) => i === 0 || bit === sent[i]);
+      readout.textContent = !k
+        ? `The received tesseract as tallies: 0 → +1, 1 → −1, and the removed corner 0000 is 0. Flipped: ${flips.map((x) => name(x, m)).join(", ")}.`
+        : final
+          ? `The tesseract is the codeword again${right ? "" : " (not quite)"}: the ${flips.length} flipped corners are corrected, after one fold and two small decodes.`
+          : `Step ${k} of ${STEPS.length}.`;
+    }
+    render();
+  }
+
+  const WIDGETS = { "face-flip": faceFlip, vote, channel, layers, footprint, reads, copyreads, pollall, sweep, subcube, fold };
 
   function init() {
     document.querySelectorAll(".cw[data-widget]").forEach((host) => {

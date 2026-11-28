@@ -1,0 +1,53 @@
+{{/* Left navigation pane for a post in a series: every part of the series, in order,
+     with the current post's sections nested under it. */}}
+{{- $cur := . }}
+{{- with .GetTerms "series" }}{{ with index . 0 }}
+{{- $series := . }}
+<details class="series-nav" open>
+  <summary>{{ $series.LinkTitle }}</summary>
+  <nav aria-label="Series">
+    <a class="series-title" href="{{ $series.RelPermalink }}">{{ $series.LinkTitle }}</a>
+    <ol>
+      {{- range sort $series.Pages "Params.part" }}
+      {{- /* Short label: the title minus "(part N)"; drop a prefix that just repeats the series name. */}}
+      {{- $t := .Params.linkTitle | default .Title }}
+      {{- $t = replaceRE `\s*\(part [\d.]+\)` "" $t }}
+      {{- $bits := split $t ": " }}
+      {{- if gt (len $bits) 1 }}
+        {{- if eq (lower (index $bits 0)) (lower $series.LinkTitle) }}{{ $t = delimit (after 1 $bits) ": " }}{{ else }}{{ $t = index $bits 0 }}{{ end }}
+      {{- end }}
+      {{- $here := eq .RelPermalink $cur.RelPermalink }}
+      <li{{ if $here }} class="current"{{ end }}>
+        <a href="{{ .RelPermalink }}"{{ if $here }} aria-current="page"{{ end }}>
+          <span class="part">Part {{ .Params.part }}{{ if .Draft }} · draft{{ end }}</span>
+          {{ $t }}
+        </a>
+        {{- if $here }}{{ $cur.TableOfContents }}{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+  </nav>
+</details>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    var nav = document.querySelector(".series-nav");
+    if (!nav) return;
+    var narrow = matchMedia("(max-width: 900px)");
+    function fit() { nav.open = !narrow.matches; }
+    fit();
+    narrow.addEventListener("change", fit);
+    // highlight the section being read
+    var links = nav.querySelectorAll("#TableOfContents a");
+    var heads = Array.prototype.map.call(links, function (a) {
+      return document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    });
+    function spy() {
+      var i = -1;
+      heads.forEach(function (h, k) { if (h && h.getBoundingClientRect().top < 120) i = k; });
+      links.forEach(function (a, k) { a.classList.toggle("active", k === i); });
+    }
+    addEventListener("scroll", spy, { passive: true });
+    spy();
+});
+</script>
+{{- end }}{{ end }}

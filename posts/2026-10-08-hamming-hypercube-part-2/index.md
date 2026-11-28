@@ -7,6 +7,8 @@ aliases: ["/2026/10/hamming-hypercube-part-2/"]
 part: 2
 description: "Same tesseract, one level deeper. Put parity on the squares as well as the cubes, and the group catches up to three cheaters at once: the Reed–Muller code behind my 2013 ECC-HyperCube."
 series: "Hamming codes on the hypercube"
+archived: true
+rewrittenAs: "2026-11-23-error-correction-hypercube-part-2"
 tags: [error-correcting-codes, hamming, reed-muller, hypercube]
 ---
 
@@ -116,11 +118,11 @@ The same check names the three cheaters from the earlier test, 0111, 1001 and 01
 
 It's the same answer the pattern of failing groups gives. Voting is just the fast way to find it.
 
-That's the whole pattern. Part 1 put parity one level deep and caught one cheater. Part 2 puts it two levels deep and catches three. One more level on the 5-cube catches seven, and that is the code that sent Mariner 9's pictures of Mars back in 1971. The family has a name, Reed–Muller codes, and the hypercube shows why they work.
+That's the whole pattern. Part 1 put parity one level deep and caught one cheater. Part 2 puts it two levels deep and catches three. One more level on the 5-cube catches seven, and that is the code that sent Mariner 9's pictures of Mars back in 1971. In coding theory, this family is **Reed–Muller codes** (introduced by David Muller and Irving Reed in 1954, where our "unit cubes" are the supports of Boolean monomials), and the level-by-level voting over parallel subcubes is **Reed's 1954 majority-logic decoder**.
 
 ## From the blog to code
 
-The trick became [ECC-HyperCube](https://github.com/bomot113/ECC-HyperCube), written in C++ between August and October 2013. Its classes are this post's words: a `HyperCube`, a `UnitCube` per corner, and `parallelHCubes` for the witnesses. One parameter, the parity depth m − r − 1, picks the code: depth 1 gives part 1's Hamming code, depth 2 gives this post's.
+When I followed Part 1's cube picture into four and more dimensions in 2013, I didn't know Reed had already been there in 1954—I was just trying to see how far the magic trick could go. That rediscovery became [ECC-HyperCube](https://github.com/bomot113/ECC-HyperCube), written in C++ between August and October 2013. Its classes are this post's words: a `HyperCube`, a `UnitCube` per corner, and `parallelHCubes` for the witnesses. One parameter, the parity depth m − r − 1, picks the code: depth 1 gives part 1's Hamming code, depth 2 gives this post's. (Adding an overall parity bit at the empty corner `0000` turns the 15-bit `CubeCode(4, 2)` into the classical 16-bit `RM(1, 4)`.)
 
 That 2013 repository stays as it was, as a dated record. If you want to read or run the algorithm today, use the [Rust port](https://github.com/btue113/ECC-HyperCube) instead: the same algorithm with clearer code, checked bit-for-bit against the 2013 program's output, and licensed MIT or Apache-2.0.
 

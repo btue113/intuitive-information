@@ -43,3 +43,8 @@ enableRobotsTXT = true
   [markup.goldmark.extensions.passthrough.delimiters]
     block = [['$$', '$$']]
     inline = [['\(', '\)']]
+
+# The series navigation pane lists each post's sections (## headings only).
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2

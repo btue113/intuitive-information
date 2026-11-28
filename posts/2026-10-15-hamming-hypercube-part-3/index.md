@@ -5,8 +5,13 @@ draft: true
 slug: hamming-hypercube-part-3
 part: 3
 description: "Same trick, faster hands. Three shortcuts make my 2013 decoder up to hundreds of times faster without changing a single answer: all the checks in one sweep, 64 corners per step, and one voting plan per layer."
-series: "Hamming codes on the hypercube"
 tags: [error-correcting-codes, reed-muller, hypercube, algorithms]
+# Not part of the original series (which is parts 1-2 only). Kept as source notes for the
+# rewrite in "Error correction on the hypercube"; never built or listed.
+build:
+  render: never
+  list: never
+  publishResources: false
 ---
 
 *Part 2 explained the trick as my 2013 program does it. This post keeps the trick exactly as it is and makes the magician faster: three shortcuts, and how you might think of them yourself. Every answer stays the same as the 2013 program's, down to the last bit.*

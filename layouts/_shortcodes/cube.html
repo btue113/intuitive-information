@@ -3,12 +3,8 @@
   Usage: {{< cube widget="face-flip" m="3" caption="..." fallback="figures/x.png" alt="..." >}}
   Every other named parameter becomes a data- attribute the widget can read.
 */ -}}
-{{- if not (.Page.Store.Get "cubejs") -}}
-{{- .Page.Store.Set "cubejs" true -}}
-{{- /* ?v= changes whenever the file does, so browsers never keep a stale copy */ -}}
-<link rel="stylesheet" href="{{ "js/cube.css" | relURL }}?v={{ (os.Stat "static/js/cube.css").ModTime.Unix }}">
-<script src="{{ "js/cube.js" | relURL }}?v={{ (os.Stat "static/js/cube.js").ModTime.Unix }}" defer></script>
-{{- end }}
+{{- /* baseof.html loads js/cube.js and js/cube.css for pages that set this. */ -}}
+{{- .Page.Store.Set "hasCube" true -}}
 <figure class="cw" data-widget="{{ .Get "widget" }}"
   {{- range $k, $v := .Params }}{{ if not (in (slice "widget" "caption" "fallback" "alt") $k) }} data-{{ $k }}="{{ $v }}"{{ end }}{{ end }}>
   {{- with .Get "fallback" }}<noscript><img src="{{ . }}" alt="{{ $.Get "alt" }}"></noscript>{{ end }}

@@ -21,6 +21,8 @@ article img { display: block; max-width: 100%; height: auto; margin: 1.5em auto;
 table { border-collapse: collapse; display: block; overflow-x: auto; font-size: 0.9em; margin: 1.2em 0; }
 th, td { border: 1px solid var(--rule); padding: 4px 10px; }
 code { background: var(--code); padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+pre { overflow-x: auto; padding: 12px 14px; border-radius: 6px; font-size: 0.8em; line-height: 1.45; }
+pre code { background: none; padding: 0; font-size: inherit; }
 blockquote { border-left: 3px solid var(--rule); margin-left: 0; padding-left: 16px; color: var(--muted); }
 .ask { margin: 2.5em 0 0; padding: 14px 18px; border: 1px solid var(--rule); border-left: 4px solid #d63384; border-radius: 6px; font: 0.9em/1.55 system-ui, sans-serif; }
 .prevnext { display: flex; justify-content: space-between; gap: 16px; margin: 3em 0 1em; padding-top: 1em; border-top: 1px solid var(--rule); font-family: system-ui, sans-serif; font-size: 0.9em; }
@@ -84,3 +86,33 @@ main:has(.hero) { max-width: 1040px; }
 
 .series-intro { max-width: 640px; margin-bottom: 1.2em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* series navigation pane, left of a post */
+body:has(.with-nav) header.site, body:has(.with-nav) footer.site, main:has(.with-nav) { max-width: 1100px; }
+.with-nav { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; }
+.with-nav > article { max-width: 760px; min-width: 0; }
+.series-nav { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 2.6em 0 2em; font: 0.78em/1.45 system-ui, sans-serif; }
+.series-nav summary { display: none; }
+@media (min-width: 901px) { .series-nav::details-content { content-visibility: visible; height: auto; } }
+.series-nav .series-title { display: block; margin-bottom: 0.8em; color: var(--edge); text-decoration: none; font-size: 0.85em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.series-nav ol, .series-nav ul { list-style: none; margin: 0; padding: 0; }
+.series-nav > nav > ol > li { margin: 0 0 0.3em; }
+.series-nav li > a { display: block; padding: 5px 10px; border-left: 3px solid var(--rule); color: var(--fg); text-decoration: none; }
+.series-nav li > a:hover { border-left-color: var(--muted); background: var(--panel); }
+.series-nav .part { display: block; color: var(--muted); font-size: 0.85em; }
+.series-nav li.current > a { border-left-color: var(--edge); font-weight: 600; }
+.series-nav #TableOfContents { margin: 0.2em 0 0.6em; }
+.series-nav #TableOfContents a { padding: 3px 10px 3px 22px; color: var(--muted); font-weight: 400; }
+.series-nav #TableOfContents a:hover { color: var(--fg); }
+.series-nav #TableOfContents a.active { color: var(--fg); border-left-color: var(--edge); }
+
+@media (max-width: 900px) {
+  .with-nav { display: block; }
+  .series-nav { position: static; max-height: none; margin: 1.4em 0 0; padding: 0; border: 1px solid var(--rule); border-radius: 6px; font-size: 0.85em; }
+  .series-nav summary { display: list-item; cursor: pointer; padding: 10px 14px; font-weight: 600; }
+  .series-nav nav { padding: 0 14px 12px; }
+  .series-nav .series-title { display: none; }
+}
+
+/* banner on posts of the original series, pointing to their rewrite */
+.rewritten { margin: 1em 0 1.6em; padding: 12px 16px; border: 1px solid var(--rule); border-left: 4px solid var(--link); border-radius: 6px; font: 0.9em/1.55 system-ui, sans-serif; }

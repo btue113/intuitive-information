@@ -1,7 +1,7 @@
 ---
 title: "Error correction on the hypercube (part 2): Reed–Muller codes and majority voting"
 date: 2026-11-23
-draft: true
+draft: false
 slug: error-correction-hypercube-part-2
 part: 2
 description: "Put parity on more layers of the cube and the code fixes more flips. The failing groups no longer spell an address, so the decoder asks each question many times, on parallel copies of the same subcube, and takes the majority."
@@ -204,21 +204,34 @@ So *d* is exactly \(2^{p+1} - 1\).
 
 ## The code
 
-Store corner *c* at index *c*. `encode` fills the parity layers from the heaviest down; `decode` votes layer by layer and returns the corrected word.
+Store corner *c* at index *c* of an array of 2<sup>*m*</sup> bits; index 0 is unused. The examples in the comments use the tesseract codeword from above, written as the array of 16 bits. `encode` fills the parity layers from the heaviest down; `decode` votes layer by layer and returns the corrected word.
 
 ```rust
 /// Fills the parity corners (1..=p ones), heaviest layer first:
 /// each one makes its group, every corner containing its 1s, even.
+///
+/// Example, the tesseract (m = 4) with p = 2 and data 10110
+/// on 1111, 1110, 1101, 1011, 0111. Words are shown as word[0..16], 1 = true,
+/// in groups of 4 corners: 0000-0011, 0100-0111, 1000-1011, 1100-1111.
+///   in:   [0, 0, 0, 0,   0, 0, 0, 0,   0, 0, 0, 1,   0, 1, 0, 1]
+///   out:  [0, 0, 1, 0,   1, 0, 1, 0,   0, 1, 0, 1,   0, 1, 0, 1]
 fn encode(word: &mut [bool], p: u32) {
     let n = word.len();
     for weight in (1..=p).rev() {
         for v in (1..n).filter(|v| v.count_ones() == weight) {
-            word[v] = (v + 1..n).filter(|&c| c & v == v).fold(false, |a, c| a ^ word[c]);
+            word[v] = (v + 1..n)
+                .filter(|&c| c & v == v)
+                .fold(false, |a, c| a ^ word[c]);
         }
     }
 }
 
 /// XOR of the bits on the copy of v's group whose v-coordinates read f.
+///
+/// Example, on the codeword above with 0111, 1001 and 0100 flipped:
+///   word = [0, 0, 1, 0,   0, 0, 1, 1,   0, 0, 0, 1,   0, 1, 0, 1]
+///   v = 1110, f = 1110: edge 1110-1111 holds 0, 1 -> true
+///   v = 1110, f = 1000: edge 1000-1001 holds 0, 0 -> false (1001 flipped)
 fn copy_parity(word: &[bool], v: usize, f: usize) -> bool {
     let free = !v & (word.len() - 1);
     let (mut parity, mut g) = (false, free);
@@ -230,6 +243,12 @@ fn copy_parity(word: &[bool], v: usize, f: usize) -> bool {
 }
 
 /// Majority-vote decoder: corrects up to 2^p - 1 flips.
+///
+/// Example, p = 2, the codeword above with 0111, 1001 and 0100 flipped:
+///   in:   [0, 0, 1, 0,   0, 0, 1, 1,   0, 0, 0, 1,   0, 1, 0, 1]
+///   out:  [0, 0, 1, 0,   1, 0, 1, 0,   0, 1, 0, 1,   0, 1, 0, 1]
+/// The output is the codeword. Along the way 1110 votes 4 to 3 for 1,
+/// as in Step 1.
 fn decode(received: &[bool], p: u32) -> Vec<bool> {
     let n = received.len();
     let m = n.trailing_zeros();
