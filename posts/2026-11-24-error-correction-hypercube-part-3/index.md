@@ -1,7 +1,7 @@
 ---
 title: "Error correction on the hypercube (part 3): Fast decoding with one sweep, bit-packing, and a voting plan"
 date: 2026-11-24
-draft: true
+draft: false
 slug: error-correction-hypercube-part-3
 part: 3
 description: "Part 2's voting decoder is correct but slow: it reads the same corners again and again. Three steps keep its answers and make it up to 1,100× faster to encode, 3,900× faster on a clean block and 11× faster on a noisy one: one sweep over the edges checks every group at once, packing 64 corners into a u64 reads a whole copy in two instructions, and one voting plan per layer polls only the copies a majority needs."
