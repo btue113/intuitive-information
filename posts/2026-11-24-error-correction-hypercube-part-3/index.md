@@ -211,7 +211,7 @@ The early stop helps every layer, the lowest included. The lowest layer holds mo
 | Tesseract, *p* = 2 | 71 | 63 | 36 |
 | 15-cube, *p* = 7 | 536 million | 323 million | 162 million |
 
-That is at most 1.7× fewer reads, 3.4× with the early stop, and the work still grows like *k* · *n*: every copy is a subcube, so each voter still reads most of the cube. [Part 4](/intuitive-information/error-correction-hypercube-part-4/) changes that.
+That is at most 1.7× fewer reads, 3.4× with the early stop, and the work still grows like *k* · *n*: every copy is a subcube, so each voter still reads most of the cube. Part 4 changes that.
 
 **Before**, [Part 2's `decode`](/intuitive-information/error-correction-hypercube-part-2/#the-code) polls every non-zero setting *f* of the voter's 1s:
 
@@ -308,8 +308,8 @@ With one parity layer, as on the 3-cube with *p* = 1, no group holds a second pa
 
 ## What's next
 
-1. **Noisy blocks still grow like *k* · *n*.** Every voter still reads most of the cube. [Part 4](/intuitive-information/error-correction-hypercube-part-4/) folds the cube in half so the voters share their reads: *n* log *n*, up to 120× faster than this post's voting at the 15-cube, and it corrects more flips.
-2. **Hard flips at long lengths: change the code.** However fast it is decoded, Reed–Muller loses to BCH on hard flips from length 255 up, because the layers spend parity unevenly. [Part 5](/intuitive-information/error-correction-hypercube-part-5/) keeps the cube but checks it along tilted lines instead of layers, giving every corner the same number of votes.
+1. **Noisy blocks still grow like *k* · *n*.** Every voter still reads most of the cube. Part 4 folds the cube in half so the voters share their reads: *n* log *n*, up to 120× faster than this post's voting at the 15-cube, and it corrects more flips.
+2. **Hard flips at long lengths: change the code.** However fast it is decoded, Reed–Muller loses to BCH on hard flips from length 255 up, because the layers spend parity unevenly. Part 5 keeps the cube but checks it along tilted lines instead of layers, giving every corner the same number of votes.
 
 ## References
 
