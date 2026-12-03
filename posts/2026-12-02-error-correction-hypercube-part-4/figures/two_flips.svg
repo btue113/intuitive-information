@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 468" width="900" height="468" font-family="system-ui, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="66.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#666" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="110.0" y="388.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#666">0000</text>
+<g><rect x="66.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="110.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0001</text>
+<text x="110.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="66.0" y="160.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="110.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0010</text>
+<text x="110.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="66.0" y="68.0" width="88" height="88" rx="6" fill="#d9363e" fill-opacity="0.25" stroke="#d9363e" stroke-width="4"/></g>
+<text x="110.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0011</text>
+<text x="110.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">3</text>
+<g><rect x="158.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="202.0" y="364.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0100</text>
+<text x="202.0" y="397.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">2</text>
+<g><rect x="158.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="202.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0101</text>
+<text x="202.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">0</text>
+<g><rect x="158.0" y="160.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="202.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0110</text>
+<text x="202.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">2</text>
+<g><rect x="158.0" y="68.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="202.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0111</text>
+<text x="202.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="250.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="294.0" y="364.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1000</text>
+<text x="294.0" y="397.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">0</text>
+<g><rect x="250.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="294.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1001</text>
+<text x="294.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="250.0" y="160.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="294.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1010</text>
+<text x="294.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">2</text>
+<g><rect x="250.0" y="68.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="294.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1011</text>
+<text x="294.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">2</text>
+<g><rect x="342.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="386.0" y="364.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1100</text>
+<text x="386.0" y="397.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">2</text>
+<g><rect x="342.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="386.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1101</text>
+<text x="386.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">2</text>
+<g><rect x="342.0" y="160.0" width="88" height="88" rx="6" fill="#d9363e" fill-opacity="0.25" stroke="#d9363e" stroke-width="4"/></g>
+<text x="386.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1110</text>
+<text x="386.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">3</text>
+<g><rect x="342.0" y="68.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="386.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1111</text>
+<text x="386.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">2</text>
+<text x="110.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">00**</text>
+<text x="56.0" y="388.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**00</text>
+<text x="202.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">01**</text>
+<text x="56.0" y="296.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**01</text>
+<text x="294.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">10**</text>
+<text x="56.0" y="204.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**10</text>
+<text x="386.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">11**</text>
+<text x="56.0" y="112.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**11</text>
+<text x="248.0" y="26.0" text-anchor="middle" font-size="18" font-weight="700" fill="#222">Received: 1110 and 0011 flipped</text>
+<text x="248.0" y="50.0" text-anchor="middle" font-size="15" font-weight="400" fill="#666">6 of the 15 lines fail</text>
+<rect x="514.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#666" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="558.0" y="388.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#666">0000</text>
+<g><rect x="514.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="558.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0001</text>
+<text x="558.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="514.0" y="160.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="558.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0010</text>
+<text x="558.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="514.0" y="68.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="558.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0011</text>
+<text x="558.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="606.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="650.0" y="364.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0100</text>
+<text x="650.0" y="397.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="606.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="650.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0101</text>
+<text x="650.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="606.0" y="160.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="650.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0110</text>
+<text x="650.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="606.0" y="68.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="650.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0111</text>
+<text x="650.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">0</text>
+<g><rect x="698.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="742.0" y="364.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1000</text>
+<text x="742.0" y="397.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="698.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="742.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1001</text>
+<text x="742.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">0</text>
+<g><rect x="698.0" y="160.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="742.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1010</text>
+<text x="742.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="698.0" y="68.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="742.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1011</text>
+<text x="742.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="790.0" y="344.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="834.0" y="364.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1100</text>
+<text x="834.0" y="397.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="790.0" y="252.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="834.0" y="272.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1101</text>
+<text x="834.0" y="305.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<g><rect x="790.0" y="160.0" width="88" height="88" rx="6" fill="#d9363e" fill-opacity="0.25" stroke="#d9363e" stroke-width="4"/></g>
+<text x="834.0" y="180.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1110</text>
+<text x="834.0" y="213.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">4</text>
+<g><rect x="790.0" y="68.0" width="88" height="88" rx="6" fill="#fff" stroke="#d63384" stroke-width="1.5"/></g>
+<text x="834.0" y="88.1" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1111</text>
+<text x="834.0" y="121.2" dy="0.35em" text-anchor="middle" font-size="33" font-weight="700" fill="#222">1</text>
+<text x="558.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">00**</text>
+<text x="504.0" y="388.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**00</text>
+<text x="650.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">01**</text>
+<text x="504.0" y="296.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**01</text>
+<text x="742.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">10**</text>
+<text x="504.0" y="204.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**10</text>
+<text x="834.0" y="454.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">11**</text>
+<text x="504.0" y="112.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**11</text>
+<text x="696.0" y="26.0" text-anchor="middle" font-size="18" font-weight="700" fill="#222">After flipping 0011 back</text>
+<text x="696.0" y="50.0" text-anchor="middle" font-size="15" font-weight="400" fill="#666">4 of the 15 lines fail</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 852 486" width="852" height="486" font-family="system-ui, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#666"/></marker></defs>
+<rect x="152.0" y="344.0" width="100" height="100" rx="6" fill="#fff" stroke="#666" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="202.0" y="394.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#666">0000</text>
+<g><rect x="152.0" y="240.0" width="100" height="100" rx="6" fill="#f5b700" fill-opacity="0.38" stroke="#f5b700" stroke-width="1.5"/></g>
+<text x="202.0" y="263.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#666">0001</text>
+<text x="202.0" y="300.4" dy="0.35em" text-anchor="middle" font-size="37" font-weight="700" fill="#222">P</text>
+<g><rect x="152.0" y="136.0" width="100" height="100" rx="6" fill="#f5b700" fill-opacity="0.38" stroke="#f5b700" stroke-width="1.5"/></g>
+<text x="202.0" y="159.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#666">0010</text>
+<text x="202.0" y="196.4" dy="0.35em" text-anchor="middle" font-size="37" font-weight="700" fill="#222">P</text>
+<g><rect x="152.0" y="32.0" width="100" height="100" rx="6" fill="#f5b700" fill-opacity="0.38" stroke="#f5b700" stroke-width="1.5"/></g>
+<text x="202.0" y="55.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#666">0011</text>
+<text x="202.0" y="92.4" dy="0.35em" text-anchor="middle" font-size="37" font-weight="700" fill="#222">P</text>
+<g><rect x="256.0" y="344.0" width="100" height="100" rx="6" fill="#f5b700" fill-opacity="0.38" stroke="#f5b700" stroke-width="1.5"/></g>
+<text x="306.0" y="367.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#666">0100</text>
+<text x="306.0" y="404.4" dy="0.35em" text-anchor="middle" font-size="37" font-weight="700" fill="#222">P</text>
+<g><rect x="256.0" y="240.0" width="100" height="100" rx="6" fill="#2b8a3e" fill-opacity="0.38" stroke="#2b8a3e" stroke-width="1.5"/></g>
+<text x="306.0" y="290.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">0101</text>
+<g><rect x="256.0" y="136.0" width="100" height="100" rx="6" fill="#7048e8" fill-opacity="0.38" stroke="#7048e8" stroke-width="1.5"/></g>
+<text x="306.0" y="186.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">0110</text>
+<g><rect x="256.0" y="32.0" width="100" height="100" rx="6" fill="#e03131" fill-opacity="0.38" stroke="#e03131" stroke-width="1.5"/></g>
+<text x="306.0" y="82.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">0111</text>
+<g><rect x="360.0" y="344.0" width="100" height="100" rx="6" fill="#f5b700" fill-opacity="0.38" stroke="#f5b700" stroke-width="1.5"/></g>
+<text x="410.0" y="367.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#666">1000</text>
+<text x="410.0" y="404.4" dy="0.35em" text-anchor="middle" font-size="37" font-weight="700" fill="#222">P</text>
+<g><rect x="360.0" y="240.0" width="100" height="100" rx="6" fill="#e03131" fill-opacity="0.38" stroke="#e03131" stroke-width="1.5"/></g>
+<text x="410.0" y="290.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">1001</text>
+<g><rect x="360.0" y="136.0" width="100" height="100" rx="6" fill="#2b8a3e" fill-opacity="0.38" stroke="#2b8a3e" stroke-width="1.5"/></g>
+<text x="410.0" y="186.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">1010</text>
+<g><rect x="360.0" y="32.0" width="100" height="100" rx="6" fill="#7048e8" fill-opacity="0.38" stroke="#7048e8" stroke-width="1.5"/></g>
+<text x="410.0" y="82.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">1011</text>
+<g><rect x="464.0" y="344.0" width="100" height="100" rx="6" fill="#f5b700" fill-opacity="0.38" stroke="#f5b700" stroke-width="1.5"/></g>
+<text x="514.0" y="367.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#666">1100</text>
+<text x="514.0" y="404.4" dy="0.35em" text-anchor="middle" font-size="37" font-weight="700" fill="#222">P</text>
+<g><rect x="464.0" y="240.0" width="100" height="100" rx="6" fill="#7048e8" fill-opacity="0.38" stroke="#7048e8" stroke-width="1.5"/></g>
+<text x="514.0" y="290.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">1101</text>
+<g><rect x="464.0" y="136.0" width="100" height="100" rx="6" fill="#e03131" fill-opacity="0.38" stroke="#e03131" stroke-width="1.5"/></g>
+<text x="514.0" y="186.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">1110</text>
+<g><rect x="464.0" y="32.0" width="100" height="100" rx="6" fill="#2b8a3e" fill-opacity="0.38" stroke="#2b8a3e" stroke-width="1.5"/></g>
+<text x="514.0" y="82.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" fill="#222">1111</text>
+<text x="202.0" y="466.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">00**</text>
+<text x="142.0" y="394.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**00</text>
+<text x="306.0" y="466.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">01**</text>
+<text x="142.0" y="290.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**01</text>
+<text x="410.0" y="466.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">10**</text>
+<text x="142.0" y="186.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**10</text>
+<text x="514.0" y="466.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">11**</text>
+<text x="142.0" y="82.0" dy="0.35em" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">**11</text>
+<path d="M 556 319 H 228" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M 275 40 V 368" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M 556 215 H 228" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M 379 40 V 368" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M 556 111 H 228" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<path d="M 483 40 V 368" stroke="#666" stroke-width="1.5" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<rect x="602" y="72" width="26" height="26" rx="5" fill="#f5b700" fill-opacity="0.38" stroke="#f5b700" stroke-width="1.5"/>
+<text x="640.0" y="87.0" text-anchor="start" font-size="17" font-weight="700" fill="#222">Edge corners</text>
+<text x="640.0" y="110.0" text-anchor="start" font-size="15" font-weight="400" fill="#666">parity of a row or a column</text>
+<rect x="602" y="148" width="26" height="26" rx="5" fill="#2b8a3e" fill-opacity="0.38" stroke="#2b8a3e" stroke-width="1.5"/>
+<text x="640.0" y="163.0" text-anchor="start" font-size="17" font-weight="700" fill="#222">Triple A</text>
+<text x="640.0" y="186.0" text-anchor="start" font-size="15" font-weight="400" fill="#666">0101  1010  1111</text>
+<rect x="602" y="224" width="26" height="26" rx="5" fill="#7048e8" fill-opacity="0.38" stroke="#7048e8" stroke-width="1.5"/>
+<text x="640.0" y="239.0" text-anchor="start" font-size="17" font-weight="700" fill="#222">Triple B</text>
+<text x="640.0" y="262.0" text-anchor="start" font-size="15" font-weight="400" fill="#666">0110  1011  1101</text>
+<rect x="602" y="300" width="26" height="26" rx="5" fill="#e03131" fill-opacity="0.38" stroke="#e03131" stroke-width="1.5"/>
+<text x="640.0" y="315.0" text-anchor="start" font-size="17" font-weight="700" fill="#222">Triple C</text>
+<text x="640.0" y="338.0" text-anchor="start" font-size="15" font-weight="400" fill="#666">0111  1001  1110</text>
+<text x="602.0" y="394.0" text-anchor="start" font-size="15" font-weight="400" fill="#222">The three triples must</text>
+<text x="602.0" y="414.0" text-anchor="start" font-size="15" font-weight="400" fill="#222">have the same parity.</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" font-family="system-ui, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<circle cx="240" cy="250" r="160" fill="none" stroke="#d63384" stroke-opacity="0.3" stroke-width="3"/>
+<polygon points="240.0,90.0 399.1,266.7 87.8,200.6 121.1,142.9" fill="#f08c00" fill-opacity="0.14" stroke="#f08c00" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="240.0" cy="90.0" r="17" fill="#f08c00" stroke="#f08c00" stroke-width="3"/>
+<text x="240.0" y="90.0" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">0</text>
+<text x="240.0" y="46.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0001</text>
+<circle cx="305.1" cy="103.8" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="305.1" y="103.8" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">1</text>
+<text x="323.0" y="63.6" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0100</text>
+<circle cx="358.9" cy="142.9" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="358.9" y="142.9" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">2</text>
+<text x="391.6" y="113.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0110</text>
+<circle cx="392.2" cy="200.6" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="392.2" y="200.6" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">3</text>
+<text x="434.0" y="187.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1110</text>
+<circle cx="399.1" cy="266.7" r="17" fill="#f08c00" stroke="#f08c00" stroke-width="3"/>
+<text x="399.1" y="266.7" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">4</text>
+<text x="442.9" y="271.3" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0101</text>
+<circle cx="378.6" cy="330.0" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="378.6" y="330.0" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">5</text>
+<text x="416.7" y="352.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0010</text>
+<circle cx="334.0" cy="379.4" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="334.0" y="379.4" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">6</text>
+<text x="359.9" y="415.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1000</text>
+<circle cx="273.3" cy="406.5" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="273.3" y="406.5" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">7</text>
+<text x="282.4" y="449.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1011</text>
+<circle cx="206.7" cy="406.5" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="206.7" y="406.5" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">8</text>
+<text x="197.6" y="449.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0111</text>
+<circle cx="146.0" cy="379.4" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="146.0" y="379.4" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">9</text>
+<text x="120.1" y="415.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1010</text>
+<circle cx="101.4" cy="330.0" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="101.4" y="330.0" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">10</text>
+<text x="63.3" y="352.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0011</text>
+<circle cx="80.9" cy="266.7" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="80.9" y="266.7" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">11</text>
+<text x="37.1" y="271.3" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1100</text>
+<circle cx="87.8" cy="200.6" r="17" fill="#f08c00" stroke="#f08c00" stroke-width="3"/>
+<text x="87.8" y="200.6" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">12</text>
+<text x="46.0" y="187.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1101</text>
+<circle cx="121.1" cy="142.9" r="17" fill="#f08c00" stroke="#f08c00" stroke-width="3"/>
+<text x="121.1" y="142.9" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">13</text>
+<text x="88.4" y="113.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1001</text>
+<circle cx="174.9" cy="103.8" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="174.9" y="103.8" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">14</text>
+<text x="157.0" y="63.6" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1111</text>
+<text x="240.0" y="244.0" text-anchor="middle" font-size="17" font-weight="700" fill="#222">line 0: row **01</text>
+<text x="240.0" y="266.0" text-anchor="middle" font-size="14" font-weight="400" fill="#666">positions 0, 4, 12, 13</text>
+<circle cx="720" cy="250" r="160" fill="none" stroke="#d63384" stroke-opacity="0.3" stroke-width="3"/>
+<polygon points="785.1,103.8 858.6,330.0 601.1,142.9 654.9,103.8" fill="#7048e8" fill-opacity="0.14" stroke="#7048e8" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="720.0" cy="90.0" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="720.0" y="90.0" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">0</text>
+<text x="720.0" y="46.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0001</text>
+<circle cx="785.1" cy="103.8" r="17" fill="#7048e8" stroke="#7048e8" stroke-width="3"/>
+<text x="785.1" y="103.8" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text>
+<text x="803.0" y="63.6" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0100</text>
+<circle cx="838.9" cy="142.9" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="838.9" y="142.9" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">2</text>
+<text x="871.6" y="113.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0110</text>
+<circle cx="872.2" cy="200.6" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="872.2" y="200.6" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">3</text>
+<text x="914.0" y="187.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1110</text>
+<circle cx="879.1" cy="266.7" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="879.1" y="266.7" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">4</text>
+<text x="922.9" y="271.3" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0101</text>
+<circle cx="858.6" cy="330.0" r="17" fill="#7048e8" stroke="#7048e8" stroke-width="3"/>
+<text x="858.6" y="330.0" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">5</text>
+<text x="896.7" y="352.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0010</text>
+<circle cx="814.0" cy="379.4" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="814.0" y="379.4" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">6</text>
+<text x="839.9" y="415.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1000</text>
+<circle cx="753.3" cy="406.5" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="753.3" y="406.5" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">7</text>
+<text x="762.4" y="449.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1011</text>
+<circle cx="686.7" cy="406.5" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="686.7" y="406.5" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">8</text>
+<text x="677.6" y="449.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0111</text>
+<circle cx="626.0" cy="379.4" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="626.0" y="379.4" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">9</text>
+<text x="600.1" y="415.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1010</text>
+<circle cx="581.4" cy="330.0" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="581.4" y="330.0" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">10</text>
+<text x="543.3" y="352.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">0011</text>
+<circle cx="560.9" cy="266.7" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="560.9" y="266.7" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">11</text>
+<text x="517.1" y="271.3" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1100</text>
+<circle cx="567.8" cy="200.6" r="17" fill="#fff" stroke="#d63384" stroke-width="3"/>
+<text x="567.8" y="200.6" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#222">12</text>
+<text x="526.0" y="187.0" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1101</text>
+<circle cx="601.1" cy="142.9" r="17" fill="#7048e8" stroke="#7048e8" stroke-width="3"/>
+<text x="601.1" y="142.9" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">13</text>
+<text x="568.4" y="113.5" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1001</text>
+<circle cx="654.9" cy="103.8" r="17" fill="#7048e8" stroke="#7048e8" stroke-width="3"/>
+<text x="654.9" y="103.8" dy="0.35em" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">14</text>
+<text x="637.0" y="63.6" dy="0.35em" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#666">1111</text>
+<text x="720.0" y="244.0" text-anchor="middle" font-size="17" font-weight="700" fill="#222">line 1: a diagonal B</text>
+<text x="720.0" y="266.0" text-anchor="middle" font-size="14" font-weight="400" fill="#666">positions 1, 5, 13, 14</text>
+<text x="480.0" y="40.0" text-anchor="middle" font-size="16" font-weight="400" fill="#666">move on by 1 →</text>
+</svg>
