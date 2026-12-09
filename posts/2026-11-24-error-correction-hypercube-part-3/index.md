@@ -306,11 +306,32 @@ Follow parity corner `0010` on the tesseract with Part 2's data `10110`. Its gro
 
 With one parity layer, as on the 3-cube with *p* = 1, no group holds a second parity corner, so sweep 1 already gives the parity bits. With more layers it gives `0010` a 0 where the codeword has 1, and sweep 2 fills in every layer at once, the job Part 2's `encode` does one layer at a time.
 
+## How good is the code?
+
+Speed is one question. The other is how many flips a code survives for the share of its bits that carry data, its **rate** *k*/*n*. Shannon answered the second one in 1948 [[2]](#ref-2): if each bit flips with probability *p*, no code can have a rate above
+
+$$1 - H(p), \qquad H(p) = -p \log_2 p - (1 - p) \log_2 (1 - p),$$
+
+and long enough codes come as close to it as you like. That is the **Shannon limit** for hard flips.
+
+The usual code to compare against is **BCH** (Hocquenghem, 1959; Bose and Ray-Chaudhuri, 1960 [[3]](#ref-3), [[4]](#ref-4)). It runs in flash memory controllers and in DVB-S2 satellite TV, and it has the same lengths as the cube, 2<sup>*m*</sup> − 1. It fixes *t* flips with about *m* · *t* parity bits, using arithmetic in a field of 2<sup>*m*</sup> elements instead of geometry. This series uses it only as a yardstick.
+
+The figure places every code by the flip rate at which it loses 1 block in 1,000: the cube's codes for every *p*, decoded with this post's voting, and BCH codes of the same length.
+
+![Rate against the flip rate each code survives, for 63-bit and 1023-bit blocks. At 63 bits the hypercube codes and BCH lie on one curve. At 1023 bits BCH survives several times more flips at most rates. Both stay far below the Shannon limit.](figures/shannon.svg)
+
+- **On short blocks, the cube is among the leaders.** At 63 bits the two families lie on one curve. With *p* = 1 they are the same Hamming code, and at the lowest rate the cube survives 12.2% flips against BCH's 10.9%, because voting also fixes many patterns beyond its guarantee.
+- **On long blocks, it falls behind.** At 1023 bits and rate 62% (*p* = 4, *t* = 15), the cube survives 0.67% flips. The BCH code with the same *k* fixes 42 flips and survives 2.5%.
+- **Both are far from the limit.** At rate 1/2 the limit allows 11% flips; BCH at 1023 bits survives about 3.5%. Part of that gap is the finite block length, and part is that every decoder so far sees only hard 0s and 1s.
+
 ## What's next
 
-1. **Hard flips at long lengths: change the code.** However fast it is decoded, Reed–Muller loses to BCH on hard flips from length 255 up, because the layers spend parity unevenly. [Part 4](/intuitive-information/error-correction-hypercube-part-4/) keeps the cube and this post's packed words, but checks the cube along tilted lines instead of layers, giving every corner the same number of votes.
+1. **Hard flips at long lengths: change the code.** However fast it is decoded, the cube's code falls behind BCH on long blocks, as the right panel shows, because the layers spend parity unevenly. [Part 4](/intuitive-information/error-correction-hypercube-part-4/) keeps the cube and this post's packed words, but checks the cube along tilted lines instead of layers, giving every corner the same number of votes.
 2. **Soft information.** Every decoder so far sees only hard 0s and 1s. Part 5 starts on decoders that know how sure they are of each bit. Folding the cube in half comes with them: the voters share their reads, so noisy blocks no longer cost *k* · *n*.
 
 ## References
 
 1. <span id="ref-1"></span>I. S. Reed, ["A class of multiple-error-correcting codes and the decoding scheme,"](https://doi.org/10.1109/TIT.1954.1057465) *Transactions of the IRE Professional Group on Information Theory*, vol. 4, no. 4, pp. 38–49, 1954. Reed's majority-logic decoder is the voting this post speeds up.
+2. <span id="ref-2"></span>C. E. Shannon, ["A mathematical theory of communication,"](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) *Bell System Technical Journal*, vol. 27, pp. 379–423 and 623–656, 1948.
+3. <span id="ref-3"></span>A. Hocquenghem, "Codes correcteurs d'erreurs," *Chiffres*, vol. 2, pp. 147–156, 1959.
+4. <span id="ref-4"></span>R. C. Bose and D. K. Ray-Chaudhuri, ["On a class of error correcting binary group codes,"](https://doi.org/10.1016/S0019-9958(60)90287-4) *Information and Control*, vol. 3, no. 1, pp. 68–79, 1960.

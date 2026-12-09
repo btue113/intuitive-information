@@ -1133,7 +1133,7 @@
       const q = drawCube(box, 3, { label: title });
       return { q, ttl };
     };
-    const U = half("u: front ⊕ back, folded"), Cc = half("c: front and back, combined");
+    const U = half("u: inner ⊕ outer, folded"), Cc = half("c: inner and outer, combined");
     const list = html("ol", { class: "cw-steps" }, host);
     const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
     const btns = html("div", { class: "cw-buttons" }, host);
@@ -1146,8 +1146,8 @@
       `Fold: each corner xyz of u gets f(a, b) from 0xyz and 1xyz: ${fv.map(fmt).join(", ")}.`,
       `Decode u. With p = 2 layers the 3-cube is a repetition code, all 8 corners equal: the sum is ${fmt(fsum)}, so every bit of u is ${u[0]}.`,
       `Combine: each corner of c gets ${u[0] ? "b − a" : "b + a"}: ${gv.map(fmt).join(", ")}.`,
-      `Decode c. With p − 1 = 1 layer the 3-cube is first order: of its 16 codewords, ${c.join("")} agrees best with the tallies (score +${best.score}).`,
-      `Rebuild: back = c, front = c ⊕ u.`,
+      `Decode c. With p − 1 = 1 layer the 3-cube is first order: of its 16 codewords, ${c.join("")} agrees best with the tallies (score +${best.score}: the tallies it agrees with minus the ones it disagrees with).`,
+      `Rebuild: outer = c, inner = c ⊕ u.`,
     ];
 
     function render() {
@@ -1174,7 +1174,98 @@
     render();
   }
 
-  const WIDGETS = { "face-flip": faceFlip, vote, channel, layers, footprint, reads, copyreads, pollall, sweep, subcube, fold };
+  // ---------- widget: encode (Part 4's (15, 7) code: clear the data with rotated copies of the seed) ----------
+  // data-message: the 7 data bits for positions 8..14. Corners are labelled by ring position:
+  // position i holds alpha^i, walked from 0001 by "shift left, XOR in 0011 on overflow".
+  function encode(host) {
+    const m = 4, N = 15, LINE = [0, 4, 12, 13], SEED = [0, 4, 6, 7, 8];
+    const RING = []; for (let x = 1, i = 0; i < N; i++) { RING.push(x); x <<= 1; if (x & 16) x ^= 0b10011; }
+    const evenLines = (w) => { let f = 0; for (let l = 0; l < N; l++) f += LINE.reduce((a, d) => a ^ w[(l + d) % N], 0); return f === 0; };
+    let data = (host.dataset.message || "1011001").split("").map(Number);
+
+    const pic = drawCube(host, m, { drop0: true, label: "Encoding on the tesseract; corners labelled by ring position" });
+    RING.forEach((c, p) => {
+      pic.nodes[c].g.classList.add(p >= 8 ? "data" : "parity");
+      pic.nodes[c].g.querySelector(".name").textContent = p;
+    });
+    const rows = html("div", { class: "cw-rows" }, host);
+    const idxRow = html("div", { class: "cw-row" }, rows);
+    html("span", { class: "cw-label" }, idxRow, "position");
+    const idx = html("div", { class: "cw-bits cw-idx" }, idxRow);
+    for (let p = 0; p < N; p++) html("span", { class: "bit" }, idx, String(p));
+    const bitRow = html("div", { class: "cw-row" }, rows);
+    const bitLabel = html("span", { class: "cw-label" }, bitRow, "");
+    const cells = html("div", { class: "cw-bits" }, bitRow);
+    const bits = [];
+    for (let p = 0; p < N; p++) {
+      const b = html("button", { type: "button", class: "bit " + (p >= 8 ? "enc-data" : "enc-parity") }, cells);
+      if (p >= 8) b.addEventListener("click", () => { if (k === 0) { data[p - 8] ^= 1; build(); render(); } });
+      else b.disabled = true;
+      bits.push(b);
+    }
+    // buttons above the text that changes, so they stay put
+    const btns = html("div", { class: "cw-buttons" }, host);
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    const list = html("ol", { class: "cw-steps" }, host);
+    const backBtn = html("button", { type: "button" }, btns, "Back");
+    const nextBtn = html("button", { type: "button" }, btns, "Next step");
+    const resetBtn = html("button", { type: "button" }, btns, "Reset");
+    backBtn.addEventListener("click", () => { k--; render(); });
+    nextBtn.addEventListener("click", () => { k++; render(); });
+    resetBtn.addEventListener("click", () => { k = 0; render(); });
+
+    // steps[j] = { word, copy, top, text }; steps[0] is the start, the last is the word sent
+    let steps = [], k = 0;
+    function build() {
+      let w = new Array(8).fill(0).concat(data);
+      steps = [{ word: w.slice(), copy: [], top: -1, text: "" }];
+      for (let top = N - 1; top >= 8; top--) {
+        if (!w[top]) { steps.push({ word: w.slice(), copy: [], top, text: `Position ${top} holds 0: nothing to clear.` }); continue; }
+        const copy = SEED.map((s) => s + top - 8);
+        copy.forEach((p) => (w[p] ^= 1));
+        const on = copy.filter((p) => w[p] && p !== top), off = copy.filter((p) => !w[p] && p !== top);
+        steps.push({ word: w.slice(), copy, top, text:
+          `Position ${top} holds 1: XOR in the seed rotated up ${top - 8}, on ${copy.join(", ")}. ${top} clears` +
+          (off.length ? `, and so ${off.length > 1 ? "do" : "does"} ${off.join(", ")}` : "") +
+          (on.length ? `; ${on.join(", ")} ${on.length > 1 ? "turn" : "turns"} on` : "") + "." });
+      }
+      const sent = w.slice(0, 8).concat(data);
+      steps.push({ word: sent, copy: [], top: -1, final: true, text:
+        `Data positions are all 0; ${w.slice(0, 8).join("")} is left on 0–7. Send it with the data: every line is ${evenLines(sent) ? "even" : "NOT even"}.` });
+    }
+
+    function render() {
+      const s = steps[k];
+      RING.forEach((c, p) => {
+        const node = pic.nodes[c];
+        node.value.textContent = s.word[p];
+        node.g.classList.toggle("diff", s.copy.includes(p) && p !== s.top);
+        node.g.classList.toggle("fixed", p === s.top && s.copy.length > 0);
+        node.g.classList.toggle("followed", p === s.top && !s.copy.length);
+        node.g.classList.toggle("dim", !s.final && k > 0 && p >= 8 && p > s.top);
+      });
+      bits.forEach((b, p) => {
+        b.textContent = s.word[p];
+        b.classList.toggle("seed", s.copy.includes(p));
+        b.classList.toggle("reading", p === s.top);
+        b.classList.toggle("off", !s.final && k > 0 && p >= 8 && p > s.top);
+        if (p >= 8) b.disabled = k !== 0;
+      });
+      bitLabel.textContent = k === 0 ? "data, parity 0" : s.final ? "word sent" : "after this step";
+      list.replaceChildren();
+      steps.slice(1, k + 1).forEach((st, i) => html("li", { class: i === k - 1 ? "cur" : "" }, list, st.text));
+      backBtn.disabled = k === 0;
+      nextBtn.disabled = k >= steps.length - 1;
+      readout.textContent = k === 0
+        ? `Data ${data.join("")} sits on positions 8–14 (blue); click a data bit to change it. Parity positions 0–7 (yellow) start at 0. The seed has 1s on 0, 4, 6, 7, 8.`
+        : s.final ? "This is a codeword: the parity left over plus the data."
+          : `Step ${k} of ${steps.length - 1}. Orange: the rotated seed. Green: the position it clears.`;
+    }
+    build();
+    render();
+  }
+
+  const WIDGETS = { "face-flip": faceFlip, vote, channel, layers, footprint, reads, copyreads, pollall, sweep, subcube, fold, encode };
 
   function init() {
     document.querySelectorAll(".cw[data-widget]").forEach((host) => {

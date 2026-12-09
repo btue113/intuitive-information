@@ -43,6 +43,8 @@ svg.cube .clickable:hover circle, svg.cube .clickable:focus-visible circle { str
 svg.cube .checkfail circle { stroke: var(--bad); stroke-width: 5; stroke-dasharray: 6 4; }
 svg.cube .flipped circle { stroke: var(--bad); stroke-width: 6; stroke-dasharray: none; }
 svg.cube .flipped .value { fill: var(--bad); }
+/* on a filled corner the value sits on a light colour in both themes: keep it dark red */
+svg.cube :is(.data, .parity, .parity2).flipped .value { fill: #9e1c20; }
 svg.cube .pointed circle { stroke-dasharray: 4 4; }
 svg.cube .pointed .name { fill: var(--bad); font-weight: 700; }
 svg.cube .dim circle { opacity: 0.35; }
@@ -125,3 +127,12 @@ svg.cube .fixed circle { stroke: var(--ok); stroke-width: 7; }
 .cw-pair > div { flex: 1 1 240px; min-width: 0; }
 .cw-pair .cw-note { text-align: center; margin: 6px 0 0; }
 .cw-pair svg.cube .value { fill: var(--fg); }
+/* the small 3-cubes put some names on an edge (001, 110): give names a halo in the panel's colour */
+.cw-pair svg.cube .name { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.cw-bits .bit.enc-data { background: var(--data); color: #222; }
+.cw-bits .bit.enc-parity { background: var(--p1); color: #222; }
+.cw .cw-bits .bit:disabled { opacity: 1; cursor: default; }
+.cw-bits .bit.enc-data:not(:disabled) { cursor: pointer; }
+.cw-bits .bit.seed { border-color: var(--pb); box-shadow: inset 0 0 0 2px var(--pb); }
+.cw-bits .bit.reading.seed { border-color: var(--ok); box-shadow: inset 0 0 0 2px var(--ok); background: var(--data); color: #222; }
+.cw-bits .bit.off { opacity: 0.45; }
