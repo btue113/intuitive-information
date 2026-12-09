@@ -1,0 +1,16 @@
+(255,163) 3.0 dB vote   errs    309 words       317 WER 9.75e-1 us/word 16.01
+(255,163) 3.0 dB ens1   errs    302 words       966 WER 3.13e-1 us/word 7.37
+(255,163) 3.0 dB ens8   errs    300 words     10343 WER 2.90e-2 us/word 27.85
+(255,163) 3.0 dB ens32  errs    300 words     71707 WER 4.18e-3 us/word 89.80
+(255,163) 4.0 dB vote   errs    308 words       458 WER 6.72e-1 us/word 16.26
+(255,163) 4.0 dB ens1   errs    301 words      7202 WER 4.18e-2 us/word 7.46
+(255,163) 4.0 dB ens8   errs    300 words   1288697 WER 2.33e-4 us/word 10.52
+(255,163) 4.0 dB ens32  errs      9 words   2000009 WER 4.50e-6 us/word 21.51
+(255,163) 5.0 dB vote   errs    303 words      1588 WER 1.91e-1 us/word 14.65
+(255,163) 5.0 dB ens1   errs    300 words    247247 WER 1.21e-3 us/word 5.86
+(255,163) 5.0 dB ens8   errs      0 words   2000009 WER 0.00e0 us/word 5.95
+(255,163) 5.0 dB ens32  errs      0 words   2000009 WER 0.00e0 us/word 6.03
+(255,163) 6.0 dB vote   errs    300 words     26116 WER 1.15e-2 us/word 11.72
+(255,163) 6.0 dB ens1   errs      6 words   2000009 WER 3.00e-6 us/word 5.74
+(255,163) 6.0 dB ens8   errs      0 words   2000009 WER 0.00e0 us/word 5.68
+(255,163) 6.0 dB ens32  errs      0 words   2000009 WER 0.00e0 us/word 5.68

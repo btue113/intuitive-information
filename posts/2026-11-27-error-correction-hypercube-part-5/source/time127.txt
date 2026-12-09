@@ -1,0 +1,12 @@
+(127,64) 2.0 dB vote   errs  27844 words     30000 WER 9.28e-1 us/word 3.89
+(127,64) 2.0 dB ens1   errs   9347 words     30000 WER 3.12e-1 us/word 1.83
+(127,64) 2.0 dB ens8   errs   1440 words     30000 WER 4.80e-2 us/word 8.38
+(127,64) 2.0 dB ens32  errs    630 words     30000 WER 2.10e-2 us/word 27.72
+(127,64) 3.0 dB vote   errs  21688 words     30000 WER 7.23e-1 us/word 3.83
+(127,64) 3.0 dB ens1   errs   2464 words     30000 WER 8.21e-2 us/word 1.88
+(127,64) 3.0 dB ens8   errs     67 words     30000 WER 2.23e-3 us/word 4.33
+(127,64) 3.0 dB ens32  errs     25 words     30000 WER 8.33e-4 us/word 10.03
+(127,64) 4.0 dB vote   errs  10622 words     30000 WER 3.54e-1 us/word 3.72
+(127,64) 4.0 dB ens1   errs    228 words     30000 WER 7.60e-3 us/word 1.89
+(127,64) 4.0 dB ens8   errs      1 words     30000 WER 3.33e-5 us/word 2.13
+(127,64) 4.0 dB ens32  errs      0 words     30000 WER 0.00e0 us/word 2.52

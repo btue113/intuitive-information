@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 525" width="560" height="525" font-family="system-ui, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="30.0" y="38.0" text-anchor="start" font-size="21" font-weight="700" fill="#222">Fold 2: the outer cube's wires</text>
+<text x="30.0" y="60.0" text-anchor="start" font-size="16" font-weight="400" fill="#666">10yz in front, 11yz behind; each wire reads f</text>
+<line x1="88.6" y1="157.6" x2="338.6" y2="157.6" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="88.6" y1="157.6" x2="88.6" y2="407.6" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="338.6" y1="157.6" x2="338.6" y2="407.6" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="88.6" y1="407.6" x2="338.6" y2="407.6" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="221.4" y1="116.4" x2="471.4" y2="116.4" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="221.4" y1="116.4" x2="221.4" y2="366.4" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="471.4" y1="116.4" x2="471.4" y2="366.4" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="221.4" y1="366.4" x2="471.4" y2="366.4" stroke="#666" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="88.6" y1="157.6" x2="221.4" y2="116.4" stroke="#1c7ed6" stroke-opacity="1" stroke-width="6" stroke-linecap="round"/>
+<line x1="338.6" y1="157.6" x2="471.4" y2="116.4" stroke="#1c7ed6" stroke-opacity="1" stroke-width="6" stroke-linecap="round"/>
+<line x1="88.6" y1="407.6" x2="221.4" y2="366.4" stroke="#1c7ed6" stroke-opacity="1" stroke-width="6" stroke-linecap="round"/>
+<line x1="338.6" y1="407.6" x2="471.4" y2="366.4" stroke="#1c7ed6" stroke-opacity="1" stroke-width="6" stroke-linecap="round"/>
+<circle cx="88.6" cy="157.6" r="24" fill="#fff"/>
+<circle cx="88.6" cy="157.6" r="24" fill="#fff" stroke="#f5b700" stroke-width="3"/>
+<g><text x="88.6" y="163.6" text-anchor="middle" font-size="16" font-weight="700" fill="#222">+1.5</text></g>
+<circle cx="338.6" cy="157.6" r="24" fill="#fff"/>
+<circle cx="338.6" cy="157.6" r="24" fill="#fff" stroke="#f5b700" stroke-width="3"/>
+<g><text x="338.6" y="163.6" text-anchor="middle" font-size="16" font-weight="700" fill="#222">+3.0</text></g>
+<circle cx="88.6" cy="407.6" r="24" fill="#fff"/>
+<circle cx="88.6" cy="407.6" r="24" fill="#fff" stroke="#f5b700" stroke-width="3"/>
+<g><text x="88.6" y="413.6" text-anchor="middle" font-size="16" font-weight="700" fill="#222">+3.0</text></g>
+<circle cx="338.6" cy="407.6" r="24" fill="#fff"/>
+<circle cx="338.6" cy="407.6" r="24" fill="#fff" stroke="#d9363e" stroke-width="5"/>
+<g><text x="338.6" y="413.6" text-anchor="middle" font-size="16" font-weight="700" fill="#d9363e">−0.8</text></g>
+<circle cx="221.4" cy="116.4" r="24" fill="#fff"/>
+<circle cx="221.4" cy="116.4" r="24" fill="#fff" stroke="#f5b700" stroke-width="3"/>
+<g><text x="221.4" y="122.4" text-anchor="middle" font-size="16" font-weight="700" fill="#222">+1.1</text></g>
+<circle cx="471.4" cy="116.4" r="24" fill="#fff"/>
+<circle cx="471.4" cy="116.4" r="24" fill="#fff" stroke="#5b9bf0" stroke-width="3"/>
+<g><text x="471.4" y="122.4" text-anchor="middle" font-size="16" font-weight="700" fill="#222">+3.0</text></g>
+<circle cx="221.4" cy="366.4" r="24" fill="#fff"/>
+<circle cx="221.4" cy="366.4" r="24" fill="#fff" stroke="#5b9bf0" stroke-width="3"/>
+<g><text x="221.4" y="372.4" text-anchor="middle" font-size="16" font-weight="700" fill="#222">+3.0</text></g>
+<circle cx="471.4" cy="366.4" r="24" fill="#fff"/>
+<circle cx="471.4" cy="366.4" r="24" fill="#fff" stroke="#5b9bf0" stroke-width="3"/>
+<g><text x="471.4" y="372.4" text-anchor="middle" font-size="16" font-weight="700" fill="#222">+1.1</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="88.6" y="127.6" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1000</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="338.6" y="127.6" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1001</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="88.6" y="377.6" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1010</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="338.6" y="377.6" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1011</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="221.4" y="86.4" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1100</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="471.4" y="86.4" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1101</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="221.4" y="336.4" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1110</text></g>
+<g><text stroke="#fff" stroke-width="4" paint-order="stroke" x="471.4" y="336.4" text-anchor="middle" font-size="13" font-weight="600" fill="#666">1111</text></g>
+<rect x="131.0" y="124.0" width="48" height="24" rx="6" fill="#fff" stroke="#1c7ed6" stroke-width="1.5"/>
+<text x="155.0" y="142.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1c7ed6">+1.1</text>
+<rect x="381.0" y="124.0" width="48" height="24" rx="6" fill="#fff" stroke="#1c7ed6" stroke-width="1.5"/>
+<text x="405.0" y="142.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1c7ed6">+3.0</text>
+<rect x="131.0" y="374.0" width="48" height="24" rx="6" fill="#fff" stroke="#1c7ed6" stroke-width="1.5"/>
+<text x="155.0" y="392.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1c7ed6">+3.0</text>
+<rect x="381.0" y="374.0" width="48" height="24" rx="6" fill="#fff" stroke="#1c7ed6" stroke-width="1.5"/>
+<text x="405.0" y="392.0" text-anchor="middle" font-size="15" font-weight="700" fill="#d9363e">−0.8</text>
+<text x="280.0" y="467.0" text-anchor="middle" font-size="19" font-weight="700" fill="#1c7ed6">total +6.3 → same</text>
+<circle cx="40" cy="499" r="10" fill="#fff" stroke="#f5b700" stroke-width="3"/>
+<text x="56.0" y="505.0" text-anchor="start" font-size="16" font-weight="400" fill="#222">parity</text>
+<circle cx="131.0" cy="499" r="10" fill="#fff" stroke="#5b9bf0" stroke-width="3"/>
+<text x="147.0" y="505.0" text-anchor="start" font-size="16" font-weight="400" fill="#222">data</text>
+<circle cx="205.0" cy="499" r="10" fill="#fff" stroke="#d9363e" stroke-width="3"/>
+<text x="221.0" y="505.0" text-anchor="start" font-size="16" font-weight="400" fill="#222">still wrong</text>
+<line x1="328.5" y1="499" x2="356.5" y2="499" stroke="#1c7ed6" stroke-width="5" stroke-linecap="round"/>
+<text x="364.5" y="505.0" text-anchor="start" font-size="16" font-weight="400" fill="#222">wires</text>
+</svg>

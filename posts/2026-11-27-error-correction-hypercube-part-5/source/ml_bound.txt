@@ -1,0 +1,9 @@
+(127,64) 2.00 dB L=8 x32: words 6047 errs 100 ml_errs 99  WER 1.65e-2  ML lower bound 1.64e-2
+(127,64) 2.50 dB L=8 x32: words 22386 errs 101 ml_errs 99  WER 4.51e-3  ML lower bound 4.42e-3
+(127,64) 3.00 dB L=8 x32: words 124176 errs 100 ml_errs 97  WER 8.05e-4  ML lower bound 7.81e-4
+(127,64) 3.50 dB L=8 x32: words 827334 errs 100 ml_errs 97  WER 1.21e-4  ML lower bound 1.17e-4
+(255,163) 2.50 dB L=8 x32: words 20256 errs 100 ml_errs 49  WER 4.94e-3  ML lower bound 2.42e-3
+(255,163) 3.00 dB L=8 x32: words 190424 errs 100 ml_errs 60  WER 5.25e-4  ML lower bound 3.15e-4
+(255,163) 3.50 dB L=8 x32: words 2806283 errs 100 ml_errs 59  WER 3.56e-5  ML lower bound 2.10e-5
+(255,163) 4.00 dB L=8 x32: words 3000009 errs 8 ml_errs 2  WER 2.67e-6  ML lower bound 6.67e-7
+Limits (normal approximation) at WER 1e-3: (127,64) 2.49 dB, (255,163) 2.44 dB.

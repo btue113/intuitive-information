@@ -1,0 +1,4 @@
+(255,163) 4.0 dB vote   errs  13409 words     20000 WER 6.70e-1 us/word 9.52
+(255,163) 4.0 dB ens1   errs    864 words     20000 WER 4.32e-2 us/word 3.37
+(255,163) 4.0 dB ens8   errs      5 words     20000 WER 2.50e-4 us/word 6.95
+(255,163) 4.0 dB ens32  errs      0 words     20000 WER 0.00e0 us/word 14.68
