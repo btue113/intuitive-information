@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" font-family="system-ui, -apple-system, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="78.0" y="30.0" text-anchor="start" font-size="20" font-weight="700" fill="#222222">Mariner 9's 5-cube code RM(1, 5) = (32, 6) on Gaussian noise</text>
+<text x="78.0" y="54.0" text-anchor="start" font-size="13.5" font-weight="400" fill="#666666">Measured in ecc-hypercube (up to 200k blocks/point): hard voting barely beats uncoded; soft FWHT saves ~3.7 dB.</text>
+<line x1="82" x2="862" y1="388.0" y2="388.0" stroke="#e8e7e2"/>
+<text x="72.0" y="393.0" text-anchor="end" font-size="13" font-weight="400" fill="#666666">10⁻⁵</text>
+<line x1="82" x2="862" y1="326.0" y2="326.0" stroke="#e8e7e2"/>
+<text x="72.0" y="331.0" text-anchor="end" font-size="13" font-weight="400" fill="#666666">10⁻⁴</text>
+<line x1="82" x2="862" y1="264.0" y2="264.0" stroke="#e8e7e2"/>
+<text x="72.0" y="269.0" text-anchor="end" font-size="13" font-weight="400" fill="#666666">10⁻³</text>
+<line x1="82" x2="862" y1="202.0" y2="202.0" stroke="#e8e7e2"/>
+<text x="72.0" y="207.0" text-anchor="end" font-size="13" font-weight="400" fill="#666666">10⁻²</text>
+<line x1="82" x2="862" y1="140.0" y2="140.0" stroke="#e8e7e2"/>
+<text x="72.0" y="145.0" text-anchor="end" font-size="13" font-weight="400" fill="#666666">10⁻¹</text>
+<line x1="82" x2="862" y1="78.0" y2="78.0" stroke="#e8e7e2"/>
+<text x="72.0" y="83.0" text-anchor="end" font-size="13" font-weight="400" fill="#666666">1</text>
+<line x1="82.0" x2="82.0" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="82.0" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">1</text>
+<line x1="177.1" x2="177.1" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="177.1" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">2</text>
+<line x1="272.2" x2="272.2" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="272.2" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">3</text>
+<line x1="367.4" x2="367.4" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="367.4" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">4</text>
+<line x1="462.5" x2="462.5" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="462.5" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">5</text>
+<line x1="557.6" x2="557.6" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="557.6" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">6</text>
+<line x1="652.7" x2="652.7" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="652.7" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">7</text>
+<line x1="747.9" x2="747.9" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="747.9" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">8</text>
+<line x1="843.0" x2="843.0" y1="78" y2="388" stroke="#e8e7e2"/>
+<text x="843.0" y="410.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">9</text>
+<text x="472.0" y="436.0" text-anchor="middle" font-size="14" font-weight="600" fill="#222222">Signal-to-noise ratio per data bit, Eb/N0 (dB)</text>
+<text x="24" y="233.0" text-anchor="middle" font-size="14" font-weight="600" fill="#222222" transform="rotate(-90 24 233.0)">Word error rate (6-bit pixels)</text>
+<line x1="82" x2="862" y1="264.0" y2="264.0" stroke="#666666" stroke-dasharray="4 4" stroke-width="1.2"/>
+<line x1="410.2" y1="264.0" x2="755.5" y2="264.0" stroke="#2b8a3e" stroke-width="2.6"/>
+<polygon points="410.2,264.0 419.2,259.0 419.2,269.0" fill="#2b8a3e"/>
+<polygon points="755.5,264.0 746.5,259.0 746.5,269.0" fill="#2b8a3e"/>
+<text x="505.3" y="252.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2b8a3e" paint-order="stroke" stroke="#fff" stroke-width="4">~3.7 dB gain</text>
+<rect x="82" y="78" width="780" height="310" fill="none" stroke="#666666" stroke-width="1.2"/>
+<polyline fill="none" stroke="#777777" stroke-width="2.2" stroke-dasharray="6 4" points="82.0,111.0 177.1,120.7 272.2,132.9 367.4,148.6 462.5,168.1 557.6,192.6 652.7,222.7 747.9,260.2 843.0,307.1"/>
+<circle cx="82.0" cy="111.0" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="177.1" cy="120.7" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="272.2" cy="132.9" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="367.4" cy="148.6" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="462.5" cy="168.1" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="557.6" cy="192.6" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="652.7" cy="222.7" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="747.9" cy="260.2" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<circle cx="843.0" cy="307.1" r="3.8" fill="#777777" stroke="#fff" stroke-width="1"/>
+<text x="648.0" y="192.9" text-anchor="start" font-size="13.5" font-weight="600" fill="#777777" paint-order="stroke" stroke="#fff" stroke-width="4">Uncoded 6-bit pixels</text>
+<polyline fill="none" stroke="#d9363e" stroke-width="2.2" points="82.0,102.1 177.1,111.2 272.2,124.2 367.4,141.8 462.5,164.8 557.6,196.9 652.7,238.3 747.9,293.9"/>
+<circle cx="82.0" cy="102.1" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<circle cx="177.1" cy="111.2" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<circle cx="272.2" cy="124.2" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<circle cx="367.4" cy="141.8" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<circle cx="462.5" cy="164.8" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<circle cx="557.6" cy="196.9" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<circle cx="652.7" cy="238.3" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<circle cx="747.9" cy="293.9" r="3.8" fill="#d9363e" stroke="#fff" stroke-width="1"/>
+<text x="277.0" y="110.4" text-anchor="start" font-size="13.5" font-weight="600" fill="#d9363e" paint-order="stroke" stroke="#fff" stroke-width="4">Part 2/3 hard voting</text>
+<polyline fill="none" stroke="#e87600" stroke-width="2.2" points="82.0,115.4 177.1,128.7 272.2,145.9 367.4,168.5 462.5,196.4 557.6,233.4 652.7,278.2 747.9,337.6"/>
+<circle cx="82.0" cy="115.4" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<circle cx="177.1" cy="128.7" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<circle cx="272.2" cy="145.9" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<circle cx="367.4" cy="168.5" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<circle cx="462.5" cy="196.4" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<circle cx="557.6" cy="233.4" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<circle cx="652.7" cy="278.2" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<circle cx="747.9" cy="337.6" r="3.8" fill="#e87600" stroke="#fff" stroke-width="1"/>
+<text x="538.6" y="318.9" text-anchor="start" font-size="13.5" font-weight="600" fill="#e87600" paint-order="stroke" stroke="#fff" stroke-width="4">Hard FWHT (±1 bits)</text>
+<polyline fill="none" stroke="#1c7ed6" stroke-width="3.2" points="82.0,145.6 177.1,170.5 272.2,199.7 367.4,242.5 462.5,293.4 557.6,363.3"/>
+<circle cx="82.0" cy="145.6" r="3.8" fill="#1c7ed6" stroke="#fff" stroke-width="1"/>
+<circle cx="177.1" cy="170.5" r="3.8" fill="#1c7ed6" stroke="#fff" stroke-width="1"/>
+<circle cx="272.2" cy="199.7" r="3.8" fill="#1c7ed6" stroke="#fff" stroke-width="1"/>
+<circle cx="367.4" cy="242.5" r="3.8" fill="#1c7ed6" stroke="#fff" stroke-width="1"/>
+<circle cx="462.5" cy="293.4" r="3.8" fill="#1c7ed6" stroke="#fff" stroke-width="1"/>
+<circle cx="557.6" cy="363.3" r="3.8" fill="#1c7ed6" stroke="#fff" stroke-width="1"/>
+<text x="353.1" y="294.7" text-anchor="end" font-size="13.5" font-weight="700" fill="#1c7ed6" paint-order="stroke" stroke="#fff" stroke-width="4">Soft FWHT (Mariner 9)</text>
+</svg>

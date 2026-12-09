@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 502" width="1280" height="502" font-family="system-ui, -apple-system, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28.0" y="34.0" text-anchor="start" font-size="20" font-weight="700" fill="#222222">Three passes on the 3-cube score all 16 codewords of (8, 4) at once</text>
+<text x="28.0" y="58.0" text-anchor="start" font-size="14.5" font-weight="400" fill="#666666">Same 8 received tallies (all zeros sent, total size = 6.0): every axis replaces each pair (x, y) with (x + y, x − y).</text>
+<text x="172.0" y="92.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#222222">Start: received</text>
+<text x="172.0" y="112.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">001 and 010 wrong</text>
+<line x1="60.0" y1="225.0" x2="208.0" y2="225.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="60.0" y1="225.0" x2="60.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="60.0" y1="225.0" x2="136.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="208.0" y1="225.0" x2="208.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="208.0" y1="225.0" x2="284.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="60.0" y1="353.0" x2="208.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="60.0" y1="353.0" x2="136.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="208.0" y1="353.0" x2="284.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="136.0" y1="165.0" x2="284.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="136.0" y1="165.0" x2="136.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="284.0" y1="165.0" x2="284.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="136.0" y1="293.0" x2="284.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<circle cx="60.0" cy="225.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="60.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+0.4</text>
+<text x="34.0" y="230.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">000</text>
+<circle cx="208.0" cy="225.0" r="21" fill="#fff5f5" stroke="#d9363e" stroke-width="4.0"/>
+<text x="208.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−0.6</text>
+<text x="233.0" y="258.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#d9363e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">001</text>
+<circle cx="60.0" cy="353.0" r="21" fill="#fff5f5" stroke="#d9363e" stroke-width="4.0"/>
+<text x="60.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−0.5</text>
+<text x="34.0" y="358.0" text-anchor="end" font-size="11.5" font-weight="700" fill="#d9363e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">010</text>
+<circle cx="208.0" cy="353.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="208.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+1.0</text>
+<text x="208.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">011</text>
+<circle cx="136.0" cy="165.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="136.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+1.0</text>
+<text x="136.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">100</text>
+<circle cx="284.0" cy="165.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="284.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+1.0</text>
+<text x="284.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">101</text>
+<circle cx="136.0" cy="293.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="136.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+1.0</text>
+<text x="110.0" y="298.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">110</text>
+<circle cx="284.0" cy="293.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="284.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+0.5</text>
+<text x="310.0" y="298.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">111</text>
+<text x="482.0" y="92.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#222222">Pass 1: horizontal</text>
+<text x="482.0" y="112.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">pair 0/1, 2/3, 4/5, 6/7</text>
+<line x1="370.0" y1="225.0" x2="518.0" y2="225.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="370.0" y1="225.0" x2="370.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="370.0" y1="225.0" x2="446.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="518.0" y1="225.0" x2="518.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="518.0" y1="225.0" x2="594.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="370.0" y1="353.0" x2="518.0" y2="353.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="370.0" y1="353.0" x2="446.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="518.0" y1="353.0" x2="594.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="446.0" y1="165.0" x2="594.0" y2="165.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="446.0" y1="165.0" x2="446.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="594.0" y1="165.0" x2="594.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="446.0" y1="293.0" x2="594.0" y2="293.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<circle cx="370.0" cy="225.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="370.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−0.2</text>
+<text x="344.0" y="230.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">000</text>
+<circle cx="518.0" cy="225.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="518.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+1.0</text>
+<text x="543.0" y="258.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">001</text>
+<circle cx="370.0" cy="353.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="370.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+0.5</text>
+<text x="344.0" y="358.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">010</text>
+<circle cx="518.0" cy="353.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="518.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−1.5</text>
+<text x="518.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">011</text>
+<circle cx="446.0" cy="165.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="446.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+2.0</text>
+<text x="446.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">100</text>
+<circle cx="594.0" cy="165.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="594.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">0.0</text>
+<text x="594.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">101</text>
+<circle cx="446.0" cy="293.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="446.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+1.5</text>
+<text x="420.0" y="298.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">110</text>
+<circle cx="594.0" cy="293.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="594.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+0.5</text>
+<text x="620.0" y="298.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">111</text>
+<text x="792.0" y="92.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#222222">Pass 2: vertical</text>
+<text x="792.0" y="112.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">pair 0/2, 1/3, 4/6, 5/7</text>
+<line x1="680.0" y1="225.0" x2="828.0" y2="225.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="680.0" y1="225.0" x2="680.0" y2="353.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="680.0" y1="225.0" x2="756.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="828.0" y1="225.0" x2="828.0" y2="353.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="828.0" y1="225.0" x2="904.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="680.0" y1="353.0" x2="828.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="680.0" y1="353.0" x2="756.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="828.0" y1="353.0" x2="904.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="756.0" y1="165.0" x2="904.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="756.0" y1="165.0" x2="756.0" y2="293.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="904.0" y1="165.0" x2="904.0" y2="293.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="756.0" y1="293.0" x2="904.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<circle cx="680.0" cy="225.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="680.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+0.3</text>
+<text x="654.0" y="230.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">000</text>
+<circle cx="828.0" cy="225.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="828.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−0.5</text>
+<text x="853.0" y="258.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">001</text>
+<circle cx="680.0" cy="353.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="680.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−0.7</text>
+<text x="654.0" y="358.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">010</text>
+<circle cx="828.0" cy="353.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="828.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+2.5</text>
+<text x="828.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">011</text>
+<circle cx="756.0" cy="165.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="756.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+3.5</text>
+<text x="756.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">100</text>
+<circle cx="904.0" cy="165.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="904.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+0.5</text>
+<text x="904.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">101</text>
+<circle cx="756.0" cy="293.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="756.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+0.5</text>
+<text x="730.0" y="298.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">110</text>
+<circle cx="904.0" cy="293.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="904.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−0.5</text>
+<text x="930.0" y="298.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">111</text>
+<text x="1102.0" y="92.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#222222">Pass 3: depth</text>
+<text x="1102.0" y="112.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">all 8 recipe scores!</text>
+<line x1="990.0" y1="225.0" x2="1138.0" y2="225.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="990.0" y1="225.0" x2="990.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="990.0" y1="225.0" x2="1066.0" y2="165.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="1138.0" y1="225.0" x2="1138.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="1138.0" y1="225.0" x2="1214.0" y2="165.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="990.0" y1="353.0" x2="1138.0" y2="353.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="990.0" y1="353.0" x2="1066.0" y2="293.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="1138.0" y1="353.0" x2="1214.0" y2="293.0" stroke="#1c7ed6" stroke-width="3.8" stroke-opacity="0.85"/>
+<line x1="1066.0" y1="165.0" x2="1214.0" y2="165.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="1066.0" y1="165.0" x2="1066.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="1214.0" y1="165.0" x2="1214.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<line x1="1066.0" y1="293.0" x2="1214.0" y2="293.0" stroke="#d63384" stroke-width="1.8" stroke-opacity="0.25"/>
+<circle cx="990.0" cy="225.0" r="21" fill="#edf7ef" stroke="#2b8a3e" stroke-width="4.0"/>
+<text x="990.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2b8a3e">+3.8</text>
+<text x="964.0" y="230.0" text-anchor="end" font-size="11.5" font-weight="700" fill="#2b8a3e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">000</text>
+<circle cx="1138.0" cy="225.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="1138.0" y="230.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">0.0</text>
+<text x="1163.0" y="258.0" text-anchor="start" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">001</text>
+<circle cx="990.0" cy="353.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="990.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−0.2</text>
+<text x="964.0" y="358.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">010</text>
+<circle cx="1138.0" cy="353.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="1138.0" y="358.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">+2.0</text>
+<text x="1138.0" y="392.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">011</text>
+<circle cx="1066.0" cy="165.0" r="21" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="4.0"/>
+<text x="1066.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c7ed6">−3.2</text>
+<text x="1066.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c7ed6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">100</text>
+<circle cx="1214.0" cy="165.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="1214.0" y="170.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−1.0</text>
+<text x="1214.0" y="136.0" text-anchor="middle" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">101</text>
+<circle cx="1066.0" cy="293.0" r="21" fill="#fff" stroke="#d63384" stroke-width="2.0"/>
+<text x="1066.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">−1.2</text>
+<text x="1040.0" y="298.0" text-anchor="end" font-size="11.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">110</text>
+<circle cx="1214.0" cy="293.0" r="21" fill="#fff4e6" stroke="#e87600" stroke-width="4.0"/>
+<text x="1214.0" y="298.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#e87600">+3.0</text>
+<text x="1240.0" y="298.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#e87600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">111</text>
+<rect x="28" y="426" width="395" height="56" rx="8" fill="#edf7ef" stroke="#2b8a3e" stroke-width="2"/>
+<text x="42.0" y="449.0" text-anchor="start" font-size="14.5" font-weight="700" fill="#2b8a3e">1st: slot 000  →  +3.8</text>
+<text x="42.0" y="470.0" text-anchor="start" font-size="13" font-weight="400" fill="#222222">0000 0000 (solid)  ·  cost (6.0 − 3.8) / 2 = 1.1</text>
+<rect x="442" y="426" width="395" height="56" rx="8" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="456.0" y="449.0" text-anchor="start" font-size="14.5" font-weight="700" fill="#1c7ed6">2nd: slot 100  →  −3.2 (flipped)</text>
+<text x="456.0" y="470.0" text-anchor="start" font-size="13" font-weight="400" fill="#222222">1111 0000 (back/front)  ·  cost (6.0 − 3.2) / 2 = 1.4</text>
+<rect x="856" y="426" width="395" height="56" rx="8" fill="#fff4e6" stroke="#e87600" stroke-width="2"/>
+<text x="870.0" y="449.0" text-anchor="start" font-size="14.5" font-weight="700" fill="#e87600">3rd: slot 111  →  +3.0</text>
+<text x="870.0" y="470.0" text-anchor="start" font-size="13" font-weight="400" fill="#222222">0110 1001 (checkerboard)  ·  cost (6.0 − 3.0) / 2 = 1.5</text>
+</svg>

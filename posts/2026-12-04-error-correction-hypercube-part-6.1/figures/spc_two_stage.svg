@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" width="1180" height="540" font-family="system-ui, -apple-system, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="34" text-anchor="start" font-size="20" font-weight="700" fill="#222222">Two-stage Spc pruning: exact top-4 out of 512 children</text>
+<text x="30" y="58" text-anchor="start" font-size="14" font-weight="400" fill="#666666">Worked example on an 8-corner even-parity leaf Spc(8) with 4 parent paths (L = 4). Only Parent 0 enters Stage 2.</text>
+<text x="205" y="92" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1c7ed6">Pass 1: weakest two corners only (zero sort)</text>
+<text x="560" y="92" text-anchor="middle" font-size="14.5" font-weight="700" fill="#222222">4-slot TopK heap</text>
+<text x="925" y="92" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2b8a3e">Pass 2: cutoff filter + FlipSet search</text>
+<rect x="30" y="112" width="350" height="82" rx="9" fill="#edf7ef" stroke="#2b8a3e" stroke-width="2.2"/>
+<text x="48" y="136" text-anchor="start" font-size="13.5" font-weight="700" fill="#222222">P0  (m = 0.2, odd parity)</text>
+<text x="48" y="159" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">v0 = 0.3,  v1 = 0.5</text>
+<text x="48" y="181" text-anchor="start" font-size="13" font-weight="700" fill="#2b8a3e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1st = 0.5    2nd = 0.7  ≤ 1.0</text>
+<line x1="380" y1="153" x2="430" y2="230" stroke="#1c7ed6" stroke-width="1.8"/>
+<rect x="30" y="210" width="350" height="82" rx="9" fill="#f1f3f5" stroke="#d8dce0" stroke-width="1.5"/>
+<text x="48" y="234" text-anchor="start" font-size="13.5" font-weight="700" fill="#666666">P1  (m = 0.6, even parity)</text>
+<text x="48" y="257" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">v0 = 0.4,  v1 = 0.6</text>
+<text x="48" y="279" text-anchor="start" font-size="13" font-weight="700" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1st = 0.6    2nd = 1.6  &gt; 1.0</text>
+<line x1="380" y1="251" x2="430" y2="230" stroke="#cccccc" stroke-width="1.2"/>
+<rect x="30" y="308" width="350" height="82" rx="9" fill="#f1f3f5" stroke="#d8dce0" stroke-width="1.5"/>
+<text x="48" y="332" text-anchor="start" font-size="13.5" font-weight="700" fill="#666666">P2  (m = 1.0, even parity)</text>
+<text x="48" y="355" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">v0 = 0.5,  v1 = 0.8</text>
+<text x="48" y="377" text-anchor="start" font-size="13" font-weight="700" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1st = 1.0    2nd = 2.3  &gt; 1.0</text>
+<line x1="380" y1="349" x2="430" y2="230" stroke="#cccccc" stroke-width="1.2"/>
+<rect x="30" y="406" width="350" height="82" rx="9" fill="#f1f3f5" stroke="#d8dce0" stroke-width="1.5"/>
+<text x="48" y="430" text-anchor="start" font-size="13.5" font-weight="700" fill="#666666">P3  (m = 1.3, odd parity)</text>
+<text x="48" y="453" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">v0 = 0.4,  v1 = 0.7</text>
+<text x="48" y="475" text-anchor="start" font-size="13" font-weight="700" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">1st = 1.7    2nd = 2.0  &gt; 1.0</text>
+<line x1="380" y1="447" x2="430" y2="230" stroke="#cccccc" stroke-width="1.2"/>
+<rect x="425" y="112" width="270" height="270" rx="10" fill="#ffffff" stroke="#1c7ed6" stroke-width="2.2"/>
+<text x="560" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#1c7ed6">After Pass 1 (8 offers)</text>
+<rect x="441" y="160" width="238" height="30" rx="6" fill="#f1f3f5" stroke="#d8dce0" stroke-width="1.4"/>
+<text x="451" y="180" text-anchor="start" font-size="12.0" font-weight="600" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">slot 1: 0.5  (P0, 1st)</text>
+<rect x="441" y="198" width="238" height="30" rx="6" fill="#f1f3f5" stroke="#d8dce0" stroke-width="1.4"/>
+<text x="451" y="218" text-anchor="start" font-size="12.0" font-weight="600" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">slot 2: 0.6  (P1, 1st)</text>
+<rect x="441" y="236" width="238" height="30" rx="6" fill="#f1f3f5" stroke="#d8dce0" stroke-width="1.4"/>
+<text x="451" y="256" text-anchor="start" font-size="12.0" font-weight="600" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">slot 3: 0.7  (P0, 2nd)</text>
+<rect x="441" y="274" width="238" height="30" rx="6" fill="#fff5f5" stroke="#d9363e" stroke-width="1.4"/>
+<text x="451" y="294" text-anchor="start" font-size="12.0" font-weight="700" fill="#d9363e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">slot 4: 1.0  (P2, 1st)  ← cut</text>
+<text x="560" y="336" text-anchor="middle" font-size="15" font-weight="700" fill="#d9363e">cutoff = 1.0</text>
+<text x="560" y="360" text-anchor="middle" font-size="12.5" font-weight="600" fill="#666666">pruned_min = 1.6  (P1&#x27;s 2nd)</text>
+<line x1="695" y1="180" x2="725" y2="180" stroke="#2b8a3e" stroke-width="2.4"/>
+<polygon points="725,180 715,175 715,185" fill="#2b8a3e"/>
+<rect x="730" y="112" width="420" height="160" rx="10" fill="#edf7ef" stroke="#2b8a3e" stroke-width="2.4"/>
+<text x="750" y="140" text-anchor="start" font-size="14.5" font-weight="700" fill="#2b8a3e">Parent 0  (2nd = 0.7 ≤ 1.0): EXPAND</text>
+<text x="750" y="166" text-anchor="start" font-size="13" font-weight="600" fill="#222222">Remaining budget = 1.0 − 0.2 = 0.8</text>
+<text x="750" y="192" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">6 other corners: [+1.8,+1.2,+2.0,+0.7,+1.5,+2.4]</text>
+<text x="750" y="216" text-anchor="start" font-size="12.5" font-weight="600" fill="#222222">Only 1 corner (+0.7) ≤ 0.8   (cheapest skipped: 1.2 → 1.4)</text>
+<text x="750" y="248" text-anchor="start" font-size="13.5" font-weight="700" fill="#2b8a3e">FlipSet pops 3rd-best = 0.9  → evicts 1.0!</text>
+<rect x="730" y="290" width="420" height="92" rx="10" fill="#f1f3f5" stroke="#d8dce0" stroke-width="1.5"/>
+<text x="750" y="320" text-anchor="start" font-size="13.5" font-weight="700" fill="#666666">Parents 1, 2, 3  (2nd = 1.6, 2.3, 2.0 &gt; 1.0): SKIPPED</text>
+<text x="750" y="345" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666">Zero sorting, zero FlipSet work — already beaten by cutoff.</text>
+<text x="750" y="367" text-anchor="start" font-size="12.5" font-weight="400" fill="#666666">Worst dropped child stays exact (pruned_min ≤ 1.0).</text>
+<rect x="425" y="406" width="725" height="98" rx="10" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2.2"/>
+<text x="458" y="436" text-anchor="start" font-size="14" font-weight="700" fill="#1c7ed6">Exact result (matching brute force over all 4 × 128 = 512 even-parity children):</text>
+<text x="458" y="464" text-anchor="start" font-size="14.5" font-weight="700" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Top-4 survivors:  0.5 (P0) · 0.6 (P1) · 0.7 (P0) · 0.9 (P0)</text>
+<text x="458" y="488" text-anchor="start" font-size="13.5" font-weight="700" fill="#d9363e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Exact lower bound:  pruned_min = 1.0  (the evicted P2 child)</text>
+</svg>

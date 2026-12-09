@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780">
+<rect width="1200" height="780" fill="white"/>
+<style>
+text { font-family: Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #18181a; }
+.title { font-size: 20px; font-weight: 700; }
+.sub { font-size: 12.5px; fill: #5d5c66; }
+.panel-title { font-size: 15px; font-weight: 700; fill: #18181a; }
+.axis-label { font-size: 13px; fill: #5d5c66; }
+.tick { font-size: 11px; fill: #5d5c66; }
+.cat { font-size: 12px; font-weight: 600; fill: #18181a; }
+.catsub { font-size: 11px; fill: #5d5c66; }
+.val-base { font-size: 10px; font-weight: 600; fill: #767d8a; }
+.val-fast { font-size: 10px; font-weight: 700; fill: #158f64; }
+.val-scl8 { font-size: 10px; font-weight: 700; fill: #d9581f; }
+.val-ascl { font-size: 10px; font-weight: 700; fill: #d0628e; }
+.val-gldpc { font-size: 10px; font-weight: 700; fill: #2a78d6; }
+.acc-bad { font-size: 10.5px; font-weight: 600; fill: #d0628e; }
+.acc-good { font-size: 10.5px; font-weight: 700; fill: #2a78d6; }
+.legend { font-size: 12.5px; fill: #18181a; }
+</style>
+<text x="28" y="34" class="title">Real-time behaviour: tail latency and pure-noise worst case (n = 128–512)</text>
+<text x="28" y="56" class="sub">Single-block latency (µs, 1 thread, best of 6 repeats). Polar: AFF3CT v3.0.2 fast decoders + CRC-11. Stems span Mean (circle) → p99 (bar) → p99.9 (diamond).</text>
+<line x1="28" y1="84" x2="52" y2="84" stroke="#767d8a" stroke-width="3.6"/>
+<text x="59" y="88.5" class="legend">Part 6 RM baseline</text>
+<line x1="203" y1="84" x2="227" y2="84" stroke="#158f64" stroke-width="3.6"/>
+<text x="234" y="88.5" class="legend">Fast RM (Ranks 1–3)</text>
+<line x1="383" y1="84" x2="407" y2="84" stroke="#d9581f" stroke-width="3.6"/>
+<text x="414" y="88.5" class="legend">Polar SCL8 + CRC-11</text>
+<line x1="568" y1="84" x2="592" y2="84" stroke="#d0628e" stroke-width="3.6"/>
+<text x="599" y="88.5" class="legend">Polar ASCL128 + CRC-11</text>
+<line x1="768" y1="84" x2="792" y2="84" stroke="#2a78d6" stroke-width="3.6"/>
+<text x="799" y="88.5" class="legend">Hypercube GLDPC (Part 7)</text>
+<circle cx="34" cy="109" r="4.5" fill="#18181a"/>
+<text x="44" y="113.5" class="legend">Mean</text>
+<line x1="102" y1="109" x2="116" y2="109" stroke="#18181a" stroke-width="3.2"/>
+<text x="123" y="113.5" class="legend">p99</text>
+<polygon points="170,103.5 175.5,109 170,114.5 164.5,109" fill="#18181a"/>
+<text x="182" y="113.5" class="legend">p99.9 (numbers above stems show p99.9 µs; maxima omitted due to OS preemption)</text>
+<text x="78" y="140" class="panel-title">At the operating point (each decoder near its own WER 10⁻⁴)</text>
+<line x1="78" y1="384.0" x2="1172" y2="384.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="388.0" text-anchor="end" class="tick">1</text>
+<line x1="78" y1="324.8" x2="1172" y2="324.8" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="328.8" text-anchor="end" class="tick">10</text>
+<line x1="78" y1="265.6" x2="1172" y2="265.6" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="269.6" text-anchor="end" class="tick">100</text>
+<line x1="78" y1="206.4" x2="1172" y2="206.4" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="210.4" text-anchor="end" class="tick">1,000</text>
+<line x1="78" y1="366.2" x2="1172" y2="366.2" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="342.6" x2="1172" y2="342.6" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="307.0" x2="1172" y2="307.0" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="283.4" x2="1172" y2="283.4" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="247.8" x2="1172" y2="247.8" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="224.3" x2="1172" y2="224.3" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="188.6" x2="1172" y2="188.6" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="165.1" x2="1172" y2="165.1" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="406.2" y1="152" x2="406.2" y2="384" stroke="#d8d6cf" stroke-width="1.2" stroke-dasharray="4,4"/>
+<line x1="734.4" y1="152" x2="734.4" y2="384" stroke="#d8d6cf" stroke-width="1.2" stroke-dasharray="4,4"/>
+<polyline points="78,152 78,384 1172,384" fill="none" stroke="#5d5c66" stroke-width="1.2"/>
+<text x="132.7" y="402" text-anchor="middle" class="cat">RM 8×4</text>
+<text x="132.7" y="417" text-anchor="middle" class="catsub">n = 128</text>
+<line x1="115.7" y1="356.8" x2="115.7" y2="293.2" stroke="#767d8a" stroke-width="3.2"/>
+<circle cx="115.7" cy="356.8" r="4.5" fill="#767d8a" stroke="white" stroke-width="1.2"/>
+<line x1="108.2" y1="305.8" x2="123.2" y2="305.8" stroke="#767d8a" stroke-width="3.0"/>
+<polygon points="115.7,288.2 120.7,293.2 115.7,298.2 110.7,293.2" fill="#767d8a" stroke="white" stroke-width="1.0"/>
+<text x="115.7" y="284.2" text-anchor="middle" class="val-base">34</text>
+<line x1="149.7" y1="364.2" x2="149.7" y2="310.0" stroke="#158f64" stroke-width="3.2"/>
+<circle cx="149.7" cy="364.2" r="4.5" fill="#158f64" stroke="white" stroke-width="1.2"/>
+<line x1="142.2" y1="321.5" x2="157.2" y2="321.5" stroke="#158f64" stroke-width="3.0"/>
+<polygon points="149.7,305.0 154.7,310.0 149.7,315.0 144.7,310.0" fill="#158f64" stroke="white" stroke-width="1.0"/>
+<text x="149.7" y="301.0" text-anchor="middle" class="val-fast">17.8</text>
+<text x="242.1" y="402" text-anchor="middle" class="cat">SCL8</text>
+<text x="242.1" y="417" text-anchor="middle" class="catsub">n = 128</text>
+<line x1="242.1" y1="326.1" x2="242.1" y2="317.7" stroke="#d9581f" stroke-width="3.2"/>
+<circle cx="242.1" cy="326.1" r="4.5" fill="#d9581f" stroke="white" stroke-width="1.2"/>
+<line x1="234.6" y1="323.9" x2="249.6" y2="323.9" stroke="#d9581f" stroke-width="3.0"/>
+<polygon points="242.1,312.7 247.1,317.7 242.1,322.7 237.1,317.7" fill="#d9581f" stroke="white" stroke-width="1.0"/>
+<text x="242.1" y="308.7" text-anchor="middle" class="val-scl8">13.2</text>
+<text x="351.5" y="402" text-anchor="middle" class="cat">ASCL128</text>
+<text x="351.5" y="417" text-anchor="middle" class="catsub">n = 128</text>
+<line x1="351.5" y1="376.1" x2="351.5" y2="301.7" stroke="#d0628e" stroke-width="3.2"/>
+<circle cx="351.5" cy="376.1" r="4.5" fill="#d0628e" stroke="white" stroke-width="1.2"/>
+<line x1="344.0" y1="326.2" x2="359.0" y2="326.2" stroke="#d0628e" stroke-width="3.0"/>
+<polygon points="351.5,296.7 356.5,301.7 351.5,306.7 346.5,301.7" fill="#d0628e" stroke="white" stroke-width="1.0"/>
+<text x="351.5" y="292.7" text-anchor="middle" class="val-ascl">25</text>
+<text x="460.9" y="402" text-anchor="middle" class="cat">RM 8×4</text>
+<text x="460.9" y="417" text-anchor="middle" class="catsub">n = 256</text>
+<line x1="443.9" y1="320.3" x2="443.9" y2="258.6" stroke="#767d8a" stroke-width="3.2"/>
+<circle cx="443.9" cy="320.3" r="4.5" fill="#767d8a" stroke="white" stroke-width="1.2"/>
+<line x1="436.4" y1="276.6" x2="451.4" y2="276.6" stroke="#767d8a" stroke-width="3.0"/>
+<polygon points="443.9,253.6 448.9,258.6 443.9,263.6 438.9,258.6" fill="#767d8a" stroke="white" stroke-width="1.0"/>
+<text x="443.9" y="249.6" text-anchor="middle" class="val-base">131</text>
+<line x1="477.9" y1="335.8" x2="477.9" y2="280.8" stroke="#158f64" stroke-width="3.2"/>
+<circle cx="477.9" cy="335.8" r="4.5" fill="#158f64" stroke="white" stroke-width="1.2"/>
+<line x1="470.4" y1="297.7" x2="485.4" y2="297.7" stroke="#158f64" stroke-width="3.0"/>
+<polygon points="477.9,275.8 482.9,280.8 477.9,285.8 472.9,280.8" fill="#158f64" stroke="white" stroke-width="1.0"/>
+<text x="477.9" y="271.8" text-anchor="middle" class="val-fast">55</text>
+<text x="570.3" y="402" text-anchor="middle" class="cat">SCL8</text>
+<text x="570.3" y="417" text-anchor="middle" class="catsub">n = 256</text>
+<line x1="570.3" y1="309.3" x2="570.3" y2="299.1" stroke="#d9581f" stroke-width="3.2"/>
+<circle cx="570.3" cy="309.3" r="4.5" fill="#d9581f" stroke="white" stroke-width="1.2"/>
+<line x1="562.8" y1="303.5" x2="577.8" y2="303.5" stroke="#d9581f" stroke-width="3.0"/>
+<polygon points="570.3,294.1 575.3,299.1 570.3,304.1 565.3,299.1" fill="#d9581f" stroke="white" stroke-width="1.0"/>
+<text x="570.3" y="290.1" text-anchor="middle" class="val-scl8">27</text>
+<text x="679.7" y="402" text-anchor="middle" class="cat">ASCL128</text>
+<text x="679.7" y="417" text-anchor="middle" class="catsub">n = 256</text>
+<line x1="679.7" y1="363.6" x2="679.7" y2="290.1" stroke="#d0628e" stroke-width="3.2"/>
+<circle cx="679.7" cy="363.6" r="4.5" fill="#d0628e" stroke="white" stroke-width="1.2"/>
+<line x1="672.2" y1="331.9" x2="687.2" y2="331.9" stroke="#d0628e" stroke-width="3.0"/>
+<polygon points="679.7,285.1 684.7,290.1 679.7,295.1 674.7,290.1" fill="#d0628e" stroke="white" stroke-width="1.0"/>
+<text x="679.7" y="281.1" text-anchor="middle" class="val-ascl">39</text>
+<text x="789.1" y="402" text-anchor="middle" class="cat">RM 16×4</text>
+<text x="789.1" y="417" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="772.1" y1="248.4" x2="772.1" y2="176.0" stroke="#767d8a" stroke-width="3.2"/>
+<circle cx="772.1" cy="248.4" r="4.5" fill="#767d8a" stroke="white" stroke-width="1.2"/>
+<line x1="764.6" y1="201.9" x2="779.6" y2="201.9" stroke="#767d8a" stroke-width="3.0"/>
+<polygon points="772.1,171.0 777.1,176.0 772.1,181.0 767.1,176.0" fill="#767d8a" stroke="white" stroke-width="1.0"/>
+<text x="772.1" y="167.0" text-anchor="middle" class="val-base">3.3k</text>
+<line x1="806.1" y1="266.2" x2="806.1" y2="194.6" stroke="#158f64" stroke-width="3.2"/>
+<circle cx="806.1" cy="266.2" r="4.5" fill="#158f64" stroke="white" stroke-width="1.2"/>
+<line x1="798.6" y1="220.4" x2="813.6" y2="220.4" stroke="#158f64" stroke-width="3.0"/>
+<polygon points="806.1,189.6 811.1,194.6 806.1,199.6 801.1,194.6" fill="#158f64" stroke="white" stroke-width="1.0"/>
+<text x="806.1" y="185.6" text-anchor="middle" class="val-fast">1.6k</text>
+<text x="898.5" y="402" text-anchor="middle" class="cat">SCL8</text>
+<text x="898.5" y="417" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="898.5" y1="295.6" x2="898.5" y2="289.3" stroke="#d9581f" stroke-width="3.2"/>
+<circle cx="898.5" cy="295.6" r="4.5" fill="#d9581f" stroke="white" stroke-width="1.2"/>
+<line x1="891.0" y1="292.5" x2="906.0" y2="292.5" stroke="#d9581f" stroke-width="3.0"/>
+<polygon points="898.5,284.3 903.5,289.3 898.5,294.3 893.5,289.3" fill="#d9581f" stroke="white" stroke-width="1.0"/>
+<text x="898.5" y="280.3" text-anchor="middle" class="val-scl8">40</text>
+<text x="1007.9" y="402" text-anchor="middle" class="cat">ASCL128</text>
+<text x="1007.9" y="417" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="1007.9" y1="350.4" x2="1007.9" y2="276.8" stroke="#d0628e" stroke-width="3.2"/>
+<circle cx="1007.9" cy="350.4" r="4.5" fill="#d0628e" stroke="white" stroke-width="1.2"/>
+<line x1="1000.4" y1="317.4" x2="1015.4" y2="317.4" stroke="#d0628e" stroke-width="3.0"/>
+<polygon points="1007.9,271.8 1012.9,276.8 1007.9,281.8 1002.9,276.8" fill="#d0628e" stroke="white" stroke-width="1.0"/>
+<text x="1007.9" y="267.8" text-anchor="middle" class="val-ascl">65</text>
+<text x="1117.3" y="402" text-anchor="middle" class="cat">GLDPC</text>
+<text x="1117.3" y="417" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="1117.3" y1="344.8" x2="1117.3" y2="314.0" stroke="#2a78d6" stroke-width="3.2"/>
+<circle cx="1117.3" cy="344.8" r="4.5" fill="#2a78d6" stroke="white" stroke-width="1.2"/>
+<line x1="1109.8" y1="326.9" x2="1124.8" y2="326.9" stroke="#2a78d6" stroke-width="3.0"/>
+<polygon points="1117.3,309.0 1122.3,314.0 1117.3,319.0 1112.3,314.0" fill="#2a78d6" stroke="white" stroke-width="1.0"/>
+<text x="1117.3" y="305.0" text-anchor="middle" class="val-gldpc">15.2</text>
+<text x="22" y="268.0" text-anchor="middle" transform="rotate(-90 22 268.0)" class="axis-label">µs per block (1T)</text>
+<text x="78" y="464" class="panel-title">Worst case: pure noise (full copy, list, or iteration budget)</text>
+<line x1="78" y1="708.0" x2="1172" y2="708.0" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="712.0" text-anchor="end" class="tick">1</text>
+<line x1="78" y1="648.8" x2="1172" y2="648.8" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="652.8" text-anchor="end" class="tick">10</text>
+<line x1="78" y1="589.6" x2="1172" y2="589.6" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="593.6" text-anchor="end" class="tick">100</text>
+<line x1="78" y1="530.4" x2="1172" y2="530.4" stroke="#e6e5e0" stroke-width="1"/>
+<text x="70" y="534.4" text-anchor="end" class="tick">1,000</text>
+<line x1="78" y1="690.2" x2="1172" y2="690.2" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="666.6" x2="1172" y2="666.6" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="631.0" x2="1172" y2="631.0" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="607.4" x2="1172" y2="607.4" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="571.8" x2="1172" y2="571.8" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="548.3" x2="1172" y2="548.3" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="512.6" x2="1172" y2="512.6" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="78" y1="489.1" x2="1172" y2="489.1" stroke="#f3f2ee" stroke-width="0.8"/>
+<line x1="406.2" y1="476" x2="406.2" y2="708" stroke="#d8d6cf" stroke-width="1.2" stroke-dasharray="4,4"/>
+<line x1="734.4" y1="476" x2="734.4" y2="708" stroke="#d8d6cf" stroke-width="1.2" stroke-dasharray="4,4"/>
+<polyline points="78,476 78,708 1172,708" fill="none" stroke="#5d5c66" stroke-width="1.2"/>
+<text x="132.7" y="726" text-anchor="middle" class="cat">RM 8×4</text>
+<text x="132.7" y="741" text-anchor="middle" class="catsub">n = 128</text>
+<line x1="115.7" y1="606.0" x2="115.7" y2="600.6" stroke="#767d8a" stroke-width="3.2"/>
+<circle cx="115.7" cy="606.0" r="4.5" fill="#767d8a" stroke="white" stroke-width="1.2"/>
+<line x1="108.2" y1="603.8" x2="123.2" y2="603.8" stroke="#767d8a" stroke-width="3.0"/>
+<polygon points="115.7,595.6 120.7,600.6 115.7,605.6 110.7,600.6" fill="#767d8a" stroke="white" stroke-width="1.0"/>
+<text x="115.7" y="591.6" text-anchor="middle" class="val-base">65</text>
+<line x1="149.7" y1="623.0" x2="149.7" y2="614.8" stroke="#158f64" stroke-width="3.2"/>
+<circle cx="149.7" cy="623.0" r="4.5" fill="#158f64" stroke="white" stroke-width="1.2"/>
+<line x1="142.2" y1="617.7" x2="157.2" y2="617.7" stroke="#158f64" stroke-width="3.0"/>
+<polygon points="149.7,609.8 154.7,614.8 149.7,619.8 144.7,614.8" fill="#158f64" stroke="white" stroke-width="1.0"/>
+<text x="149.7" y="605.8" text-anchor="middle" class="val-fast">38</text>
+<text x="132.7" y="756" text-anchor="middle" class="catsub">acc 100%</text>
+<text x="242.1" y="726" text-anchor="middle" class="cat">SCL8</text>
+<text x="242.1" y="741" text-anchor="middle" class="catsub">n = 128</text>
+<line x1="242.1" y1="642.6" x2="242.1" y2="635.7" stroke="#d9581f" stroke-width="3.2"/>
+<circle cx="242.1" cy="642.6" r="4.5" fill="#d9581f" stroke="white" stroke-width="1.2"/>
+<line x1="234.6" y1="640.5" x2="249.6" y2="640.5" stroke="#d9581f" stroke-width="3.0"/>
+<polygon points="242.1,630.7 247.1,635.7 242.1,640.7 237.1,635.7" fill="#d9581f" stroke="white" stroke-width="1.0"/>
+<text x="242.1" y="626.7" text-anchor="middle" class="val-scl8">16.7</text>
+<text x="242.1" y="756" text-anchor="middle" class="catsub">acc 0.3%</text>
+<text x="351.5" y="726" text-anchor="middle" class="cat">ASCL128</text>
+<text x="351.5" y="741" text-anchor="middle" class="catsub">n = 128</text>
+<line x1="351.5" y1="551.0" x2="351.5" y2="546.4" stroke="#d0628e" stroke-width="3.2"/>
+<circle cx="351.5" cy="551.0" r="4.5" fill="#d0628e" stroke="white" stroke-width="1.2"/>
+<line x1="344.0" y1="548.4" x2="359.0" y2="548.4" stroke="#d0628e" stroke-width="3.0"/>
+<polygon points="351.5,541.4 356.5,546.4 351.5,551.4 346.5,546.4" fill="#d0628e" stroke="white" stroke-width="1.0"/>
+<text x="351.5" y="537.4" text-anchor="middle" class="val-ascl">539</text>
+<text x="351.5" y="756" text-anchor="middle" class="acc-bad">acc 5.5%</text>
+<text x="460.9" y="726" text-anchor="middle" class="cat">RM 8×4</text>
+<text x="460.9" y="741" text-anchor="middle" class="catsub">n = 256</text>
+<line x1="443.9" y1="582.1" x2="443.9" y2="578.4" stroke="#767d8a" stroke-width="3.2"/>
+<circle cx="443.9" cy="582.1" r="4.5" fill="#767d8a" stroke="white" stroke-width="1.2"/>
+<line x1="436.4" y1="581.0" x2="451.4" y2="581.0" stroke="#767d8a" stroke-width="3.0"/>
+<polygon points="443.9,573.4 448.9,578.4 443.9,583.4 438.9,578.4" fill="#767d8a" stroke="white" stroke-width="1.0"/>
+<text x="443.9" y="569.4" text-anchor="middle" class="val-base">155</text>
+<line x1="477.9" y1="604.3" x2="477.9" y2="599.2" stroke="#158f64" stroke-width="3.2"/>
+<circle cx="477.9" cy="604.3" r="4.5" fill="#158f64" stroke="white" stroke-width="1.2"/>
+<line x1="470.4" y1="601.1" x2="485.4" y2="601.1" stroke="#158f64" stroke-width="3.0"/>
+<polygon points="477.9,594.2 482.9,599.2 477.9,604.2 472.9,599.2" fill="#158f64" stroke="white" stroke-width="1.0"/>
+<text x="477.9" y="590.2" text-anchor="middle" class="val-fast">69</text>
+<text x="460.9" y="756" text-anchor="middle" class="catsub">acc 100%</text>
+<text x="570.3" y="726" text-anchor="middle" class="cat">SCL8</text>
+<text x="570.3" y="741" text-anchor="middle" class="catsub">n = 256</text>
+<line x1="570.3" y1="623.6" x2="570.3" y2="618.8" stroke="#d9581f" stroke-width="3.2"/>
+<circle cx="570.3" cy="623.6" r="4.5" fill="#d9581f" stroke="white" stroke-width="1.2"/>
+<line x1="562.8" y1="622.1" x2="577.8" y2="622.1" stroke="#d9581f" stroke-width="3.0"/>
+<polygon points="570.3,613.8 575.3,618.8 570.3,623.8 565.3,618.8" fill="#d9581f" stroke="white" stroke-width="1.0"/>
+<text x="570.3" y="609.8" text-anchor="middle" class="val-scl8">32</text>
+<text x="570.3" y="756" text-anchor="middle" class="catsub">acc 0.2%</text>
+<text x="679.7" y="726" text-anchor="middle" class="cat">ASCL128</text>
+<text x="679.7" y="741" text-anchor="middle" class="catsub">n = 256</text>
+<line x1="679.7" y1="533.5" x2="679.7" y2="530.3" stroke="#d0628e" stroke-width="3.2"/>
+<circle cx="679.7" cy="533.5" r="4.5" fill="#d0628e" stroke="white" stroke-width="1.2"/>
+<line x1="672.2" y1="532.0" x2="687.2" y2="532.0" stroke="#d0628e" stroke-width="3.0"/>
+<polygon points="679.7,525.3 684.7,530.3 679.7,535.3 674.7,530.3" fill="#d0628e" stroke="white" stroke-width="1.0"/>
+<text x="679.7" y="521.3" text-anchor="middle" class="val-ascl">1.0k</text>
+<text x="679.7" y="756" text-anchor="middle" class="acc-bad">acc 6.2%</text>
+<text x="789.1" y="726" text-anchor="middle" class="cat">RM 16×4</text>
+<text x="789.1" y="741" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="772.1" y1="494.3" x2="772.1" y2="490.9" stroke="#767d8a" stroke-width="3.2"/>
+<circle cx="772.1" cy="494.3" r="4.5" fill="#767d8a" stroke="white" stroke-width="1.2"/>
+<line x1="764.6" y1="493.4" x2="779.6" y2="493.4" stroke="#767d8a" stroke-width="3.0"/>
+<polygon points="772.1,485.9 777.1,490.9 772.1,495.9 767.1,490.9" fill="#767d8a" stroke="white" stroke-width="1.0"/>
+<text x="772.1" y="481.9" text-anchor="middle" class="val-base">4.7k</text>
+<line x1="806.1" y1="513.4" x2="806.1" y2="511.8" stroke="#158f64" stroke-width="3.2"/>
+<circle cx="806.1" cy="513.4" r="4.5" fill="#158f64" stroke="white" stroke-width="1.2"/>
+<line x1="798.6" y1="512.9" x2="813.6" y2="512.9" stroke="#158f64" stroke-width="3.0"/>
+<polygon points="806.1,506.8 811.1,511.8 806.1,516.8 801.1,511.8" fill="#158f64" stroke="white" stroke-width="1.0"/>
+<text x="806.1" y="502.8" text-anchor="middle" class="val-fast">2.1k</text>
+<text x="789.1" y="756" text-anchor="middle" class="catsub">acc 100%</text>
+<text x="898.5" y="726" text-anchor="middle" class="cat">SCL8</text>
+<text x="898.5" y="741" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="898.5" y1="609.8" x2="898.5" y2="606.2" stroke="#d9581f" stroke-width="3.2"/>
+<circle cx="898.5" cy="609.8" r="4.5" fill="#d9581f" stroke="white" stroke-width="1.2"/>
+<line x1="891.0" y1="608.0" x2="906.0" y2="608.0" stroke="#d9581f" stroke-width="3.0"/>
+<polygon points="898.5,601.2 903.5,606.2 898.5,611.2 893.5,606.2" fill="#d9581f" stroke="white" stroke-width="1.0"/>
+<text x="898.5" y="597.2" text-anchor="middle" class="val-scl8">52</text>
+<text x="898.5" y="756" text-anchor="middle" class="catsub">acc 0.2%</text>
+<text x="1007.9" y="726" text-anchor="middle" class="cat">ASCL128</text>
+<text x="1007.9" y="741" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="1007.9" y1="520.1" x2="1007.9" y2="515.9" stroke="#d0628e" stroke-width="3.2"/>
+<circle cx="1007.9" cy="520.1" r="4.5" fill="#d0628e" stroke="white" stroke-width="1.2"/>
+<line x1="1000.4" y1="518.9" x2="1015.4" y2="518.9" stroke="#d0628e" stroke-width="3.0"/>
+<polygon points="1007.9,510.9 1012.9,515.9 1007.9,520.9 1002.9,515.9" fill="#d0628e" stroke="white" stroke-width="1.0"/>
+<text x="1007.9" y="506.9" text-anchor="middle" class="val-ascl">1.8k</text>
+<text x="1007.9" y="756" text-anchor="middle" class="acc-bad">acc 6.2%</text>
+<text x="1117.3" y="726" text-anchor="middle" class="cat">GLDPC</text>
+<text x="1117.3" y="741" text-anchor="middle" class="catsub">n = 512</text>
+<line x1="1117.3" y1="584.3" x2="1117.3" y2="581.3" stroke="#2a78d6" stroke-width="3.2"/>
+<circle cx="1117.3" cy="584.3" r="4.5" fill="#2a78d6" stroke="white" stroke-width="1.2"/>
+<line x1="1109.8" y1="582.9" x2="1124.8" y2="582.9" stroke="#2a78d6" stroke-width="3.0"/>
+<polygon points="1117.3,576.3 1122.3,581.3 1117.3,586.3 1112.3,581.3" fill="#2a78d6" stroke="white" stroke-width="1.0"/>
+<text x="1117.3" y="572.3" text-anchor="middle" class="val-gldpc">139</text>
+<text x="1117.3" y="756" text-anchor="middle" class="acc-good">acc 0%</text>
+<text x="22" y="592.0" text-anchor="middle" transform="rotate(-90 22 592.0)" class="axis-label">µs per block (1T)</text>
+</svg>

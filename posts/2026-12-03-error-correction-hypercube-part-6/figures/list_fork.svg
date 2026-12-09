@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 540" width="1170" height="540" font-family="system-ui, -apple-system, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40.0" y="36.0" text-anchor="start" font-size="21" font-weight="700" fill="#222222">Step 1: a close wire vote</text>
+<text x="40.0" y="62.0" text-anchor="start" font-size="15" font-weight="400" fill="#666666">all zeros sent; 001 (−0.6) and 010 (−0.5) wrong</text>
+<line x1="95.0" y1="225.0" x2="288.6" y2="225.0" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<line x1="95.0" y1="225.0" x2="95.0" y2="392.2" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<line x1="95.0" y1="225.0" x2="205.0" y2="141.4" stroke="#1c7ed6" stroke-opacity="0.9" stroke-width="4.0"/>
+<rect x="124.5" y="171.8" width="51.0" height="22.9" rx="6" fill="#fff" stroke="#1c7ed6" stroke-width="1.6"/>
+<text x="150.0" y="188.9" text-anchor="middle" font-size="15.84" font-weight="700" fill="#1c7ed6">+0.4</text>
+<line x1="288.6" y1="225.0" x2="288.6" y2="392.2" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<line x1="288.6" y1="225.0" x2="398.6" y2="141.4" stroke="#d9363e" stroke-opacity="0.9" stroke-width="4.0"/>
+<rect x="318.1" y="171.8" width="51.0" height="22.9" rx="6" fill="#fff" stroke="#d9363e" stroke-width="1.6"/>
+<text x="343.6" y="188.9" text-anchor="middle" font-size="15.84" font-weight="700" fill="#d9363e">−0.6</text>
+<line x1="95.0" y1="392.2" x2="288.6" y2="392.2" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<line x1="95.0" y1="392.2" x2="205.0" y2="308.6" stroke="#d9363e" stroke-opacity="0.9" stroke-width="4.0"/>
+<rect x="124.5" y="339.0" width="51.0" height="22.9" rx="6" fill="#fff" stroke="#d9363e" stroke-width="1.6"/>
+<text x="150.0" y="356.1" text-anchor="middle" font-size="15.84" font-weight="700" fill="#d9363e">−0.5</text>
+<line x1="288.6" y1="392.2" x2="398.6" y2="308.6" stroke="#1c7ed6" stroke-opacity="0.9" stroke-width="4.0"/>
+<rect x="318.1" y="339.0" width="51.0" height="22.9" rx="6" fill="#fff" stroke="#1c7ed6" stroke-width="1.6"/>
+<text x="343.6" y="356.1" text-anchor="middle" font-size="15.84" font-weight="700" fill="#1c7ed6">+0.5</text>
+<line x1="205.0" y1="141.4" x2="398.6" y2="141.4" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<line x1="205.0" y1="141.4" x2="205.0" y2="308.6" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<line x1="398.6" y1="141.4" x2="398.6" y2="308.6" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<line x1="205.0" y1="308.6" x2="398.6" y2="308.6" stroke="#d63384" stroke-opacity="0.28" stroke-width="2.0"/>
+<circle cx="95.0" cy="225.0" r="22.9" fill="#fff" stroke="#d63384" stroke-width="2.1"/>
+<text x="95.0" y="230.7" text-anchor="middle" font-size="15.84" font-weight="700" fill="#222222">+0.4</text>
+<text x="65.1" y="230.3" text-anchor="end" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">000</text>
+<circle cx="288.6" cy="225.0" r="22.9" fill="#fff" stroke="#d9363e" stroke-width="4.0"/>
+<text x="288.6" y="230.7" text-anchor="middle" font-size="15.84" font-weight="700" fill="#d9363e">−0.6</text>
+<text x="315.0" y="261.1" text-anchor="start" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">001</text>
+<circle cx="95.0" cy="392.2" r="22.9" fill="#fff" stroke="#d9363e" stroke-width="4.0"/>
+<text x="95.0" y="397.9" text-anchor="middle" font-size="15.84" font-weight="700" fill="#d9363e">−0.5</text>
+<text x="65.1" y="397.5" text-anchor="end" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">010</text>
+<circle cx="288.6" cy="392.2" r="22.9" fill="#fff" stroke="#d63384" stroke-width="2.1"/>
+<text x="288.6" y="397.9" text-anchor="middle" font-size="15.84" font-weight="700" fill="#222222">+1.0</text>
+<text x="288.6" y="435.3" text-anchor="middle" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">011</text>
+<circle cx="205.0" cy="141.4" r="22.9" fill="#fff" stroke="#d63384" stroke-width="2.1"/>
+<text x="205.0" y="147.1" text-anchor="middle" font-size="15.84" font-weight="700" fill="#222222">+1.0</text>
+<text x="205.0" y="109.7" text-anchor="middle" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">100</text>
+<circle cx="398.6" cy="141.4" r="22.9" fill="#fff" stroke="#d63384" stroke-width="2.1"/>
+<text x="398.6" y="147.1" text-anchor="middle" font-size="15.84" font-weight="700" fill="#222222">+1.0</text>
+<text x="398.6" y="109.7" text-anchor="middle" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">101</text>
+<circle cx="205.0" cy="308.6" r="22.9" fill="#fff" stroke="#d63384" stroke-width="2.1"/>
+<text x="205.0" y="314.3" text-anchor="middle" font-size="15.84" font-weight="700" fill="#222222">+1.0</text>
+<text x="175.1" y="313.9" text-anchor="end" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">110</text>
+<circle cx="398.6" cy="308.6" r="22.9" fill="#fff" stroke="#d63384" stroke-width="2.1"/>
+<text x="398.6" y="314.3" text-anchor="middle" font-size="15.84" font-weight="700" fill="#222222">+0.5</text>
+<text x="428.5" y="313.9" text-anchor="start" font-size="13.2" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">111</text>
+<text x="40.0" y="456.0" text-anchor="start" font-size="16" font-weight="400" fill="#222222">wires: +0.4  −0.6  −0.5  +0.5  =  −0.2</text>
+<text x="40.0" y="484.0" text-anchor="start" font-size="16" font-weight="700" fill="#d9363e">narrowly leans opposite (u = 1) — by just 0.2!</text>
+<path d="M 455 250 C 500 250, 495 140, 535 140" fill="none" stroke="#d9363e" stroke-width="3"/>
+<polygon points="535,140 524,134 524,146" fill="#d9363e"/>
+<path d="M 455 250 C 500 250, 495 380, 535 380" fill="none" stroke="#2b8a3e" stroke-width="3"/>
+<polygon points="535,380 524,374 524,386" fill="#2b8a3e"/>
+<rect x="545" y="42" width="595" height="200" rx="10" fill="#fff7f7" stroke="#d9363e" stroke-width="2.5"/>
+<text x="563.0" y="74.0" text-anchor="start" font-size="17" font-weight="700" fill="#d9363e">Branch A: u = 1 (opposite)  — greedy L = 1 commits here</text>
+<text x="563.0" y="104.0" text-anchor="start" font-size="15" font-weight="400" fill="#222222">Step 1 cost (disagrees with +0.4, +0.5):   0.9   (in the lead!)</text>
+<text x="563.0" y="134.0" text-anchor="start" font-size="15" font-weight="400" fill="#222222">Step 2 back square (b − a):   100:+0.6   101:+1.6   110:+1.5   111:−0.5</text>
+<text x="563.0" y="164.0" text-anchor="start" font-size="15" font-weight="400" fill="#666666">Signs give 0, 0, 0, 1 (ODD): parity check flips weakest corner 111:</text>
+<text x="563.0" y="192.0" text-anchor="start" font-size="16" font-weight="700" fill="#d9363e">Step 2 cost: +0.5    →    total cost = 0.9 + 0.5 = 1.4</text>
+<text x="563.0" y="220.0" text-anchor="start" font-size="14" font-weight="400" fill="#666666">Returns wrong codeword 1111 0000  (exact disagreement cost = 0.4 + 1.0 = 1.4)</text>
+<rect x="545" y="282" width="595" height="200" rx="10" fill="#f3fbf5" stroke="#2b8a3e" stroke-width="2.5"/>
+<text x="563.0" y="314.0" text-anchor="start" font-size="17" font-weight="700" fill="#2b8a3e">Branch B: u = 0 (same)  — kept alive by list L = 2</text>
+<text x="563.0" y="344.0" text-anchor="start" font-size="15" font-weight="400" fill="#222222">Step 1 cost (disagrees with −0.6, −0.5):   1.1   (behind by 0.2)</text>
+<text x="563.0" y="374.0" text-anchor="start" font-size="15" font-weight="400" fill="#222222">Step 2 back square (b + a):   100:+1.4   101:+0.4   110:+0.5   111:+1.5</text>
+<text x="563.0" y="404.0" text-anchor="start" font-size="15" font-weight="400" fill="#666666">Signs give 0, 0, 0, 0 (EVEN): every corner agrees; zero flips needed:</text>
+<text x="563.0" y="432.0" text-anchor="start" font-size="16" font-weight="700" fill="#2b8a3e">Step 2 cost: +0.0    →    total cost = 1.1 + 0.0 = 1.1  (WINNER)</text>
+<text x="563.0" y="460.0" text-anchor="start" font-size="14" font-weight="400" fill="#666666">Returns true codeword 0000 0000  (exact disagreement cost = 0.6 + 0.5 = 1.1)</text>
+</svg>

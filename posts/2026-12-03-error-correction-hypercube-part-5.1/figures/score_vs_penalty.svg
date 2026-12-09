@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 315" width="880" height="315" font-family="system-ui, -apple-system, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="36.0" y="36.0" text-anchor="start" font-size="20" font-weight="700" fill="#222222">How agreement score turns into exact disagreement cost</text>
+<text x="36.0" y="61.0" text-anchor="start" font-size="14.5" font-weight="400" fill="#666666">Example: all zeros against tallies [+0.4, −0.6, −0.5, +1.0, +1.0, +1.0, +1.0, +0.5]</text>
+<text x="174.0" y="119.0" text-anchor="end" font-size="15.5" font-weight="700" fill="#222222">Total size (6.0)</text>
+<rect x="190" y="92" width="450.8" height="42" rx="5" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="2"/>
+<text x="415.4" y="118.0" text-anchor="middle" font-size="15" font-weight="700" fill="#2b8a3e">agree = 4.9   (six corners)</text>
+<rect x="640.8" y="92" width="101.2" height="42" rx="5" fill="#ffe3e3" stroke="#d9363e" stroke-width="2"/>
+<text x="691.4" y="118.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9363e">disagree = 1.1</text>
+<text x="174.0" y="187.0" text-anchor="end" font-size="15.5" font-weight="700" fill="#1c7ed6">Score (+3.8)</text>
+<rect x="190" y="160" width="349.6" height="42" rx="5" fill="#d0ebff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="364.8" y="186.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1c7ed6">agree − disagree = +3.8</text>
+<rect x="539.6" y="160" width="101.2" height="42" rx="4" fill="#fff5f5" stroke="#d9363e" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="590.2" y="186.0" text-anchor="middle" font-size="14" font-weight="700" fill="#d9363e">1.1</text>
+<rect x="640.8" y="160" width="101.2" height="42" rx="4" fill="#fff5f5" stroke="#d9363e" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="691.4" y="186.0" text-anchor="middle" font-size="14" font-weight="700" fill="#d9363e">1.1</text>
+<path d="M 539.6 214 L 539.6 223 L 742.0 223 L 742.0 214" fill="none" stroke="#d9363e" stroke-width="2"/>
+<text x="640.8" y="245.0" text-anchor="middle" font-size="15" font-weight="700" fill="#d9363e">gap = 6.0 − 3.8 = 2.2 = 2 × disagree</text>
+<rect x="36" y="256" width="808" height="44" rx="8" fill="#f8f9fa" stroke="#dddddd" stroke-width="1.5"/>
+<text x="440.0" y="284.0" text-anchor="middle" font-size="16" font-weight="700" fill="#222222">cost  =  (total − score) / 2  =  (6.0 − 3.8) / 2  =  1.1     (highest score  ⇔  lowest cost)</text>
+</svg>

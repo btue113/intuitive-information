@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 320" width="980" height="320" font-family="system-ui, -apple-system, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30.0" y="34.0" text-anchor="start" font-size="18.5" font-weight="700" fill="#222222">The 4 patterns of the square (each also has a bit-flipped opposite, 8 codewords in all)</text>
+<text x="124.0" y="66.0" text-anchor="middle" font-size="16" font-weight="700" fill="#222222">recipe 00: flat</text>
+<text x="124.0" y="86.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#666666">same, same</text>
+<line x1="72" y1="110" x2="176" y2="110" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="72" y1="214" x2="176" y2="214" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="72" y1="110" x2="72" y2="214" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="176" y1="110" x2="176" y2="214" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<circle cx="72" cy="110" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="72.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="46.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">00</text>
+<circle cx="176" cy="110" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="176.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="202.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01</text>
+<circle cx="72" cy="214" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="72.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="46.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10</text>
+<circle cx="176" cy="214" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="176.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="202.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">11</text>
+<text x="124.0" y="264.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0000  (+ + + +)</text>
+<text x="362.0" y="66.0" text-anchor="middle" font-size="16" font-weight="700" fill="#222222">recipe 01: vertical stripe</text>
+<text x="362.0" y="86.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#666666">same, flip</text>
+<line x1="310" y1="110" x2="414" y2="110" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="310" y1="214" x2="414" y2="214" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="310" y1="110" x2="310" y2="214" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="414" y1="110" x2="414" y2="214" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<circle cx="310" cy="110" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="310.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="284.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">00</text>
+<circle cx="414" cy="110" r="20" fill="#f08c00" stroke="#fff" stroke-width="2.5"/>
+<text x="414.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 (−)</text>
+<text x="440.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01</text>
+<circle cx="310" cy="214" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="310.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="284.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10</text>
+<circle cx="414" cy="214" r="20" fill="#f08c00" stroke="#fff" stroke-width="2.5"/>
+<text x="414.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 (−)</text>
+<text x="440.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">11</text>
+<text x="362.0" y="264.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0101  (+ − + −)</text>
+<text x="600.0" y="66.0" text-anchor="middle" font-size="16" font-weight="700" fill="#222222">recipe 10: horizontal stripe</text>
+<text x="600.0" y="86.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#666666">flip, same</text>
+<line x1="548" y1="110" x2="652" y2="110" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="548" y1="214" x2="652" y2="214" stroke="#5b9bf0" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="548" y1="110" x2="548" y2="214" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="652" y1="110" x2="652" y2="214" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<circle cx="548" cy="110" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="548.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="522.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">00</text>
+<circle cx="652" cy="110" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="652.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="678.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01</text>
+<circle cx="548" cy="214" r="20" fill="#f08c00" stroke="#fff" stroke-width="2.5"/>
+<text x="548.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 (−)</text>
+<text x="522.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10</text>
+<circle cx="652" cy="214" r="20" fill="#f08c00" stroke="#fff" stroke-width="2.5"/>
+<text x="652.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 (−)</text>
+<text x="678.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">11</text>
+<text x="600.0" y="264.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0011  (+ + − −)</text>
+<text x="838.0" y="66.0" text-anchor="middle" font-size="16" font-weight="700" fill="#222222">recipe 11: checkerboard</text>
+<text x="838.0" y="86.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#666666">flip, flip</text>
+<line x1="786" y1="110" x2="890" y2="110" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="786" y1="214" x2="890" y2="214" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="786" y1="110" x2="786" y2="214" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<line x1="890" y1="110" x2="890" y2="214" stroke="#f08c00" stroke-width="3.5" stroke-opacity="0.7"/>
+<circle cx="786" cy="110" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="786.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="760.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">00</text>
+<circle cx="890" cy="110" r="20" fill="#f08c00" stroke="#fff" stroke-width="2.5"/>
+<text x="890.0" y="116.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 (−)</text>
+<text x="916.0" y="94.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01</text>
+<circle cx="786" cy="214" r="20" fill="#f08c00" stroke="#fff" stroke-width="2.5"/>
+<text x="786.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1 (−)</text>
+<text x="760.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10</text>
+<circle cx="890" cy="214" r="20" fill="#5b9bf0" stroke="#fff" stroke-width="2.5"/>
+<text x="890.0" y="220.0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">0 (+)</text>
+<text x="916.0" y="236.0" text-anchor="middle" font-size="12" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">11</text>
+<text x="838.0" y="264.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#222222" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">0110  (+ − − +)</text>
+<circle cx="44" cy="295" r="8" fill="#5b9bf0"/>
+<text x="58.0" y="300.0" text-anchor="start" font-size="14" font-weight="400" fill="#666666">0 (+): add this corner</text>
+<circle cx="250" cy="295" r="8" fill="#f08c00"/>
+<text x="264.0" y="300.0" text-anchor="start" font-size="14" font-weight="400" fill="#666666">1 (−): subtract this corner</text>
+<text x="510.0" y="300.0" text-anchor="start" font-size="14" font-weight="400" fill="#666666">recipe bits = (vertical, horizontal): 0 = same across axis, 1 = flip</text>
+</svg>

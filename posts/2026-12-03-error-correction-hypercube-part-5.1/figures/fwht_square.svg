@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 445" width="1120" height="445" font-family="system-ui, -apple-system, sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32.0" y="34.0" text-anchor="start" font-size="20" font-weight="700" fill="#222222">Scoring all 4 square patterns in 2 passes (8 adds/subtracts instead of 16)</text>
+<text x="32.0" y="58.0" text-anchor="start" font-size="14.5" font-weight="400" fill="#666666">Each pass walks one axis and replaces every pair (x, y) with (x + y, x − y).</text>
+<text x="159.0" y="92.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#222222">Start: received tallies</text>
+<text x="159.0" y="113.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#666666">total size = 3.0</text>
+<line x1="85" y1="185" x2="233" y2="185" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<line x1="85" y1="333" x2="233" y2="333" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<line x1="85" y1="185" x2="85" y2="333" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<line x1="233" y1="185" x2="233" y2="333" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<circle cx="85" cy="185" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="85.0" y="191.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+1.2</text>
+<text x="85.0" y="145.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">00</text>
+<circle cx="233" cy="185" r="30" fill="#fff5f5" stroke="#d9363e" stroke-width="2.5"/>
+<text x="233.0" y="191.5" text-anchor="middle" font-size="17" font-weight="700" fill="#d9363e">−0.4</text>
+<text x="233.0" y="145.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">01</text>
+<circle cx="85" cy="333" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="85.0" y="339.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+0.8</text>
+<text x="85.0" y="383.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">10</text>
+<circle cx="233" cy="333" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="233.0" y="339.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+0.6</text>
+<text x="233.0" y="383.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">11</text>
+<text x="524.0" y="92.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#222222">Pass 1: horizontal axis</text>
+<text x="524.0" y="113.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#666666">row pairs → (x + y, x − y)</text>
+<line x1="450" y1="185" x2="598" y2="185" stroke="#1c7ed6" stroke-width="4.5" stroke-opacity="0.85"/>
+<line x1="450" y1="333" x2="598" y2="333" stroke="#1c7ed6" stroke-width="4.5" stroke-opacity="0.85"/>
+<line x1="450" y1="185" x2="450" y2="333" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<line x1="598" y1="185" x2="598" y2="333" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<text x="524.0" y="175.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1c7ed6" paint-order="stroke" stroke="#fff" stroke-width="4">+ / −</text>
+<text x="524.0" y="323.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1c7ed6" paint-order="stroke" stroke="#fff" stroke-width="4">+ / −</text>
+<circle cx="450" cy="185" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="450.0" y="191.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+0.8</text>
+<text x="450.0" y="145.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">top +</text>
+<circle cx="598" cy="185" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="598.0" y="191.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+1.6</text>
+<text x="598.0" y="145.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">top −</text>
+<circle cx="450" cy="333" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="450.0" y="339.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+1.4</text>
+<text x="450.0" y="383.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">bot +</text>
+<circle cx="598" cy="333" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="598.0" y="339.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+0.2</text>
+<text x="598.0" y="383.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">bot −</text>
+<text x="889.0" y="92.0" text-anchor="middle" font-size="16.5" font-weight="700" fill="#222222">Pass 2: vertical axis</text>
+<text x="889.0" y="113.0" text-anchor="middle" font-size="13.5" font-weight="400" fill="#666666">col pairs → (x + y, x − y)</text>
+<line x1="815" y1="185" x2="963" y2="185" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<line x1="815" y1="333" x2="963" y2="333" stroke="#d63384" stroke-width="2.2" stroke-opacity="0.28"/>
+<line x1="815" y1="185" x2="815" y2="333" stroke="#1c7ed6" stroke-width="4.5" stroke-opacity="0.85"/>
+<line x1="963" y1="185" x2="963" y2="333" stroke="#1c7ed6" stroke-width="4.5" stroke-opacity="0.85"/>
+<text x="815.0" y="264.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1c7ed6" paint-order="stroke" stroke="#fff" stroke-width="4">+ / −</text>
+<text x="963.0" y="264.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1c7ed6" paint-order="stroke" stroke="#fff" stroke-width="4">+ / −</text>
+<circle cx="815" cy="185" r="30" fill="#edf7ef" stroke="#2b8a3e" stroke-width="4.5"/>
+<text x="815.0" y="191.5" text-anchor="middle" font-size="17" font-weight="700" fill="#2b8a3e">+2.2</text>
+<text x="815.0" y="145.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2b8a3e">00 (flat)</text>
+<circle cx="963" cy="185" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="963.0" y="191.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+1.8</text>
+<text x="963.0" y="145.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">01 (stripe)</text>
+<circle cx="815" cy="333" r="30" fill="#fff5f5" stroke="#d9363e" stroke-width="2.5"/>
+<text x="815.0" y="339.5" text-anchor="middle" font-size="17" font-weight="700" fill="#d9363e">−0.6</text>
+<text x="815.0" y="383.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">10 (horiz)</text>
+<circle cx="963" cy="333" r="30" fill="#ffffff" stroke="#d63384" stroke-width="2.5"/>
+<text x="963.0" y="339.5" text-anchor="middle" font-size="17" font-weight="700" fill="#222222">+1.4</text>
+<text x="963.0" y="383.0" text-anchor="middle" font-size="13" font-weight="400" fill="#666666">11 (check)</text>
+<line x1="300" y1="259" x2="376" y2="259" stroke="#666666" stroke-width="2.5"/>
+<polygon points="382,259 370,252 370,266" fill="#666666"/>
+<line x1="665" y1="259" x2="741" y2="259" stroke="#666666" stroke-width="2.5"/>
+<polygon points="747,259 735,252 735,266" fill="#666666"/>
+<text x="32.0" y="420.0" text-anchor="start" font-size="14.5" font-weight="600" fill="#222222">Winner: slot 00 (flat 0000) with score +2.2  →  cost = (3.0 − 2.2) / 2 = 0.4.  Slot 10 (−0.6) means its flip 1100 scores +0.6 (cost 1.2).</text>
+</svg>
