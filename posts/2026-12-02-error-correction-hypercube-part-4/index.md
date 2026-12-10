@@ -762,7 +762,7 @@ One script checks the larger cubes ([above](#what-changes-on-larger-cubes)). Ano
 
 ## What's next
 
-1. **Soft information.** Counting failing lines treats a shaky bit like a solid one, as voting did in Part 2. A receiver that knows how sure it is of each bit can weigh the votes instead of counting them. Part 5 starts there.
+1. **Soft information.** Counting failing lines treats a shaky bit like a solid one, as voting did in Part 2. A receiver that knows how sure it is of each bit can weigh the votes instead of counting them. [Part 5](/intuitive-information/error-correction-hypercube-part-5/) starts there.
 2. **Other shapes.** The lines here live on a square grid, which fixes one rate per length. Lines in three dimensions give other lengths and rates.
 
 ## Appendix A: the field behind the grid

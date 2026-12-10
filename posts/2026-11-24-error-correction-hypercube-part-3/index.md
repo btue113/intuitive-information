@@ -327,7 +327,7 @@ The figure places every code by the flip rate at which it loses 1 block in 1,000
 ## What's next
 
 1. **Hard flips at long lengths: change the code.** However fast it is decoded, the cube's code falls behind BCH on long blocks, as the right panel shows, because the layers spend parity unevenly. [Part 4](/intuitive-information/error-correction-hypercube-part-4/) keeps the cube and this post's packed words, but checks the cube along tilted lines instead of layers, giving every corner the same number of votes.
-2. **Soft information.** Every decoder so far sees only hard 0s and 1s. Part 5 starts on decoders that know how sure they are of each bit. Folding the cube in half comes with them: the voters share their reads, so noisy blocks no longer cost *k* · *n*.
+2. **Soft information.** Every decoder so far sees only hard 0s and 1s. [Part 5](/intuitive-information/error-correction-hypercube-part-5/) starts on decoders that know how sure they are of each bit. Folding the cube in half comes with them: the voters share their reads, so noisy blocks no longer cost *k* · *n*.
 
 ## References
 

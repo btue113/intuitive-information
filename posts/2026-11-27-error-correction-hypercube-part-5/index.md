@@ -1,7 +1,7 @@
 ---
 title: "Error correction on the hypercube (part 5): Soft decoding by folding the cube"
-date: 2026-12-03
-draft: true
+date: 2026-12-09
+draft: false
 slug: error-correction-hypercube-part-5
 part: 5
 description: "Hard decoders count flips, and a shaky flip counts as much as a sure one. A receiver that knows how sure it is of each bit can weigh them instead. Folding the cube in half turns Part 2's code into two half-size codes, and decodes on those weights in n log n time. Folding decides the left side of the cube first, though, and the right side pays for its mistakes. Tilt the cube, fold again, and keep the closest answer."
@@ -33,7 +33,7 @@ $$\frac{P(0 \mid v)}{P(1 \mid v)} = \frac{e^{-(v-1)^2/2\sigma^2}}{e^{-(v+1)^2/2\
 
 With σ = 0.8, a reading of +1.2 makes 0 about 40 times likelier; +0.1 only 1.4 times. Rounding both to 0 makes them equal votes, and that changes answers. Two readings of +0.1 and one of −1.2 vote 2 to 1 for 0, but the evidence says 1.
 
-The fix is to add **tallies**, the log-odds 2*v*/σ<sup>2</sup>. The sign is the guess (+ for 0, − for 1) and the size is how sure. Log-odds of independent readings add: 0.31 + 0.31 − 3.75 < 0, so the three readings above say 1. The removed corner `0000` has no reading, so its tally is 0: no lean either way.
+The fix is to add **tallies**, the log-odds 2*v*/σ<sup>2</sup>. The sign is the guess (+ for 0, − for 1) and the size is how sure. Log-odds of independent readings add: 0.31 + 0.31 − 3.75 < 0, so the three readings above say 1. The removed corner `0000` (removed since [Part 1](/intuitive-information/error-correction-hypercube-part-1/)) has no reading, so its tally is 0: no lean either way.
 
 Tallies also score a whole codeword. Where a codeword's bit disagrees with a corner's sign, add up the size of that corner's tally; the sum is the codeword's **cost**. Each disagreement multiplies the odds against the codeword by e<sup>|tally|</sup>, so the cheapest codeword is the likeliest one. Counting flips is the special case where every tally is ±1.
 
@@ -198,7 +198,7 @@ c':        +2.6  +6.0  +6.0  +0.3
 
 ### The last square
 
-`11yz` with no parity layers left has one check: the whole square is even. All four signs are positive, an even count of 1s, so the square is all 0s. (Had it been odd, the decoder would flip its least sure corner.)
+`11yz` is down to *p* = 0, and only one check is left: the whole square is even. All four signs are positive, an even count of 1s, so the square is all 0s. (Had it been odd, the decoder would flip its least sure corner.)
 
 ### Rebuild
 
@@ -370,6 +370,21 @@ Rename the corners. Keep three bits, but give each corner a new last bit: its ol
 
 Any renaming *x* → *Ax*, with *A* an invertible matrix of bits, is a **tilt**. It sends `0000` to `0000`, so the removed corner stays put.
 
+The number of tilts on the *m*-cube is (2<sup>*m*</sup> − 1)(2<sup>*m*</sup> − 2)(2<sup>*m*</sup> − 4)⋯(2<sup>*m*</sup> − 2<sup>*m*−1</sup>). On the tesseract that is 15 × 14 × 12 × 8 = **20,160** tilts ([why](#counting-the-tilts)).
+
+To pick a tilt at random, draw a random new name for each of the four axis corners `0001`, `0010`, `0100` and `1000`, and check them in order: the first must not be `0000`, the second must not be `0000` or the first, the third must not be one of the 4 XORs of the first two, and so on (the [counting](#counting-the-tilts) says why). If any check fails, throw all four away and draw again:
+
+| Axis | Draw | Check |
+| --- | --- | --- |
+| `0001` → | `0110` | ok |
+| `0010` → | `1011` | ok |
+| `0100` → | `0011` | ok: not `0000`, `0110`, `1011` or `1101` |
+| `1000` → | `1000` | fails: `1000` = `1011` ⊕ `0011` |
+
+Say the next draw passes: `0110`, `1011`, `0011`, `0001`. Every other corner's new name follows by XOR: `0101` = `0100` ⊕ `0001` goes to `0011` ⊕ `0110` = `0101`, and `1011` = `1000` ⊕ `0010` ⊕ `0001` goes to `0001` ⊕ `1011` ⊕ `0110` = `1100`. About 3 draws in 10 pass (20,160 of the 16<sup>4</sup> = 65,536), so it takes three or four tries, and every tilt is equally likely.
+
+Random tilts are blind: every block gets the same draws, whatever its noise did. Cleverer orders that are just as blind don't help. I tried tilting by Part 4's rotations, and making every copy fold first along a different direction, and at these lengths neither did better than random tilts. Aiming each block's tilts at the corners its first answers got wrong does help, a lot; that gets [its own part](#whats-next).
+
 ### The code doesn't change
 
 A tilt is only useful if the renamed codeword is still a codeword, so the same decoder can run on it. It is. Part 2's groups are straight subcubes; renamed, each one is a tilted subcube with the same number of steps, still missing `0000`. [Part 4 proved](/intuitive-information/error-correction-hypercube-part-4/#tilted-squares-are-even-in-part-2s-code) that every such tilted subcube is even in a codeword. So the renamed word passes every check. The details are [below](#a-tilt-keeps-the-code).
@@ -395,21 +410,13 @@ On the diagonal wires, `0001` and `1000` differ in `1001`, so they **share** a w
 
 Three spoiled wires instead of four, and the vote flips. The rest of the decode lands on all zeros at cost 10. Same block, same code, same decoder, a different angle.
 
-### Every angle
-
-The tesseract has 20,160 tilts. I ran the one-fold decoder on all of them and grouped them by the direction their first fold runs in the old names:
-
-![Bar chart over the 15 fold directions. The four axes 0001, 0010, 0100, 1000 and the long diagonal 1111 decode the block correctly for 0 of 1,344 tilts each; the other ten directions decode it for 1,344 of 1,344](figures/every_angle.svg)
-
-A fold along direction *d* puts two shaky corners on one wire exactly when they differ by *d*. The five shaky corners differ pairwise by the ten directions with two or three 1s, so each of those directions pairs two of them up, and the vote comes out right. The four axes and `1111` pair none, and fail. In all, 13,440 of the 20,160 tilts decode the block.
-
-On bigger cubes, a tilt changes more than the first wire. It reshuffles which corners sit in the weak left pieces of the tree and which sit in the strong right ones. **A noise pattern can line up with the left side of some trees, but not with all of them.**
+On bigger cubes, a tilt does more than move the first wires: it reshuffles which corners sit in the weak left pieces of the tree and which sit in the strong right ones. **A noise pattern can line up with the left side of some trees, but not with all of them.**
 
 ## The new decoding steps
 
 Encoding is unchanged. Decoding runs several tilted copies of the folding decoder and keeps the closest answer:
 
-1. **Tilt** the tallies with a different random tilt for each copy. The first copy is not tilted.
+1. **Tilt** the tallies with a different random tilt for each copy. The first copy is not tilted; the others are picked [at random, as above](#a-tilt-is-new-names). (The crate starts from a fixed seed, so the same block always gets the same tilts. From version 0.8 it aims its tilts instead, from 256 corners up; `.with_tilt_schedule(TiltSchedule::Random)` gives the random tilts measured here.)
 2. **Fold** each copy down to its simple pieces, exactly as before.
 3. **Untilt** each answer back to the original names.
 4. **Keep the cheapest**: the codeword with the lowest cost.
@@ -453,8 +460,8 @@ fn decode_soft(tallies: &[f32], subtrees: &[Subtree]) -> Vec<bool> {
     // each level's tallies sit in llrs[2^dim - 1 ..]; the top level last
     let mut llrs = vec![0f32; 2 * n - 1];
     llrs[n - 1..].copy_from_slice(tallies);
-    let (mut bits, mut fwht) = (vec![false; n], vec![0f32; n]);
-    fold_step(n.trailing_zeros(), 0, 1, subtrees, &mut llrs, &mut bits, &mut fwht);
+    let mut bits = vec![false; n];
+    fold_step(n.trailing_zeros(), 0, 1, subtrees, &mut llrs, &mut bits);
     bits[0] = false; // corner 0 is unused
     bits
 }
@@ -469,7 +476,7 @@ fn min_sum(a: f32, b: f32) -> f32 {
 /// Decoded bits go to bits[offset ..].
 fn fold_step(
     dim: u32, offset: usize, node: usize, subtrees: &[Subtree],
-    llrs: &mut [f32], bits: &mut [bool], fwht: &mut [f32],
+    llrs: &mut [f32], bits: &mut [bool],
 ) {
     let len = 1usize << dim;
     let level = len - 1;
@@ -493,8 +500,8 @@ fn fold_step(
             }
             return;
         }
-        Subtree::FirstOrder => { /* fast Walsh–Hadamard transform */ return; }
-        Subtree::Mixed => {}
+        // first order: folded further here; the crate scores it at once
+        Subtree::FirstOrder | Subtree::Mixed => {}
     }
 
     let (half, child) = (len / 2, len / 2 - 1);
@@ -504,7 +511,7 @@ fn fold_step(
     for ((dst, &a), &b) in lower[child..].iter_mut().zip(inner).zip(outer) {
         *dst = min_sum(a, b);
     }
-    fold_step(dim - 1, offset, 2 * node, subtrees, llrs, bits, fwht);
+    fold_step(dim - 1, offset, 2 * node, subtrees, llrs, bits);
 
     // combine: c from both halves, the inner one flipped where u is 1
     let (lower, upper) = llrs.split_at_mut(level);
@@ -515,7 +522,7 @@ fn fold_step(
     {
         *dst = if u { b - a } else { b + a };
     }
-    fold_step(dim - 1, offset + half, 2 * node + 1, subtrees, llrs, bits, fwht);
+    fold_step(dim - 1, offset + half, 2 * node + 1, subtrees, llrs, bits);
 
     // rebuild: the inner half is c XOR u
     let (u_inner, c_outer) = bits[offset..offset + len].split_at_mut(half);
@@ -554,7 +561,7 @@ fn decode_tilted(tallies: &[f32], tilts: &[Vec<usize>], subtrees: &[Subtree]) ->
 fn random_tilt(m: u32, rng: &mut impl rand::Rng) -> Vec<usize> {
     let n = 1usize << m;
     loop {
-        let cols: Vec<usize> = (0..m).map(|_| rng.gen_range(1..n)).collect();
+        let cols: Vec<usize> = (0..m).map(|_| rng.gen_range(0..n)).collect(); // rand 0.8
         let tilt: Vec<usize> = (0..n)
             .map(|x| (0..m as usize).filter(|&i| x >> i & 1 == 1).fold(0, |y, i| y ^ cols[i]))
             .collect();
@@ -567,7 +574,7 @@ fn random_tilt(m: u32, rng: &mut impl rand::Rng) -> Vec<usize> {
 }
 ```
 
-The code is shortened: the first-order case is left out, and the crate's version, `decode_soft_ensemble`, adds the early stop and reuses its buffers between copies.
+The code is shortened. It folds first-order pieces further instead of scoring them at once with the Walsh–Hadamard transform, which is correct but slower and a little less accurate. The crate's version, `decode_soft_ensemble`, also slides the cube as well as tilting it, stops early, takes a list size ([What's next](#whats-next)) and reuses its buffers between copies.
 
 ## Why it works
 
@@ -600,6 +607,21 @@ At the top, *k* = 1, *D* is the number of flips plus ½, and the code with 0…0
 
 Let *A* be a tilt and *w* a codeword, and name the renamed word *w*′, so *w*′(*Ax*) = *w*(*x*). Take any group *G* of Part 2's checks: a straight subcube with at least *m* − *p* steps that misses 0…0. In the old names, *G* is the set of corners *A*<sup>−1</sup>*y* for *y* in *G*. Each step of *G* becomes a step *A*<sup>−1</sup>*s*, so this is a subcube with the same number of steps, tilted. It misses 0…0, because *A* sends 0…0 to itself. Part 4 proved that every such tilted subcube is even in *w*. So *w*′ is even on *G*, for every check *G*: *w*′ is a codeword. The same argument with *A*<sup>−1</sup> goes back.
 
+### Counting the tilts
+
+A tilt is set by four choices: where the four axis corners `0001`, `0010`, `0100` and `1000` go. Every other corner is an XOR of axis corners (`1011` = `1000` ⊕ `0010` ⊕ `0001`), and a tilt keeps XORs, so its new name is the XOR of their new names. The four new names are the columns of *A*. In the first tilt of [A tilt is new names](#a-tilt-is-new-names), `1000` goes to `1001` and the other three axes stay put.
+
+The four choices can't be just anything: if one new name were the XOR of others, two corners would land on the same name. So count the choices one axis at a time:
+
+| Axis | Can go to | Choices |
+| --- | --- | --- |
+| first | any corner but `0000` | 16 − 1 = 15 |
+| second | not `0000`, not the first | 16 − 2 = 14 |
+| third | not one of the 4 XORs of the first two | 16 − 4 = 12 |
+| fourth | not one of the 8 XORs of the first three | 16 − 8 = 8 |
+
+That gives 15 × 14 × 12 × 8 = **20,160** tilts, and each one is a different renaming. The same count on the *m*-cube is (2<sup>*m*</sup> − 1)(2<sup>*m*</sup> − 2)(2<sup>*m*</sup> − 4)⋯(2<sup>*m*</sup> − 2<sup>*m*−1</sup>).
+
 ### Why the left side is weak
 
 A tally that has been folded *j* times is the min-sum of 2<sup>*j*</sup> corners: one shaky corner among them is enough to make it shaky. A tally that has been combined *j* times is the sum of 2<sup>*j*</sup> readings, and one shaky reading among them barely moves it. The leftmost pieces of the tree have only been folded, and the rightmost only combined, so the left decides on the least evidence and the right on the most. And the left decides first.
@@ -612,10 +634,11 @@ Every step of the decoder, min-sum, adding, signs and the Walsh–Hadamard score
 
 ## What's next
 
-Tilting gives every corner a turn on the strong side of the tree, but each copy still commits to one answer at every fold. What is left is one gap of each kind: about 0.4 dB of decoder's gap at (255, 163), and the code's gap of about 0.4 dB at both lengths. Two ways forward, one for each:
+Tilting gives every corner a turn on the strong side of the tree, but each copy still commits to one answer at every fold, and the tilts are drawn blind. Three things are left:
 
-- **Keep more than one answer** (the decoder's gap). At every fold, keep the few best guesses instead of one, and let the right side of the tree choose among them. That is list decoding, and it attacks the same bias from the other end.
-- **Build a different code** (the code's gap). Folding takes tallies in and returns bits. A long code built from many small cubes, each decoded exactly with the same Walsh–Hadamard transform as the first-order pieces here, needs every small cube to return tallies too, so its neighbours know how sure it is.
+- **Aim the tilts** (more of the decoder's gap). After each copy, the corners where its answer disagrees with the readings, or with other copies, are suspects. Aim the next copy's first folds so the suspects share wires, where their errors can cancel. On the full 256-corner cube, (256, 163) with corner `0…0` kept, 8 aimed copies lose about 6 times fewer blocks than 8 random ones, for about 1.5 times the time.
+- **Keep more than one answer** (the rest of the decoder's gap). At every fold, keep the few best guesses instead of one, and let the right side of the tree choose among them. That is list decoding, and it attacks the same bias from the other end. With 8 guesses in each of 32 tilted copies, (255, 163) loses 1 block in 1,000 at about 2.85 dB, within 0.15 dB of this code's ML.
+- **Build long codes from small cubes** (past the code's gap). No decoder closes the code's own 0.4 dB, and one big cube stops paying as it grows: on the full 1024-corner cube, (1024, 386), even 32 randomly tilted copies with 8 guesses each sit about 1.7 dB from the limit at 1 block in 10,000 (1.4 dB with aimed tilts). A long code built from many small cubes keeps going to 2,048 bits. Each small cube is decoded exactly with a Walsh–Hadamard transform, and it has to return tallies, not bits, so its neighbours know how sure it is. At 512 bits and below it is further from the limit than this post's decoder; it pays off in length, in speed, and in knowing when it has failed.
 
 ## References
 
