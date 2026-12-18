@@ -4,24 +4,33 @@ date: 2026-12-03
 draft: true
 slug: error-correction-hypercube-part-5-1
 part: 5.1
-description: "Part 5 folded any cube down to simple pieces and left the first-order case as a one-line comment: fast Walsh–Hadamard transform. On a first-order cube — the square, the 3-cube, the tesseract, or Mariner 9's 5-cube — every codeword is a flip recipe across the cube's axes. Walking those axes with (x + y, x − y), the same sweep as Part 3's superset_xor, scores every codeword at once and returns the exact closest answers."
+description: "Part 5 folded any cube down to simple pieces, but its code folded the first-order pieces further instead of scoring them at once with a fast Walsh–Hadamard transform. On a first-order cube — the square, the 3-cube, the tesseract, or Mariner 9's 5-cube — every codeword is a flip recipe across the cube's axes. Walking those axes with (x + y, x − y), the same sweep as Part 3's superset_xor, scores every codeword at once and returns the exact closest answers."
 series: "Error correction on the hypercube"
 tags: [error-correcting-codes, reed-muller, hypercube, soft-decoding, fwht, algorithms]
 ---
 
 ## The problem: opening Part 5's black box
 
-[Part 5](/intuitive-information/error-correction-hypercube-part-5/) folded any hypercube in half until it hit simple pieces — and left one line of its code as a comment:
+[Part 5](/intuitive-information/error-correction-hypercube-part-5/) folded any hypercube in half until it hit simple pieces. For one kind of piece, its code took a shortcut:
 
 ```rust
-Subtree::FirstOrder => { /* fast Walsh–Hadamard transform */ return; }
+// first order: folded further here; the crate scores it at once
+Subtree::FirstOrder | Subtree::Mixed => {}
 ```
 
-This post opens that box.
+Folding a first-order piece further is correct, but slower and a little less accurate than scoring it at once. This post opens that box: it scores every codeword of a first-order piece in one sweep and returns the exact closest one.
 
-Recall [Part 5's tallies](/intuitive-information/error-correction-hypercube-part-5/#tallies): every corner arrives with a signed number (`+` leans 0, `−` leans 1, and the size is how sure), and corner `0…0` sits in layer 0 as the parity of the whole cube (or holds tally `0` when omitted, as in Parts 1–4). The best codeword to return — the **maximum-likelihood (ML)** codeword — is the one with the lowest **cost**: the sum of `|tally|` over the corners where it disagrees with the received signs.
+Recall [Part 5's tallies](/intuitive-information/error-correction-hypercube-part-5/#tallies): every corner arrives with a signed number (`+` leans 0, `−` leans 1, and the size is how sure), and corner `0…0` sits in layer 0 as the parity of the whole cube (or holds tally `0` when omitted, as in Parts 1–5). The best codeword to return — the **maximum-likelihood (ML)** codeword — is the one with the lowest **cost**: the sum of `|tally|` over the corners where it disagrees with the received signs.
 
-A **first-order** cube `RM(1, m)` has *p* = *m* − 2 parity layers (two layers short of all parity, leaving just the top corner `1…1` and its *m* neighbours as data):
+## First-order codes, built from Part 2's layers
+
+[Part 2](/intuitive-information/error-correction-hypercube-part-2/) built its codes in **layers**: sort the corners by how many 1s their address has, make the lowest *p* layers parity, and put the data on the rest. Each parity corner makes its **group** even: every corner whose address has 1s wherever the parity corner has them.
+
+A **first-order** code `RM(1, m)` stops two layers short of all parity — leaving only the top corner and its *m* neighbours as data — and puts corner `0…0` back:
+
+- **parity layers 1 to *m* − 2**: every corner with up to *m* − 2 ones (empty on the square);
+- **layer 0**: corner `0…0`, the parity of the whole cube;
+- **data**: what's left, the top corner `1…1` and its *m* neighbours, so *m* + 1 data bits.
 
 | Cube | Parity layers *p* | Code (*n*, *k*) | Distance *d* | Codewords | Name |
 | --- | :---: | :---: | :---: | :---: | --- |
@@ -30,18 +39,78 @@ A **first-order** cube `RM(1, m)` has *p* = *m* − 2 parity layers (two layers 
 | 4-cube (tesseract) | 2 | `(16, 5)` | 8 | 32 | Part 2's tesseract (with `0000`) |
 | 5-cube | 3 | `(32, 6)` | 16 | 64 | **Mariner 9's Mars code** |
 
-Any bigger cube in Part 5 — like `(127, 64)` or `(255, 163)` — folds down into pieces of this exact family at the bottom of its tree. Each piece has 2<sup>*m*+1</sup> codewords. Testing them one by one takes \(2^m \cdot 2^m\) additions; the fast Walsh–Hadamard transform scores **every codeword at once** in \(m \cdot 2^m\) additions and subtractions, using nothing but the axes of the cube.
+Any bigger cube in Part 5 — like `(127, 64)` or `(255, 163)` — folds down into pieces of this exact family at the bottom of its tree.
 
-### Agreement score and cost: two sides of the same bar
+### Encoding the 3-cube
+
+On the 3-cube, *p* = 1 is [Part 1](/intuitive-information/error-correction-hypercube-part-1/)'s Hamming cube, plus corner `000`. The data sits on `111`, `110`, `101` and `011`; the three faces `100`, `010`, `001` are layer 1. Encode the data `1110`, one layer at a time:
+
+{{< cube widget="face-flip" m="3" message="1110" caption="Data `1110` on `111`, `110`, `101`, `011` sets face corner `100` to 1 and `010`, `001` to 0. Hover over a face to check its corners; click a corner to flip it. Corner `000` is drawn missing, as in Parts 1 and 2; layer 0 puts it back." >}}
+
+- **Layer 1.** The face of `100` is the back face: `101`, `110`, `111` are 1, 1, 1, three 1s, so `100` is 1. The face of `010` holds `011`, `110`, `111` = 0, 1, 1, so `010` is 0, and likewise `001` is 0.
+- **Layer 0.** Corner `000`, missing from the drawing, comes back as the parity of the whole cube. The other seven corners hold four 1s, so `000` is 0.
+
+On the cube, the four corners whose address starts with `0` (the front square, with `000`) all hold 0, and the four that start with `1` (the back square) all hold 1. From here on a codeword is written as one string of 8 bits, one per corner in address order, `000` first and `111` last:
+
+| Corner | `000` | `001` | `010` | `011` | `100` | `101` | `110` | `111` |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Bit | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+| Role | layer 0 | face | face | data | face | data | data | data |
+
+So this codeword is `0000 1111`. The data `1110` is still in it, on `111`, `110`, `101` and `011`, read from the right.
+
+### Every codeword flips halves of the cube
+
+Stay with the codeword just encoded, `0000 1111`, and run [Part 3](/intuitive-information/error-correction-hypercube-part-3/#step-1-every-check-in-one-sweep)'s sweep on it. Every corner comes out holding its **switch**, the XOR of its group:
+
+- the four parity corners, `000`, `100`, `010` and `001`, hold 0: their groups are even, which is what makes the word a codeword;
+- of the four data corners, two hold 1: `011` and `111`.
+
+The sweep also runs backwards: give it the switches and it rebuilds the word. A switch that is 1 flips every corner **below** it, every corner whose 1s are a subset of its own. Rebuild `0000 1111` from its two switches, starting from all zeros:
+
+1. **Switch `011`** flips `000`, `001`, `010`, `011`, the front half of the cube: `0000 0000` → `1111 0000`.
+2. **Switch `111`** flips every corner: `1111 0000` → `0000 1111`, the codeword again.
+
+Every codeword works the same way. Its parity corners' switches are always 0, so only the four data corners can switch, and each one flips a fixed part of the cube. The example used the first and last rows:
+
+| Switch on | Flips the corners | Word | Which part of the cube |
+| --- | --- | --- | --- |
+| `011` | `000`, `001`, `010`, `011` | `1111 0000` | the front half (first digit 0) |
+| `101` | `000`, `001`, `100`, `101` | `1100 1100` | the top half (middle digit 0) |
+| `110` | `000`, `010`, `100`, `110` | `1010 1010` | the left half (last digit 0) |
+| `111` | all eight | `1111 1111` | the whole cube |
+
+So **every codeword is a choice of halves to flip, and whether to flip the whole cube**: 2 × 2 × 2 × 2 = 16 words, all of `(8, 4)`. Our `0000 1111` is the front half, then the whole cube.
+
+Flipping a half makes the bit change every time you step across that half's axis. So read a codeword by the axes it **flips across**: a 3-bit **recipe** `(front–back, top–bottom, left–right)`, where `1` means the bit changes across that axis and `0` means it stays the same. That gives 8 patterns, each with its whole-cube flip:
+
+![All 8 basic patterns of the 3-cube arranged in two rows of four mini cubes: slot 000 solid cube (0000 0000), slot 001 left/right (0101 0101), slot 010 top/bottom (0011 0011), slot 011 front/back checks (0110 0110), slot 100 front/back (0000 1111), slot 101 top/bot checks (0101 1010), slot 110 left/right checks (0011 1100), and slot 111 3D checkerboard (0110 1001).](figures/cube_8_patterns.svg)
+
+- **Recipe `000`** flips across no axis: `0000 0000` (and its flip `1111 1111`).
+- **Recipe `100`** flips only front–back: `0000 1111`, the codeword encoded above (and its flip `1111 0000`).
+- **Recipe `111`** flips across every axis, a 3-D checkerboard: corner *x* is 1 when its address has an odd number of 1s, `0110 1001` (and its flip `1001 0110`).
+
+The same holds on every *m*-cube ([proved below](#every-first-order-codeword-is-a-flip-recipe)): *m* data switches flip the *m* halves through `0…0` and one flips the whole cube, so a codeword is a recipe *a* (which axes it flips across, 2<sup>*m*</sup> choices) plus a whole-cube flip (2 choices). Corner *x* holds a `1` when *x* crosses an odd number of *a*'s axes (`(a & x).count_ones() & 1`), flipped if the whole cube is.
+
+**The square** is the smallest case. With *p* = 0 only layer 0 is left: the four corners must hold an even number of 1s, and the data is the other three. Its 8 codewords are 4 recipes and their flips:
+
+![Four 2×2 squares showing the four basic patterns of the square: recipe 00 flat (0000), recipe 01 vertical stripe (0101), recipe 10 horizontal stripe (0011), and recipe 11 checkerboard (0110). Blue corners are 0 (+), orange corners are 1 (−).](figures/square_patterns.svg)
+
+Recipe `01` flips left–right (a vertical stripe, `0101`), `10` flips top–bottom (`0011`), and `11` flips across both, a checkerboard `0110`: crossing both axes flips the bit twice, back to where it started.
+
+## Score and cost: two sides of the same bar
 
 There are two equivalent ways to judge a candidate codeword against the received tallies:
 
 - **Disagreement cost (lower is better):** add up `|tally|` on every corner where the codeword disagrees with the received sign. A codeword that matches every sign costs `0`.
-- **Agreement score (higher is better):** on every corner, **add** `+size` if the codeword agrees with the received sign, and **subtract** `−size` if it disagrees.
+- **Agreement score (higher is better):** on every corner, **add** `+size` if the codeword agrees with the received sign (`+` on `0` corners, `−` on `1` corners), and **subtract** `size` if it disagrees.
 
-Why switch from cost to score? Because adding and subtracting across a cube computes **agreement scores** for every codeword in one sweep — and converting any agreement score back into the exact disagreement cost takes one subtraction and a divide by 2.
+Why switch from cost to score? Two reasons:
 
-Take an 8-corner example where the received tallies are `[+0.4, −0.6, −0.5, +1.0, +1.0, +1.0, +1.0, +0.5]`. Add up all 8 sizes (ignoring signs):
+1. **You never have to score a pattern's bit-flip separately:** flipping every bit just negates the agreement score. If `0011` scores `−0.6`, its opposite `1100` automatically scores `+0.6`. So scoring the 2<sup>*m*</sup> basic patterns automatically scores all 2<sup>*m*+1</sup> codewords — a negative score means the flipped pattern has a positive score of the same size.
+2. **Converting any score back into its exact cost** takes one subtraction and a divide by 2, and adding and subtracting across a cube computes all of those scores at once.
+
+Take a 3-cube `(8, 4)` block where all zeros was sent. Two corners arrive wrong, `001` at `−0.6` and `010` at `−0.5`, and two more are unsure, `000` at `+0.4` and `111` at `+0.5` (`[+0.4, −0.6, −0.5, +1.0, +1.0, +1.0, +1.0, +0.5]`). Add up all 8 sizes (ignoring signs):
 
 $$
 \text{total} = 0.4 + 0.6 + 0.5 + 1.0 + 1.0 + 1.0 + 1.0 + 0.5 = 6.0.
@@ -51,57 +120,61 @@ That `6.0` is the highest score any codeword could get if it agreed with every c
 
 ![A two-row bar diagram. Top row: total size 6.0 split into green agree (4.9) and red disagree (1.1). Bottom row: blue score bar agree minus disagree (+3.8), leaving a gap of two red 1.1 blocks (2.2 = 2 × disagree) up to 6.0. Formula below: cost = (total − score) / 2 = (6.0 − 3.8) / 2 = 1.1.](figures/score_vs_penalty.svg)
 
-Because `total = agree + disagree` and `score = agree − disagree`, subtracting them leaves **twice** the disagreement:
+Because `total = agree + disagree` and `score = agree − disagree`, subtracting them leaves **twice** the disagreement ([short proof below](#why-total--score--2-is-the-cost)):
 
 $$
 \text{cost} = \frac{\text{total} - \text{score}}{2}.
 $$
 
-So the codeword with the **highest agreement score** is always the exact codeword with the **lowest disagreement cost**.
+So the codeword with the **largest `|score|`** is always the exact codeword with the **lowest disagreement cost**. All zeros scores `+3.8` and costs `(6.0 − 3.8) / 2 = 1.1`.
 
-## What first-order codewords look like on a cube
+## The slow way: score every pattern
 
-Before touching any algorithm, look at the codewords themselves.
+Decoding now has a plain recipe: compute the score of every pattern, pick the largest size, and read off the codeword and its cost. The score itself is simple in terms of the tallies: **add the tally on every corner where the pattern holds 0, and subtract it on every corner where the pattern holds 1.** (That is the agree-minus-disagree rule above: a `+` tally on a 0 corner agrees, a `−` tally on a 0 corner disagrees, and the other way round on a 1 corner.)
 
-### The square `(4, 3)`
+On the example `[+0.4, −0.6, −0.5, +1.0, +1.0, +1.0, +1.0, +0.5]`:
 
-On the 2-cube (corners `00`, `01`, `10`, `11`), the only check is layer 0: all four corners hold an even number of 1s. Out of 16 possible 4-bit words, 8 pass — **4 basic patterns** and their exact bit-flips (where every 0 becomes 1 and every 1 becomes 0):
+- **Pattern `000`** (`0000 0000`) adds all eight: 0.4 − 0.6 − 0.5 + 1.0 + 1.0 + 1.0 + 1.0 + 0.5 = **+3.8**.
+- **Pattern `100`** (`0000 1111`) adds the front four and subtracts the back four: (0.4 − 0.6 − 0.5 + 1.0) − (1.0 + 1.0 + 1.0 + 0.5) = **−3.2**, so its flip `1111 0000` scores +3.2.
 
-![Four 2×2 squares showing the four basic patterns of the square: recipe 00 flat (0000), recipe 01 vertical stripe (0101), recipe 10 horizontal stripe (0011), and recipe 11 checkerboard (0110). Blue corners are 0 (+), orange corners are 1 (−).](figures/square_patterns.svg)
+Do that for all 8 patterns and keep the largest size:
 
-Look at what separates those 4 patterns across the two axes of the square:
+```rust
+// Brute force: score each of the 2^m patterns against all 2^m tallies `t`.
+let n = t.len();
+let mut best = (0, 0.0f32);
+for a in 0..n {
+    let mut score = 0.0;
+    for x in 0..n {
+        let one = (a & x).count_ones() & 1 == 1; // does pattern `a` hold 1 at corner x?
+        score += if one { -t[x] } else { t[x] };
+    }
+    if score.abs() > best.1.abs() {
+        best = (a, score);
+    }
+}
+```
 
-- Along the **horizontal** axis, does the bit stay the **same** (`0`) or **flip** (`1`)?
-- Along the **vertical** axis, does it stay the **same** (`0`) or **flip** (`1`)?
+It is correct, but it takes 2<sup>*m*</sup> × 2<sup>*m*</sup> additions: 64 on the 3-cube, 1,024 on Mariner's 5-cube, 65,536 on an 8-cube. And it does the same work again and again, because it never uses the shape of the code.
 
-That gives each pattern a 2-bit **flip recipe** `(vertical, horizontal)`:
+Look at the two patterns above. Both hold 0 on the whole front half, so both start from the same front sum, 0.4 − 0.6 − 0.5 + 1.0 = **+0.3**. They differ only on the back half, whose sum is 1.0 + 1.0 + 1.0 + 0.5 = **+3.5**: pattern `000` adds it, pattern `100` subtracts it.
 
-- **`00` (same, same):** flat `0000` (and its flip `1111`).
-- **`01` (same, flip):** vertical stripe `0101` (and its flip `1010`).
-- **`10` (flip, same):** horizontal stripe `0011` (and its flip `1100`).
-- **`11` (flip, flip):** checkerboard `0110` (and its flip `1001`) — moving across *either* axis flips the bit, so moving across *both* axes (`00 → 01 → 11`) flips twice and comes back to `0`!
+$$
+\text{score}(000) = 0.3 + 3.5 = +3.8, \qquad \text{score}(100) = 0.3 - 3.5 = -3.2.
+$$
 
-To compute any pattern's agreement score against four tallies `t`: put `+` on every `0` corner and `−` on every `1` corner, and add them up. And you **never have to score a pattern's bit-flip separately**: flipping every bit just negates the agreement score. If `0011` scores `−0.6`, its opposite `1100` automatically scores `+0.6`.
+**Two scores from one sum and one difference.** The brute force computed each of them from scratch, 8 additions apiece. The same thing happens inside each half for the other two axes: patterns that agree on one side of an axis share that side's sum, and differ only in whether the other side's sum is added or subtracted. Computing those sums and differences once, one axis at a time, is a sweep across the cube, and you will meet +0.3 and +3.5 again in it: they are what slots `000` and `100` hold after its second pass.
 
-### The 3-cube `(8, 4)`
+## From Part 3's sweep to the fast Walsh–Hadamard transform
 
-Add a third dimension (`depth`). On the full 3-cube with *p* = 1, every face and the whole cube must be even. That leaves 16 valid codewords: **8 basic patterns** and their exact bit-flips.
+Part 3 had the same problem with groups: summing each group on its own read the same corners again and again. It solved it with a sweep: one pass per axis, and in each pass every pair of corners across that axis is combined once.
 
-Every one of the 8 patterns is built by the exact same **3-bit flip recipe** `(depth, vertical, horizontal)`: start with `0` at corner `000`, and for each of the 3 axes decide whether stepping along that axis stays the **same (`0`)** or **flips (`1`)**:
+- **Part 3 (`superset_xor`, on bits):** in each pass, the corner with a `0` on that axis becomes `a ⊕ b` and its neighbour keeps `b`. After *m* passes every corner holds the XOR of its group: is the word even there?
+- **This post (`fwht`, on tallies):** the same passes, the same pairs. The corner with a `0` becomes `x + y` and its neighbour becomes `x − y`.
 
-![All 8 basic patterns of the 3-cube arranged in two rows of four mini cubes: slot 000 solid cube (0000 0000), slot 001 left/right (0101 0101), slot 010 top/bottom (0011 0011), slot 011 front/back checks (0110 0110), slot 100 front/back (0000 1111), slot 101 top/bot checks (0101 1010), slot 110 left/right checks (0011 1100), and slot 111 3D checkerboard (0110 1001).](figures/cube_8_patterns.svg)
+Why the change? A pattern either **stays the same** across an axis or **flips** across it. If it stays the same, it agrees with the two tallies `x` and `y` alike, so it scores their sum `x + y`; if it flips, it agrees with one and disagrees with the other, so it scores `x − y`. On bits one answer was enough: XOR is the only question a parity check asks. On tallies both answers are needed, one for each kind of pattern, so the sweep keeps both, one in each corner of the pair.
 
-Look closely at three of those slots — we will see them again in a moment:
-
-- **Slot `000` (solid cube):** stays the same on all 3 axes → `0000 0000` (flip: `1111 1111`).
-- **Slot `100` (front / back):** flips only when stepping from front (`0xy`) to back (`1xy`) → `0000 1111` (flip: `1111 0000`).
-- **Slot `111` (3D checkerboard):** flips across **every** axis. Corner `x` is `1` when reaching it from `000` takes an **odd** number of axis steps (an odd number of `1`s in `x`'s address), and `0` when even → **`0110 1001`** (flip: `1001 0110`).
-
-The exact same rule holds on every *m*-cube ([proved below](#every-first-order-codeword-is-a-flip-recipe)): a codeword of `RM(1, m)` picks a subset of axes *a* to flip (2<sup>*m*</sup> choices) and whether corner `0…0` starts at `0` or `1` (2 choices), giving all 2<sup>*m*+1</sup> codewords. Corner *x* holds a `1` when *x* crosses an odd number of *a*'s flipped axes (`(a & x).count_ones() & 1`).
-
-## Scoring every pattern at once: the add-and-subtract sweep
-
-Now the payoff. Why compute each of the 2<sup>*m*</sup> recipe scores from scratch when neighboring recipes share the exact same partial sums along every axis?
+That add-and-subtract sweep is the **fast Walsh–Hadamard transform (FWHT)**. After the last pass, the corner a number ends on is its **slot**, and the slot's address turns out to be the recipe of the pattern it scores. Here it is on the square first, then on the 3-cube.
 
 ### Two passes on the square
 
@@ -109,59 +182,60 @@ Suppose four tallies arrive on the square: `00 = +1.2`, `01 = −0.4`, `10 = +0.
 
 Handle **one axis at a time**:
 
-1. **Pass 1 (horizontal axis).** Pair each row's two corners `(x, y)` and replace them with **`(x + y, x − y)`**:
+1. **Pass 1 (left–right axis).** Pair each row's two corners `(x, y)` and replace them with **`(x + y, x − y)`**:
    - **Top row** (`+1.2`, `−0.4`):
-     - left slot (`top +`, horizontal **same**): `+1.2 + (−0.4) = +0.8`
-     - right slot (`top −`, horizontal **flip**): `+1.2 − (−0.4) = +1.6`
+     - left slot (`top +`, left–right **same**): `+1.2 + (−0.4) = +0.8`
+     - right slot (`top −`, left–right **flip**): `+1.2 − (−0.4) = +1.6`
    - **Bottom row** (`+0.8`, `+0.6`):
-     - left slot (`bot +`, horizontal **same**): `+0.8 + 0.6 = +1.4`
-     - right slot (`bot −`, horizontal **flip**): `+0.8 − 0.6 = +0.2`
+     - left slot (`bot +`, left–right **same**): `+0.8 + 0.6 = +1.4`
+     - right slot (`bot −`, left–right **flip**): `+0.8 − 0.6 = +0.2`
 
-2. **Pass 2 (vertical axis).** Now pair each column's two row totals `(x, y)` and replace them with **`(x + y, x − y)`**:
+2. **Pass 2 (top–bottom axis).** Now pair each column's two row totals `(x, y)` and replace them with **`(x + y, x − y)`**:
    - **Left column** (`top +` = `+0.8`, `bot +` = `+1.4`):
      - top-left (`00`, same + same): `+0.8 + 1.4 = +2.2` → flat `0000`
-     - bottom-left (`10`, flip + same): `+0.8 − 1.4 = −0.6` → horizontal stripe `0011` (negative means its flip `1100` scores `+0.6`!)
+     - bottom-left (`10`, flip + same): `+0.8 − 1.4 = −0.6` → horizontal stripe `0011` (negative means its flip `1100` scores `+0.6`)
    - **Right column** (`top −` = `+1.6`, `bot −` = `+0.2`):
      - top-right (`01`, same + flip): `+1.6 + 0.2 = +1.8` → vertical stripe `0101`
-     - bottom-right (`11`, flip + flip): `+1.6 − 0.2 = +1.4` → checkerboard `0110`!
+     - bottom-right (`11`, flip + flip): `+1.6 − 0.2 = +1.4` → checkerboard `0110`
 
-![Three squares side by side. Left: received tallies +1.2, −0.4, +0.8, +0.6 (total size 3.0). Middle: Pass 1 replaces each horizontal row pair with (x + y, x − y), producing +0.8, +1.6 on top and +1.4, +0.2 on bottom. Right: Pass 2 replaces each vertical column pair with (x + y, x − y), landing on all four pattern scores: +2.2 (slot 00, green winner), +1.8 (slot 01), −0.6 (slot 10), +1.4 (slot 11).](figures/fwht_square.svg)
+![Three squares side by side. Left: received tallies +1.2, −0.4, +0.8, +0.6 (total size 3.0). Middle: Pass 1 replaces each left–right pair with (x + y, x − y), producing +0.8, +1.6 on top and +1.4, +0.2 on bottom. Right: Pass 2 replaces each top–bottom pair with (x + y, x − y), landing on all four pattern scores: +2.2 (slot 00, green winner), +1.8 (slot 01), −0.6 (slot 10), +1.4 (slot 11).](figures/fwht_square.svg)
 
 Look at the bottom-right corner (`11`, checkerboard) in Pass 2:
 `(t[00] − t[01]) − (t[10] − t[11]) = +t[00] − t[01] − t[10] + t[11]`.
-Subtracting a subtraction automatically turned `11` back into a `+`!
+Subtracting a subtraction automatically turned `11` back into a `+`.
 
 Every single pattern's exact agreement score just landed in its own slot — in **8** additions/subtractions instead of 16. Slot `00` wins with **`+2.2`**, giving exact cost `(3.0 − 2.2) / 2 = 0.4` (matching the single error at `01 = −0.4`).
 
+**Why each corner's address is its recipe.** Along each axis, the corner with a `0` in that axis's digit took the sum `x + y`, which counts the two sides alike (patterns that stay the **same** across that axis). The corner with a `1` took the difference `x − y`, which counts them opposite (patterns that **flip**). So each pass sorts the running totals by one more axis choice, and after *m* passes the address where a number lands records its exact flip recipe ([proved below](#why-m-passes-of-x--y-x--y-compute-every-recipe-score)).
+
 ### Three passes on the 3-cube `(8, 4)`
 
-Do the exact same thing across all 3 axes on our 8-corner example (`all zeros` sent; `001 = −0.6` and `010 = −0.5` wrong; total size = `6.0`):
+The 3-cube adds one axis and nothing new: one pass per axis, `(x + y, x − y)` on every pair. Here it is on the running example (`001` and `010` arrived wrong; `total = 6.0`):
+
+{{< cube widget="fwht" tallies="0.4,-0.6,-0.5,1,1,1,1,0.5" flips="001,010" fallback="figures/fwht_cube_passes.svg" alt="Four 3-cubes showing the fast Walsh–Hadamard transform one axis at a time on [+0.4, −0.6, −0.5, +1.0 | +1.0, +1.0, +1.0, +0.5]. Start highlights 001 and 010 in red. Pass 1 pairs left–right edges; Pass 2 pairs top–bottom edges; Pass 3 pairs front–back edges, landing on +3.8 at slot 000 (green), −3.2 at slot 100 (blue), and +3.0 at slot 111 (orange). Three summary cards below rank the top three codewords: 0000 0000 (cost 1.1), 1111 0000 (cost 1.4), and 0110 1001 (cost 1.5)." caption="Press **Next pass** to run `fwht` one axis at a time. The thick blue edges are the pairs combined in that pass: each `(x, y)` becomes `(x + y, x − y)`. Red rings: the two corners that arrived wrong; after the last pass, green rings the best codeword and blue the runner-up. Then click any corner to see the codeword its number scores." >}}
+
+In numbers, one row per pass:
 
 ```
 Start:   [+0.4, −0.6, −0.5, +1.0,  +1.0, +1.0, +1.0, +0.5]
-Pass 1:  [−0.2, +1.0, +0.5, −1.5,  +2.0,  0.0, +1.5, +0.5]   (horizontal pairs)
-Pass 2:  [+0.3, −0.5, −0.7, +2.5,  +3.5, +0.5, +0.5, −0.5]   (vertical pairs)
-Pass 3:  [+3.8,  0.0, −0.2, +2.0,  −3.2, −1.0, −1.2, +3.0]   (depth pairs)
+Pass 1:  [−0.2, +1.0, +0.5, −1.5,  +2.0,  0.0, +1.5, +0.5]   (left–right pairs)
+Pass 2:  [+0.3, −0.5, −0.7, +2.5,  +3.5, +0.5, +0.5, −0.5]   (top–bottom pairs)
+Pass 3:  [+3.8,  0.0, −0.2, +2.0,  −3.2, −1.0, −1.2, +3.0]   (front–back pairs)
 ```
 
-![Four 3-cubes showing the fast Walsh–Hadamard transform one axis at a time on [+0.4, −0.6, −0.5, +1.0 | +1.0, +1.0, +1.0, +0.5]. Start highlights 001 and 010 in red. Pass 1 pairs horizontal edges; Pass 2 pairs vertical edges; Pass 3 pairs depth edges, landing on +3.8 at slot 000 (green), −3.2 at slot 100 (blue), and +3.0 at slot 111 (orange). Three summary cards below rank the top three codewords: 0000 0000 (cost 1.1), 1111 0000 (cost 1.4), and 0110 1001 (cost 1.5).](figures/fwht_cube_passes.svg)
+Pass 3 is the step from the [slow way](#the-slow-way-score-every-pattern): after two passes, slot `000` holds the front half's sum, +0.3, and slot `100` the back half's, +3.5. The front–back pass turns them into 0.3 + 3.5 = **+3.8** and 0.3 − 3.5 = **−3.2**.
 
-Read the three biggest numbers (by absolute value) straight off the final cube:
+Read the slots as on the square (address = recipe, sign = keep or flip, cost = (total − |number|) / 2, or click a corner in the widget):
 
-1. **1st place — slot `000` (`+3.8`):** positive means keep the solid pattern `0000 0000`. Cost = `(6.0 − 3.8) / 2 = 1.1`. That is the true codeword we sent!
-2. **2nd place — slot `100` (`−3.2`):** negative means take the **flip** of the front/back split (`0000 1111` flipped → `1111 0000`). Cost = `(6.0 − 3.2) / 2 = 1.4`.
-3. **3rd place — slot `111` (`+3.0`):** positive means keep the 3D checkerboard `0110 1001`. Cost = `(6.0 − 3.0) / 2 = 1.5`.
+| Rank | Slot | Pattern | Number | Codeword | Cost |
+| :---: | :---: | --- | :---: | --- | :---: |
+| **1st** | `000` | `0000 0000` | `+3.8` | **`0000 0000`** *(the word sent)* | **`1.1`** |
+| **2nd** | `100` | `0000 1111` | `−3.2` | `1111 0000` *(flipped)* | `1.4` |
+| **3rd** | `111` | `0110 1001` | `+3.0` | `0110 1001` | `1.5` |
 
-Not only did the sweep find the exact closest codeword in **24** adds/subtracts (instead of 16 × 8 = 128), it handed us the exact ranked cost of **every** codeword of `(8, 4)` at once. *(Hold on to this exact 8-corner block — in [Part 6](/intuitive-information/error-correction-hypercube-part-6/) we will see that greedy folding falls for 2nd place `1111 0000`, while a list of 2 rescues 1st place `0000 0000`!)*
+In **24** adds and subtracts (instead of 8 × 8 = 64), the sweep scored all 16 codewords of `(8, 4)` at once and handed back their exact ranked costs. *(Hold on to this exact 8-corner block — in Part 6 we will see that greedy folding falls for 2nd place `1111 0000`, while a list of 2 rescues 1st place `0000 0000`.)*
 
-### Part 3's butterfly, wearing a new hat
-
-Compare this sweep with [Part 3's `superset_xor`](/intuitive-information/error-correction-hypercube-part-3/#step-1-every-check-in-one-sweep):
-
-- **Part 3 (`superset_xor` on bits):** walk the *m* axes; replace every pair `(a, b)` with `(a ⊕ b, b)`.
-- **Part 5.1 (`fwht` on tallies):** walk the **exact same *m* axes**; replace every pair `(x, y)` with `(x + y, x − y)`.
-
-That add-and-subtract sweep is the **fast Walsh–Hadamard transform (FWHT)**. Like `superset_xor`, it runs in \(O(n \log n)\) — specifically *m* · 2<sup>*m*</sup> operations instead of \(2^m \cdot 2^m\):
+Like Part 3's sweep, it takes *m* · 2<sup>*m*</sup> operations instead of 2<sup>*m*</sup> · 2<sup>*m*</sup>:
 
 | Cube | Code | Checking one by one | FWHT (*m* passes) | Savings |
 | --- | --- | :---: | :---: | :---: |
@@ -173,9 +247,7 @@ That add-and-subtract sweep is the **fast Walsh–Hadamard transform (FWHT)**. L
 
 ## Mariner 9: decoding pictures from Mars
 
-Before this transform ever sat at the bottom of a folding tree, it decoded pictures from Mars. In 1969 and 1971, NASA's Mariner 6, 7, and 9 spacecraft sent 6-bit pixel brightnesses (`0` to `63`) encoded onto a **5-cube** as `RM(1, 5)` — sending 32 bits for every 6 data bits (rate 19%, minimum distance 16, 64 codewords) [[3]](#ref-3).
-
-To decode those weak Mars signals on the ground, R. R. Green at JPL built his 1966 "Green machine" [[1]](#ref-1): the exact 5-pass Walsh–Hadamard sweep above (160 additions/subtractions per pixel).
+Before this transform ever sat at the bottom of a folding tree, it decoded pictures from Mars: [Part 2's appendix](/intuitive-information/error-correction-hypercube-part-2/#appendix-a-the-mariner-decoder) tells how Mariner 6, 7 and 9 sent 6-bit pixels as `RM(1, 5)` on a **5-cube**, 32 bits for every 6 (rate 19%, distance 16, 64 codewords) [[3]](#ref-3), and how R. R. Green's machine at JPL scored all 64 codewords with this very sweep [[1]](#ref-1): five passes, 160 additions and subtractions per pixel. What Part 2 couldn't show is how much the soft scores were worth.
 
 Look at what happens when we run `ecc-hypercube`'s decoders on Mariner 9's `(32, 6)` code over Gaussian noise, comparing **uncoded 6-bit pixels**, **Part 2/3 hard voting**, **hard FWHT** (feeding rounded ±1 bits into FWHT), and **soft FWHT** (Mariner 9's decoder):
 
@@ -196,7 +268,7 @@ Keeping soft tallies and decoding with FWHT unlocks the whole gain: **500× fewe
 
 ## The code
 
-Here is the missing `Subtree::FirstOrder` arm from [Part 5](/intuitive-information/error-correction-hypercube-part-5/#the-code), complete and exact for every first-order Reed–Muller code `RM(1, m)` (tested in `source/post.rs` against brute-force search across `m = 2..=5`):
+Here is the first-order decoder Part 5's [code](/intuitive-information/error-correction-hypercube-part-5/#the-code) skipped, complete and exact for every first-order Reed–Muller code `RM(1, m)` (verified against brute-force search across `m = 2..=5`):
 
 ```rust
 /// Fast Walsh-Hadamard transform (in place).
@@ -225,7 +297,6 @@ fn pattern(len: usize, a: usize, invert: bool) -> Vec<bool> {
 
 /// Exact maximum-likelihood decoder for any first-order Reed-Muller code RM(1, m)
 /// — including (4, 3), (8, 4), (16, 5), and Mariner 9's (32, 6).
-/// Drops straight into Part 5's `Subtree::FirstOrder` arm.
 /// Returns `(closest_codeword, disagreement_cost)`.
 fn decode_first_order(tallies: &[f32]) -> (Vec<bool>, f32) {
     let total: f32 = tallies.iter().map(|t| t.abs()).sum();
@@ -243,6 +314,17 @@ fn decode_first_order(tallies: &[f32]) -> (Vec<bool>, f32) {
     let cost = (0.5 * (total - best_h.abs())).max(0.0);
     (pattern(tallies.len(), best_a, invert), cost)
 }
+```
+
+To use it in Part 5's `fold_step`, give first-order pieces their own arm instead of folding them further:
+
+```rust
+Subtree::FirstOrder => {
+    let (word, _) = decode_first_order(&llrs[level..level + len]);
+    bits[offset..offset + len].copy_from_slice(&word);
+    return;
+}
+Subtree::Mixed => {}
 ```
 
 And if a decoder wants not just the single winner, but the ***k* cheapest codewords** of a first-order subcube, `fwht` already computed all 2*n* costs at once:
@@ -270,7 +352,7 @@ fn top_k_first_order(tallies: &[f32], k: usize) -> Vec<(f32, Vec<bool>)> {
 }
 ```
 
-In `ecc-hypercube`, this exact loop runs inside [`ListDecoder::fork_first_order`](https://github.com/btue113/ECC-HyperCube/blob/main/src/list_decoder.rs#L313-L341) across all *L* list paths side by side (`[f32; L]`), and again in [`src/gldpc.rs`](https://github.com/btue113/ECC-HyperCube/blob/main/src/gldpc.rs#L173-L190) across 8 small cubes at a time (`[f32; 8]`).
+In `ecc-hypercube`, this exact transform runs inside [`SclDecoder::fork_first_order`](https://github.com/btue113/ECC-HyperCube/blob/deaf03121680e3b6596cb9f5d7b3c9e7ae5f7ae9/src/list_decoder.rs#L809-L977) (unrolled for 8- and 16-corner cubes on flat lane-major slices, keeping the top *L* candidates across active paths in a bounded max-heap), and again in [`src/gldpc.rs`](https://github.com/btue113/ECC-HyperCube/blob/deaf03121680e3b6596cb9f5d7b3c9e7ae5f7ae9/src/gldpc.rs#L136-L201) across 8 small cubes in lockstep (`[f32; 8]`).
 
 ## Why it works
 
@@ -282,7 +364,7 @@ Take any flip-recipe pattern \(w(x) = \text{parity}(a \mathbin{\&} x) \oplus b\)
 
 - Stepping along axis *i* changes *w* by bit *i* of *a* (\(a_i\)); stepping along axis *j* changes *w* by \(a_j\).
 - So the four corners hold \(w(x)\), \(w(x) \oplus a_i\), \(w(x) \oplus a_j\), and \(w(x) \oplus a_i \oplus a_j\).
-- Every term appears twice, so their XOR is `0`!
+- Every term appears twice, so their XOR is `0`.
 
 Every square is even, therefore every higher-dimensional parity group (which is a union of disjoint squares) is even too. That proves all 2<sup>*m*+1</sup> distinct pairs `(a, b)` are valid codewords. Since `RM(1, m)` has *k* = *m* + 1 data corners (weight *m* and *m* − 1), there are only 2<sup>*m*+1</sup> codewords in total — so the flip recipes are **all** of them.
 
@@ -318,9 +400,9 @@ The verification script (`source/post.rs`) checks every claim in this post direc
 
 ## What's next
 
-Part 5's single-path decoder only asks `fwht` for its **1st-place** winner. Two next steps both unlock more from this exact same butterfly:
+Plugged into Part 5's folding tree, `fwht` hands back only its **1st-place** winner. Two next steps both unlock more from this exact same butterfly:
 
-1. **[Part 6](/intuitive-information/error-correction-hypercube-part-6/) — Lists, larger cubes, and the limits of folding:** hand Part 5's folding tree a short **list** of paths (`top_k_first_order` keeps the top *L* candidates at every first-order piece), combine lists with tilts, push up to *n* = 512 and 1024 against 5G polar codes, and see the two walls where folding one big cube runs out of road.
+1. **Part 6 — Lists, larger cubes, and the limits of folding:** hand Part 5's folding tree a short **list** of paths (`top_k_first_order` keeps the top *L* candidates at every first-order piece), combine lists with tilts, push up to *n* = 512 and 1024 against 5G polar codes, and see the two walls where folding one big cube runs out of road.
 2. **Part 7 — Many small cubes (`HypercubeGldpc`):** break a 512-, 1,024-, or 2,048-bit block into many small Hamming tesseracts `(16, 11)` — the *duals* of this post's `(16, 5)` first-order tesseract — and upgrade `fwht` to return **soft tallies** so neighboring cubes can talk to each other until every check agrees.
 
 ## References

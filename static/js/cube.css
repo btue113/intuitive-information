@@ -136,3 +136,7 @@ svg.cube .fixed circle { stroke: var(--ok); stroke-width: 7; }
 .cw-bits .bit.seed { border-color: var(--pb); box-shadow: inset 0 0 0 2px var(--pb); }
 .cw-bits .bit.reading.seed { border-color: var(--ok); box-shadow: inset 0 0 0 2px var(--ok); background: var(--data); color: #222; }
 .cw-bits .bit.off { opacity: 0.45; }
+/* fwht: signed tallies are wider than a bit, so smaller values; negatives in the theme's red */
+svg.cube.fw .value { font-size: 15px; fill: var(--fg); }
+svg.cube.fw .value.neg { fill: var(--bad); }
+svg.cube.fw .one circle { fill: color-mix(in srgb, var(--pb) 40%, var(--bg)); }

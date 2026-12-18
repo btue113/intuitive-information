@@ -1042,6 +1042,95 @@
     render();
   }
 
+  // ---------- widget: fwht (the same sweep with (x + y, x − y): scores every first-order codeword) ----------
+  // data-tallies: 8 comma-separated tallies for corners 000..111 (+ leans 0); data-flips: corners
+  // that arrived wrong, ringed at the start. Every corner is kept (first order includes 000).
+  function fwht(host) {
+    const m = 3, n = 8;
+    const start = (host.dataset.tallies || "0.4,-0.6,-0.5,1,1,1,1,0.5").split(",").map(Number);
+    const flips = (host.dataset.flips || "001,010").split(",").filter(Boolean).map((x) => parseInt(x, 2));
+    const axisName = ["last bit, left–right", "middle bit, top–bottom", "first bit, front–back"];
+    const r1 = (x) => Math.round(x * 10) / 10;
+    const fmt = (x) => { x = r1(x); return x > 0 ? `+${x.toFixed(1)}` : x < 0 ? `−${(-x).toFixed(1)}` : "0.0"; };
+    const total = r1(start.reduce((s, x) => s + Math.abs(x), 0));
+    const bitOf = (a, inv, x) => (weight(a & x) & 1) ^ inv;
+    const word = (a, inv) => { let s = ""; for (let x = 0; x < n; x++) s += bitOf(a, inv, x) + (x === 3 ? " " : ""); return s; };
+    // A slot's address digits (first to last) say whether the pattern flips across that axis.
+    const digitAxis = ["front–back", "top–bottom", "left–right"];
+    const recipe = (a) => {
+      const flip = digitAxis.filter((_, i) => ch(a, i, m)), keep = digitAxis.filter((_, i) => !ch(a, i, m));
+      if (!flip.length) return "flips across no axis";
+      if (!keep.length) return "flips across every axis";
+      return `flips across ${flip.join(" and ")}` + (keep.length ? ` and keeps ${keep.join(" and ")}` : "");
+    };
+
+    const pic = drawCube(host, m, { label: "The fast Walsh–Hadamard transform on the 3-cube, one pass per axis" });
+    pic.root.classList.add("fw");
+    // Buttons first, so they stay put while the step list below grows.
+    const btns = html("div", { class: "cw-buttons" }, host);
+    const nextBtn = html("button", { type: "button" }, btns, "Next pass");
+    const resetBtn = html("button", { type: "button" }, btns, "Reset");
+    const list = html("ol", { class: "cw-steps" }, host);
+    const readout = html("p", { class: "cw-readout", "aria-live": "polite" }, host);
+    nextBtn.addEventListener("click", () => { k++; render(); });
+    resetBtn.addEventListener("click", () => { k = 0; sel = -1; render(); });
+    let k = 0, sel = -1;
+    // After the last pass, click a corner (its slot) to see the codeword its number scores.
+    pic.nodes.forEach((node, c) => {
+      const pick = () => { if (k >= m) { sel = c; render(); } };
+      node.g.addEventListener("click", pick);
+      node.g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
+
+    function render() {
+      const vals = start.slice(), lines = [];
+      for (let j = 0; j < k; j++) {
+        const bit = 1 << j, pairs = [];
+        for (let c = 0; c < n; c++) {
+          if (c & bit) continue;
+          const x = vals[c], y = vals[c | bit];
+          vals[c] = x + y;
+          vals[c | bit] = x - y;
+          pairs.push(`${name(c, m)}, ${name(c | bit, m)}: (${fmt(x)}, ${fmt(y)}) → (${fmt(vals[c])}, ${fmt(vals[c | bit])})`);
+        }
+        lines.push({ j, pairs });
+      }
+      const done = k >= m;
+      const order = [...Array(n).keys()].sort((a, b) => Math.abs(vals[b]) - Math.abs(vals[a]));
+      const [best, second] = order;
+      pic.edges.forEach((e) => e.line.classList.toggle("foldedge", k > 0 && (e.a ^ e.b) === 1 << (k - 1)));
+      pic.nodes.forEach((node, c) => {
+        node.value.textContent = fmt(vals[c]);
+        node.value.classList.toggle("neg", r1(vals[c]) < 0);
+        node.g.classList.toggle("flipped", k === 0 && flips.includes(c));
+        node.g.classList.toggle("inset", done && c === best);
+        node.g.classList.toggle("polled", done && c === second);
+        node.g.classList.toggle("clickable", done);
+        node.g.classList.toggle("followed", done && c === sel);
+        node.g.classList.toggle("one", done && sel >= 0 && bitOf(sel, vals[sel] < 0 ? 1 : 0, c) === 1);
+        if (done) { node.g.setAttribute("tabindex", "0"); node.g.setAttribute("role", "button"); }
+        else { node.g.removeAttribute("tabindex"); node.g.removeAttribute("role"); }
+      });
+      list.replaceChildren();
+      lines.forEach(({ j, pairs }) => {
+        html("li", { class: j === k - 1 ? "cur" : "" }, list, `Pass ${j + 1} (${axisName[j]}): ` + pairs.join("; "));
+      });
+      nextBtn.disabled = done;
+      const cost = (c) => fmt((total - Math.abs(vals[c])) / 2).replace("+", "");
+      const say = (c) => `${fmt(vals[c])} at ${name(c, m)}: the codeword ${word(c, vals[c] < 0 ? 1 : 0)}, cost (${total.toFixed(1)} − ${fmt(Math.abs(vals[c])).replace("+", "")}) / 2 = ${cost(c)}`;
+      if (!k) readout.textContent = `The received tallies, all zeros sent: ${flips.map((c) => name(c, m)).join(" and ")} arrived wrong. Press Next pass to combine the corners along one axis.`;
+      else if (!done) readout.textContent = `Along the ${axisName[k - 1].split(", ")[1]} edges, each pair (x, y) became (x + y, x − y): the corner with a 0 in the ${axisName[k - 1].split(",")[0]} gets the sum, its neighbour the difference.`;
+      else if (sel < 0) readout.textContent = `${k * n} additions and subtractions, and every corner holds one codeword's score. Largest: ${say(best)}. Runner-up: ${say(second)}. Click any corner to see its codeword.`;
+      else {
+        const v = vals[sel], neg = r1(v) < 0;
+        readout.textContent = `Slot ${name(sel, m)}: its address ${recipe(sel)}, so its pattern is ${word(sel, 0)}. ` +
+          (neg ? `Its number is ${fmt(v)}, negative, so the codeword is the pattern flipped: ${word(sel, 1)}` : `Its number is ${fmt(v)}, so the codeword is the pattern itself: ${word(sel, 0)}`) +
+          ` (filled corners hold a 1), at cost (${total.toFixed(1)} − ${fmt(Math.abs(v)).replace("+", "")}) / 2 = ${cost(sel)}.`;
+      }
+    }
+    render();
+  }
+
   // ---------- widget: subcube (one parity corner's group, inside the full drawing) ----------
   // data-m, data-p, data-message, data-corner: draws the whole cube but shows only group(corner),
   // and compares the parity bit one sweep gives (parity corners above still 0) with the codeword's.
@@ -1265,7 +1354,7 @@
     render();
   }
 
-  const WIDGETS = { "face-flip": faceFlip, vote, channel, layers, footprint, reads, copyreads, pollall, sweep, subcube, fold, encode };
+  const WIDGETS = { "face-flip": faceFlip, vote, channel, layers, footprint, reads, copyreads, pollall, sweep, fwht, subcube, fold, encode };
 
   function init() {
     document.querySelectorAll(".cw[data-widget]").forEach((host) => {
