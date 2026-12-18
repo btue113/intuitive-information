@@ -1,7 +1,7 @@
 ---
 title: "Error correction on the hypercube (part 5.1): The fast Walsh–Hadamard transform, one axis at a time"
-date: 2026-12-03
-draft: true
+date: 2026-12-18
+draft: false
 slug: error-correction-hypercube-part-5-1
 part: 5.1
 description: "Part 5 folded any cube down to simple pieces, but its code folded the first-order pieces further instead of scoring them at once with a fast Walsh–Hadamard transform. On a first-order cube — the square, the 3-cube, the tesseract, or Mariner 9's 5-cube — every codeword is a flip recipe across the cube's axes. Walking those axes with (x + y, x − y), the same sweep as Part 3's superset_xor, scores every codeword at once and returns the exact closest answers."

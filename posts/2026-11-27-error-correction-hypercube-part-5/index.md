@@ -574,7 +574,7 @@ fn random_tilt(m: u32, rng: &mut impl rand::Rng) -> Vec<usize> {
 }
 ```
 
-The code is shortened. It folds first-order pieces further instead of scoring them at once with the Walsh–Hadamard transform, which is correct but slower and a little less accurate. The crate's version, `decode_soft_ensemble`, also slides the cube as well as tilting it, stops early, takes a list size ([What's next](#whats-next)) and reuses its buffers between copies.
+The code is shortened. It folds first-order pieces further instead of [scoring them at once with the Walsh–Hadamard transform](/intuitive-information/error-correction-hypercube-part-5-1/), which is correct but slower and a little less accurate. The crate's version, `decode_soft_ensemble`, also slides the cube as well as tilting it, stops early, takes a list size ([What's next](#whats-next)) and reuses its buffers between copies.
 
 ## Why it works
 
