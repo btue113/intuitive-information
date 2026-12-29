@@ -19,21 +19,29 @@
   {{ if .Params.archived }}{{ $old = $old | append . }}{{ else }}{{ $live = $live | append . }}{{ end }}
 {{ end }}{{ end }}
 {{ range $live | append $old }}
+{{- $series := . }}
 <section class="series">
   <h2><span class="kicker">{{ if .Params.archived }}Original series{{ else }}Series{{ end }}</span> {{ .Title }}</h2>
   {{ with .Content }}<div class="series-intro">{{ . }}</div>{{ end }}
-  <div class="cards">
+  <ol class="series-list">
     {{ range sort .Pages "Params.part" }}
-    <a class="card" href="{{ .RelPermalink }}">
-      {{ with .Resources.GetMatch "cover.svg" }}<div class="cover"><img src="{{ .RelPermalink }}" alt="" loading="lazy"></div>{{ end }}
-      <div class="card-body">
-        <p class="meta">{{ with .Params.part }}Part {{ . }} · {{ end }}{{ .Date.Format "Jan 2006" }} · {{ .ReadingTime }} min read</p>
-        <h3>{{ .Title }}</h3>
-        <p>{{ .Description }}</p>
-      </div>
-    </a>
+    {{- $t := .Params.linkTitle | default .Title }}
+    {{- $t = replaceRE `\s*\(part [\d.]+\)` "" $t }}
+    {{- $bits := split $t ": " }}
+    {{- if gt (len $bits) 1 }}
+      {{- if eq (lower (index $bits 0)) (lower $series.LinkTitle) }}
+        {{- $t = delimit (after 1 $bits) ": " }}
+      {{- else if eq (lower (index $bits (sub (len $bits) 1))) (lower $series.LinkTitle) }}
+        {{- $t = delimit (first (sub (len $bits) 1) $bits) ": " }}
+      {{- end }}
+    {{- end }}
+    <li>
+      <span class="part">{{ with .Params.part }}Part {{ . }}{{ end }}</span>
+      <a href="{{ .RelPermalink }}">{{ $t }}</a>
+      <span class="meta">{{ .ReadingTime }} min{{ if .Draft }} · draft{{ end }}</span>
+    </li>
     {{ end }}
-  </div>
+  </ol>
 </section>
 {{ end }}
 
