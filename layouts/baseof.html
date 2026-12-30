@@ -2,6 +2,7 @@
 <html lang="{{ site.Language.Locale }}">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
@@ -13,6 +14,9 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   {{ if .IsPage }}<meta property="og:type" content="article">{{ with .Resources.GetMatch "figures/figure1.png" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}{{ end }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
   <link rel="stylesheet" href="{{ "style.css" | relURL }}?v={{ substr (readFile "static/style.css" | md5) 0 8 }}">
   {{- $noop := .WordCount }}{{/* renders the content first, so hasMath is known */}}
   {{- if .Store.Get "hasMath" }}

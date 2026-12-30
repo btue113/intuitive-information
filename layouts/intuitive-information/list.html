@@ -1,17 +1,8 @@
 {{ define "main" }}
-{{ $current := site.GetPage "/series/error-correction-on-the-hypercube" }}
-<section class="hero">
-  <div class="hero-text">
-    <h1>{{ .Title }}</h1>
-    <p class="lede">{{ .Description }}</p>
-    <p>Error-correcting codes, built on a hypercube: every parity check is a subcube, and decoding is
-    walking along its edges. If you can tell even from odd and walk along the edges of a cube, you can follow every step.</p>
-    {{ with $current }}{{ with index (sort .Pages "Params.part") 0 }}<a class="button" href="{{ .RelPermalink }}">Start with part 1 →</a>{{ end }}{{ end }}
-  </div>
-  <div class="hero-art">{{ partial "tesseract.html" . }}
-    <p class="legend"><span class="dot d3"></span>secret <span class="dot d2"></span>square parity <span class="dot d1"></span>cube parity</p>
-  </div>
-</section>
+<header class="page-intro">
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Description }}</p>
+</header>
 
 {{/* Current series first, then the original ones (marked `archived` in content/series/). */}}
 {{ $live := slice }}{{ $old := slice }}
@@ -21,7 +12,10 @@
 {{ range $live | append $old }}
 {{- $series := . }}
 <section class="series">
-  <h2><span class="kicker">{{ if .Params.archived }}Original series{{ else }}Series{{ end }}</span> {{ .Title }}</h2>
+  <div class="section-head-row">
+    <h2>{{ .Title }}</h2>
+    {{ if .Params.archived }}<span class="series-note">Original series</span>{{ end }}
+  </div>
   {{ with .Content }}<div class="series-intro">{{ . }}</div>{{ end }}
   <ol class="series-list">
     {{ range sort .Pages "Params.part" }}
@@ -36,9 +30,8 @@
       {{- end }}
     {{- end }}
     <li>
-      <span class="part">{{ with .Params.part }}Part {{ . }}{{ end }}</span>
       <a href="{{ .RelPermalink }}">{{ $t }}</a>
-      <span class="meta">{{ .ReadingTime }} min{{ if .Draft }} · draft{{ end }}</span>
+      <span class="meta">{{ with .Params.part }}Part {{ . }} · {{ end }}{{ .ReadingTime }} min{{ if .Draft }} · draft{{ end }}</span>
     </li>
     {{ end }}
   </ol>
@@ -46,7 +39,7 @@
 {{ end }}
 
 <section class="about">
-  <h2>About</h2>
+  <h2 class="section-head">About</h2>
   <p>Written by {{ site.Params.author }}, a software engineer. The blog started in 2013 with a post on Hamming codes
   and a cube. In 2026 it was rewritten as the series <em>Error correction on the hypercube</em>, following the code
   that grew out of that post; the original series is kept below it. More posts to come.</p>

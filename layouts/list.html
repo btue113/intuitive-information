@@ -1,5 +1,11 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-{{ .Content }}
-{{ partial "postlist.html" .Pages.ByDate }}
+<section class="list-page">
+  <h1 class="section-head">{{ .Title }}</h1>
+  {{ with .Content }}<div class="series-intro">{{ . }}</div>{{ end }}
+  {{ if eq .Data.Singular "series" }}
+    {{ partial "postlist.html" (sort .Pages "Params.part") }}
+  {{ else }}
+    {{ partial "postlist.html" .Pages.ByDate.Reverse }}
+  {{ end }}
+</section>
 {{ end }}

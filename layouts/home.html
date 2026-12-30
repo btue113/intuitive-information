@@ -1,13 +1,12 @@
 {{ define "main" }}
 <div class="home">
-  <h1>{{ .Title }}</h1>
-  <p class="sub">{{ .Description }}</p>
+  <p class="lede">{{ .Description }}</p>
   <div class="sections">{{ .Content }}</div>
   {{ with (where site.RegularPages "Section" "intuitive-information").ByDate.Reverse }}
-  <details class="recent" open>
-    <summary>Recent writing <span class="count">({{ len . }})</span></summary>
+  <section class="writing">
+    <h1 class="section-head">Writing</h1>
     {{ partial "postlist.html" . }}
-  </details>
+  </section>
   {{ end }}
 </div>
 {{ end }}

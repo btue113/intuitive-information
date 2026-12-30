@@ -2,9 +2,8 @@
 {{ $nav := partial "seriesnav.html" . }}
 {{ if $nav }}<div class="with-nav">{{ $nav }}{{ end }}
 <article>
+  <p class="article-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ with .GetTerms "series" }} · {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}</p>
   <h1>{{ .Title }}</h1>
-  <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-  {{ with .GetTerms "series" }}· series: {{ range . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}</p>
   {{- if .Params.archived }}{{ partial "rewritten.html" . }}{{ end }}
   {{ .Content }}
   <aside class="ask">
@@ -27,8 +26,8 @@
     {{- $prev = .PrevInSection }}{{ $next = .NextInSection }}
   {{- end }}
   <nav class="prevnext">
-    {{ with $prev }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
-    {{ with $next }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+    {{ with $prev }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{ with $next }}<a class="next" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
   </nav>
 </article>
 {{ if $nav }}</div>{{ end }}
